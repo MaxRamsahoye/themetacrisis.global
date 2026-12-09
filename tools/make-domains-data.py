@@ -12,7 +12,7 @@ import re
 import sys
 
 src = open(sys.argv[1], encoding='utf-8').read()
-CT = 'https://maxramsahoye.github.io/civilisationtheory/'
+CT = 'https://maxramsahoye.github.io/civilisationtheory.map/'
 
 block = re.search(r"\{ head: 'Problem Complex', entry: 'problem-complex'.*?items: \[(.*?)\n      \] \}", src, re.S).group(1)
 

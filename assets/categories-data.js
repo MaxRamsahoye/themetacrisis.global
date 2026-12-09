@@ -6,7 +6,7 @@ var ctCategories = [
    {
     "id": "zero-sum-game",
     "title": "Zero-Sum Games",
-    "desc": "A <em>zero-sum game</em>, formalised by John von Neumann and Oskar Morgenstern in <em>Theory of Games and Economic Behavior</em> (1944), is one in which any gain for one party is exactly matched by a loss for another, so the total stays fixed. Many real situations are not zero-sum – trade, cooperation and innovation can enlarge the total – yet <em>zero-sum thinking</em>, the habit of treating them as if they were, drives rivalry, protectionism and arms races. Shifting from zero-sum to positive-sum games is a recurring theme in visions of a <a href=\"https://maxramsahoye.github.io/civilisationtheory/#win-win\" target=\"_blank\" rel=\"noopener\">win-win</a> civilisation."
+    "desc": "A <em>zero-sum game</em>, formalised by John von Neumann and Oskar Morgenstern in <em>Theory of Games and Economic Behavior</em> (1944), is one in which any gain for one party is exactly matched by a loss for another, so the total stays fixed. Many real situations are not zero-sum – trade, cooperation and innovation can enlarge the total – yet <em>zero-sum thinking</em>, the habit of treating them as if they were, drives rivalry, protectionism and arms races. Shifting from zero-sum to positive-sum games is a recurring theme in visions of a <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#win-win\" target=\"_blank\" rel=\"noopener\">win-win</a> civilisation."
    },
    {
     "id": "multipolar-trap",
@@ -16,13 +16,13 @@ var ctCategories = [
    {
     "id": "arms-race",
     "title": "Arms Race",
-    "desc": "An <em>arms race</em> is a competition in which rival parties each build up capability – weapons, above all, but also technology, market share or influence – in response to the others’ build-up, so that every gain is matched and no one ends up more secure. Lewis Fry Richardson modelled it mathematically in the 1930s as a pair of reactions in which each side’s armament grows with the other’s; the nuclear arms race of the Cold War is its defining case. As a game it is a form of the prisoner’s dilemma: restraint would leave all better off, but no party can afford to restrain unilaterally, so all are driven to escalate – a central instance of the <a href=\"https://maxramsahoye.github.io/civilisationtheory/#multipolar-trap\" target=\"_blank\" rel=\"noopener\">multipolar trap</a>, and one now applied to the race to develop artificial intelligence.",
+    "desc": "An <em>arms race</em> is a competition in which rival parties each build up capability – weapons, above all, but also technology, market share or influence – in response to the others’ build-up, so that every gain is matched and no one ends up more secure. Lewis Fry Richardson modelled it mathematically in the 1930s as a pair of reactions in which each side’s armament grows with the other’s; the nuclear arms race of the Cold War is its defining case. As a game it is a form of the prisoner’s dilemma: restraint would leave all better off, but no party can afford to restrain unilaterally, so all are driven to escalate – a central instance of the <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#multipolar-trap\" target=\"_blank\" rel=\"noopener\">multipolar trap</a>, and one now applied to the race to develop artificial intelligence.",
     "parent": "multipolar-trap"
    },
    {
     "id": "tragedy-of-the-commons",
     "title": "Tragedy of the Commons",
-    "desc": "The <em>tragedy of the commons</em> is the depletion of a shared resource by individuals who each benefit fully from using more of it while bearing only a fraction of the cost. It was set out by Garrett Hardin in 1968, who concluded that commons must be either privatised or regulated by the state. Elinor Ostrom’s <em>Governing the Commons</em> (1990) showed a third possibility: communities that successfully manage shared resources through their own institutions. The tragedy is a many-player form of the <a href=\"https://maxramsahoye.github.io/civilisationtheory/#prisoners-dilemma\" target=\"_blank\" rel=\"noopener\">prisoner’s dilemma</a>, and Ostrom’s answer informs the design of the <a href=\"https://maxramsahoye.github.io/civilisationtheory/#commons\" target=\"_blank\" rel=\"noopener\">commons</a>.",
+    "desc": "The <em>tragedy of the commons</em> is the depletion of a shared resource by individuals who each benefit fully from using more of it while bearing only a fraction of the cost. It was set out by Garrett Hardin in 1968, who concluded that commons must be either privatised or regulated by the state. Elinor Ostrom’s <em>Governing the Commons</em> (1990) showed a third possibility: communities that successfully manage shared resources through their own institutions. The tragedy is a many-player form of the <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#prisoners-dilemma\" target=\"_blank\" rel=\"noopener\">prisoner’s dilemma</a>, and Ostrom’s answer informs the design of the <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#commons\" target=\"_blank\" rel=\"noopener\">commons</a>.",
     "parent": "multipolar-trap"
    },
    {
@@ -43,17 +43,17 @@ var ctCategories = [
    {
     "id": "positive-feedback-loops-and-power-asymmetries",
     "title": "Positive Feedback Loops & Power Asymmetries",
-    "desc": "<em>Positive feedback loops</em> amplify whatever they act on: advantage brings further advantage, so that wealth, influence and capability concentrate. The resulting <em>power asymmetries</em> let the strongest shape the rules in their own favour, reinforcing the loop. See <a href=\"https://maxramsahoye.github.io/civilisationtheory/#feedback-loop\" target=\"_blank\" rel=\"noopener\">feedback loop</a>."
+    "desc": "<em>Positive feedback loops</em> amplify whatever they act on: advantage brings further advantage, so that wealth, influence and capability concentrate. The resulting <em>power asymmetries</em> let the strongest shape the rules in their own favour, reinforcing the loop. See <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#feedback-loop\" target=\"_blank\" rel=\"noopener\">feedback loop</a>."
    },
    {
     "id": "exponential-technological-acceleration",
     "title": "Exponential Technological Acceleration",
-    "desc": "<em>Exponential technological acceleration</em> is the compounding growth of technological capability, in which each advance makes the next easier. Because institutions, cultures and minds change at a far slower pace, the gap between what we can do and what we can govern keeps widening. See <a href=\"https://maxramsahoye.github.io/civilisationtheory/#exponential-technology\" target=\"_blank\" rel=\"noopener\">exponential technology</a>."
+    "desc": "<em>Exponential technological acceleration</em> is the compounding growth of technological capability, in which each advance makes the next easier. Because institutions, cultures and minds change at a far slower pace, the gap between what we can do and what we can govern keeps widening. See <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#exponential-technology\" target=\"_blank\" rel=\"noopener\">exponential technology</a>."
    },
    {
     "id": "life-blind-search-processes",
     "title": "Life-Blind Search Processes",
-    "desc": "<em>Life-blind search processes</em> are processes – markets, competitive selection, optimisation by algorithm – that search for whatever succeeds by their own criterion while remaining blind to its effects on life. They produce great ingenuity, but nothing in them steers towards wellbeing unless wellbeing happens to pay. See <a href=\"https://maxramsahoye.github.io/civilisationtheory/#market-as-life-blind-watchmaker\" target=\"_blank\" rel=\"noopener\">the market as life-blind watchmaker</a>."
+    "desc": "<em>Life-blind search processes</em> are processes – markets, competitive selection, optimisation by algorithm – that search for whatever succeeds by their own criterion while remaining blind to its effects on life. They produce great ingenuity, but nothing in them steers towards wellbeing unless wellbeing happens to pay. See <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#market-as-life-blind-watchmaker\" target=\"_blank\" rel=\"noopener\">the market as life-blind watchmaker</a>."
    }
   ]
  },
@@ -63,7 +63,7 @@ var ctCategories = [
    {
     "id": "capital-as-universal-unit-of-optionality",
     "title": "Capital as Universal Unit of Optionality",
-    "desc": "<em>Capital as the universal unit of optionality</em> names the property that makes money unlike any other good: because it can be exchanged for almost anything – labour, land, materials, technology, attention, influence – holding it means holding open the widest range of future choices. Whatever an agent wants, more capital gives it more ways of getting it, so its accumulation is a convergent goal for agents with almost any values, in the way <a href=\"https://maxramsahoye.github.io/civilisationtheory/#instrumental-convergence-and-strategy-stealing\" target=\"_blank\" rel=\"noopener\">instrumental convergence</a> predicts for artificial agents. Daniel Schmachtenberger has described money in these terms."
+    "desc": "<em>Capital as the universal unit of optionality</em> names the property that makes money unlike any other good: because it can be exchanged for almost anything – labour, land, materials, technology, attention, influence – holding it means holding open the widest range of future choices. Whatever an agent wants, more capital gives it more ways of getting it, so its accumulation is a convergent goal for agents with almost any values, in the way <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#instrumental-convergence-and-strategy-stealing\" target=\"_blank\" rel=\"noopener\">instrumental convergence</a> predicts for artificial agents. Daniel Schmachtenberger has described money in these terms."
    },
    {
     "id": "abstraction-extraction-accumulation-cycle",
@@ -93,17 +93,17 @@ var ctCategories = [
    {
     "id": "left-hemispheric-conditioning",
     "title": "Ubiquitous Left-Hemispheric Conditioning",
-    "desc": "<em>Ubiquitous left-hemispheric conditioning</em> draws on Iain McGilchrist’s account, in <a href=\"https://maxramsahoye.github.io/civilisationtheory/#the-master-and-his-emissary\" target=\"_blank\" rel=\"noopener\">The Master and His Emissary</a> (2009), of the two hemispheres’ different modes of attention: the left narrow, analytic and focused on grasping and using; the right broad, contextual and attuned to the living whole. McGilchrist argues that modern Western culture has come to be dominated by the left hemisphere’s way of seeing, and that a world built in its image reinforces it in turn."
+    "desc": "<em>Ubiquitous left-hemispheric conditioning</em> draws on Iain McGilchrist’s account, in <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#the-master-and-his-emissary\" target=\"_blank\" rel=\"noopener\">The Master and His Emissary</a> (2009), of the two hemispheres’ different modes of attention: the left narrow, analytic and focused on grasping and using; the right broad, contextual and attuned to the living whole. McGilchrist argues that modern Western culture has come to be dominated by the left hemisphere’s way of seeing, and that a world built in its image reinforces it in turn."
    },
    {
     "id": "modernist-cultural-paradigm",
     "title": "Modernist Cultural Paradigm",
-    "desc": "The <em>modernist cultural paradigm</em> is the set of views and values that shape modern societies: individualism, materialism, faith in progress through growth and technology, and the separation of humans from nature and of facts from values. <a href=\"https://maxramsahoye.github.io/civilisationtheory/#rufus-pollock\" target=\"_blank\" rel=\"noopener\">Rufus Pollock</a> and the Second Renaissance project argue that the interconnected crises of the present are rooted in this paradigm, and that a fundamental shift in worldview is needed."
+    "desc": "The <em>modernist cultural paradigm</em> is the set of views and values that shape modern societies: individualism, materialism, faith in progress through growth and technology, and the separation of humans from nature and of facts from values. <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#rufus-pollock\" target=\"_blank\" rel=\"noopener\">Rufus Pollock</a> and the Second Renaissance project argue that the interconnected crises of the present are rooted in this paradigm, and that a fundamental shift in worldview is needed."
    },
    {
     "id": "scarcity-rivalry-orientation",
     "title": "Scarcity-Rivalry Orientation",
-    "desc": "The <em>scarcity-rivalry orientation</em> is derived from Peter Joseph’s <a href=\"https://maxramsahoye.github.io/civilisationtheory/#root-socio-economic-orientation\" target=\"_blank\" rel=\"noopener\">root socio-economic orientation</a>: the assumption at the root of market economies that resources are scarce and must be competed for. Built into economic structures, it conditions people to treat one another as rivals, rewards hoarding and exploitation, and is reproduced even where technology could provide abundance."
+    "desc": "The <em>scarcity-rivalry orientation</em> is derived from Peter Joseph’s <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#root-socio-economic-orientation\" target=\"_blank\" rel=\"noopener\">root socio-economic orientation</a>: the assumption at the root of market economies that resources are scarce and must be competed for. Built into economic structures, it conditions people to treat one another as rivals, rewards hoarding and exploitation, and is reproduced even where technology could provide abundance."
    },
    {
     "id": "psychopathic-selection-hypothesis",
@@ -113,7 +113,7 @@ var ctCategories = [
    {
     "id": "collective-psychological-alienation",
     "title": "Collective Psychological Alienation",
-    "desc": "<em>Collective psychological alienation</em> is the estrangement of people from one another, from nature and from any sense of shared value. <a href=\"https://maxramsahoye.github.io/civilisationtheory/#david-j-temple\" target=\"_blank\" rel=\"noopener\">David J. Temple</a> – the joint pseudonym of Marc Gafni, Zachary Stein and Ken Wilber – calls it a <em>global intimacy disorder</em>, and argues that it is the root of the metacrisis: a failure to experience ourselves within a field of shared intrinsic value, which leaves rivalry and win–lose metrics to fill the gap."
+    "desc": "<em>Collective psychological alienation</em> is the estrangement of people from one another, from nature and from any sense of shared value. <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#david-j-temple\" target=\"_blank\" rel=\"noopener\">David J. Temple</a> – the joint pseudonym of Marc Gafni, Zachary Stein and Ken Wilber – calls it a <em>global intimacy disorder</em>, and argues that it is the root of the metacrisis: a failure to experience ourselves within a field of shared intrinsic value, which leaves rivalry and win–lose metrics to fill the gap."
    }
   ]
  },
@@ -128,7 +128,7 @@ var ctCategories = [
    {
     "id": "isolated-problem-solving",
     "title": "Isolated Problem-Solving",
-    "desc": "<em>Isolated problem-solving</em> treats each problem separately, optimising a solution for one without regard to its effects on others. Because the crises of the problem complex are interconnected, solutions designed in isolation often create new problems elsewhere – the pattern of <a href=\"https://maxramsahoye.github.io/civilisationtheory/#problem-solution-externality-history\" target=\"_blank\" rel=\"noopener\">problem-solution-externality history</a>."
+    "desc": "<em>Isolated problem-solving</em> treats each problem separately, optimising a solution for one without regard to its effects on others. Because the crises of the problem complex are interconnected, solutions designed in isolation often create new problems elsewhere – the pattern of <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#problem-solution-externality-history\" target=\"_blank\" rel=\"noopener\">problem-solution-externality history</a>."
    },
    {
     "id": "structural-and-superstructural-separation",
@@ -166,7 +166,7 @@ var ctCategories = [
    {
     "id": "moloch",
     "title": "Moloch: God of Evolutionary Game-Theory",
-    "desc": "<em>Moloch</em> is a personification of the <a href=\"https://maxramsahoye.github.io/civilisationtheory/#multipolar-trap\" target=\"_blank\" rel=\"noopener\">multipolar trap</a>: the impersonal force by which competition sacrifices every value that does not contribute to winning. The name comes from Allen Ginsberg’s poem <em>Howl</em> (1956) and was given its current sense by Scott Alexander’s essay <em>Meditations on Moloch</em> (2014), which describes how arms races, market pressures and evolutionary selection each drive actors to trade away what they care about for competitive advantage. To speak of Moloch is to recognise that no one needs to intend a harmful outcome for a system to produce it."
+    "desc": "<em>Moloch</em> is a personification of the <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#multipolar-trap\" target=\"_blank\" rel=\"noopener\">multipolar trap</a>: the impersonal force by which competition sacrifices every value that does not contribute to winning. The name comes from Allen Ginsberg’s poem <em>Howl</em> (1956) and was given its current sense by Scott Alexander’s essay <em>Meditations on Moloch</em> (2014), which describes how arms races, market pressures and evolutionary selection each drive actors to trade away what they care about for competitive advantage. To speak of Moloch is to recognise that no one needs to intend a harmful outcome for a system to produce it."
    }
   ]
  }

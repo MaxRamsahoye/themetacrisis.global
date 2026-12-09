@@ -19,7 +19,7 @@ var ctDomains = [
     "id": "biodiversity-loss",
     "children": [],
     "title": "Biodiversity Loss & the Sixth Mass Extinction",
-    "desc": "<em>Biodiversity loss</em> is the decline in the variety of life – genes, species and ecosystems – driven by habitat destruction, overexploitation, climate change, pollution and invasive species. The intergovernmental IPBES assessment of 2019 estimated that around a million species face extinction, many within decades, and wildlife populations have fallen steeply since 1970. Many scientists describe a <em>sixth mass extinction</em> under way, the first caused by a single species. Biodiversity underpins the ecosystems on which food, water, climate and health depend; its loss is irreversible on any human timescale. See <a href=\"https://maxramsahoye.github.io/civilisationtheory/#planetary-boundaries\" target=\"_blank\" rel=\"noopener\">planetary boundaries</a> and <a href=\"https://maxramsahoye.github.io/civilisationtheory/#the-anthropocene\" target=\"_blank\" rel=\"noopener\">the Anthropocene</a>."
+    "desc": "<em>Biodiversity loss</em> is the decline in the variety of life – genes, species and ecosystems – driven by habitat destruction, overexploitation, climate change, pollution and invasive species. The intergovernmental IPBES assessment of 2019 estimated that around a million species face extinction, many within decades, and wildlife populations have fallen steeply since 1970. Many scientists describe a <em>sixth mass extinction</em> under way, the first caused by a single species. Biodiversity underpins the ecosystems on which food, water, climate and health depend; its loss is irreversible on any human timescale. See <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#planetary-boundaries\" target=\"_blank\" rel=\"noopener\">planetary boundaries</a> and <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#the-anthropocene\" target=\"_blank\" rel=\"noopener\">the Anthropocene</a>."
    },
    {
     "id": "planetary-boundaries",
@@ -28,13 +28,13 @@ var ctDomains = [
       "id": "crossed-planetary-boundaries",
       "children": [],
       "title": "The Seven/Nine Crossed Planetary Boundaries",
-      "desc": "Of the nine planetary boundaries defined by <a href=\"https://maxramsahoye.github.io/civilisationtheory/#johan-rockstrom\" target=\"_blank\" rel=\"noopener\">Johan Rockström</a> and colleagues, an assessment in 2023 found six already transgressed – climate change, biosphere integrity, land-system change, freshwater change, biogeochemical flows and novel entities – and the Planetary Health Check of 2025 added a seventh, ocean acidification. Only stratospheric ozone and atmospheric aerosol loading remain within their safe limits."
+      "desc": "Of the nine planetary boundaries defined by <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#johan-rockstrom\" target=\"_blank\" rel=\"noopener\">Johan Rockström</a> and colleagues, an assessment in 2023 found six already transgressed – climate change, biosphere integrity, land-system change, freshwater change, biogeochemical flows and novel entities – and the Planetary Health Check of 2025 added a seventh, ocean acidification. Only stratospheric ozone and atmospheric aerosol loading remain within their safe limits."
      },
      {
       "id": "safe-operating-space",
       "children": [],
       "title": "Safe Operating Space",
-      "desc": "The <em>safe operating space</em> for humanity is the range of conditions, bounded by the planetary boundaries, within which human societies can develop without risking abrupt and irreversible change to the Earth system. The concept, introduced by <a href=\"https://maxramsahoye.github.io/civilisationtheory/#johan-rockstrom\" target=\"_blank\" rel=\"noopener\">Johan Rockström</a> and colleagues in 2009, frames sustainability as staying within the stable state of the Holocene that made civilisation possible."
+      "desc": "The <em>safe operating space</em> for humanity is the range of conditions, bounded by the planetary boundaries, within which human societies can develop without risking abrupt and irreversible change to the Earth system. The concept, introduced by <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#johan-rockstrom\" target=\"_blank\" rel=\"noopener\">Johan Rockström</a> and colleagues in 2009, frames sustainability as staying within the stable state of the Holocene that made civilisation possible."
      },
      {
       "id": "tipping-points",
@@ -44,7 +44,7 @@ var ctDomains = [
      }
     ],
     "title": "Crossing Planetary Boundaries",
-    "desc": "<em>Planetary boundaries</em> are the limits of nine Earth-system processes – including climate change, biosphere integrity, land-system change and biogeochemical flows – within which humanity can continue to develop safely. The framework was introduced by <a href=\"https://maxramsahoye.github.io/civilisationtheory/#johan-rockstrom\" target=\"_blank\" rel=\"noopener\">Johan Rockström</a> and colleagues in 2009, and a 2023 assessment found six of the nine boundaries already transgressed. In their 2023 update, the framework’s authors reported that six of the nine boundaries – including climate change, biosphere integrity and the flows of nitrogen and phosphorus – had already been crossed."
+    "desc": "<em>Planetary boundaries</em> are the limits of nine Earth-system processes – including climate change, biosphere integrity, land-system change and biogeochemical flows – within which humanity can continue to develop safely. The framework was introduced by <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#johan-rockstrom\" target=\"_blank\" rel=\"noopener\">Johan Rockström</a> and colleagues in 2009, and a 2023 assessment found six of the nine boundaries already transgressed. In their 2023 update, the framework’s authors reported that six of the nine boundaries – including climate change, biosphere integrity and the flows of nitrogen and phosphorus – had already been crossed."
    },
    {
     "id": "the-great-simplification",
@@ -116,7 +116,7 @@ var ctDomains = [
       "id": "algorithmic-political-polarisation",
       "children": [],
       "title": "Algorithmic Political Polarisation",
-      "desc": "<em>Algorithmic political polarisation</em> is the deepening of political division by recommendation systems that learn what keeps people engaged and serve them more of it. Because content that provokes anger and confirms identity holds attention, the systems tend to push users towards more extreme and more homogeneous information environments. See <a href=\"https://maxramsahoye.github.io/civilisationtheory/#algorithmic-radicalisation\" target=\"_blank\" rel=\"noopener\">algorithmic radicalisation</a>."
+      "desc": "<em>Algorithmic political polarisation</em> is the deepening of political division by recommendation systems that learn what keeps people engaged and serve them more of it. Because content that provokes anger and confirms identity holds attention, the systems tend to push users towards more extreme and more homogeneous information environments. See <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#algorithmic-radicalisation\" target=\"_blank\" rel=\"noopener\">algorithmic radicalisation</a>."
      },
      {
       "id": "information-overload",
@@ -128,7 +128,7 @@ var ctDomains = [
       "id": "memetic-warfare",
       "children": [],
       "title": "Memetic Warfare",
-      "desc": "<em>Memetic warfare</em> is conflict waged through ideas, images and narratives designed to spread and change how people think and act. States, movements and individuals use it to sow division, demoralise opponents and shape elections, exploiting platforms that let messages travel faster than they can be checked. See <a href=\"https://maxramsahoye.github.io/civilisationtheory/#information-warfare\" target=\"_blank\" rel=\"noopener\">information warfare</a>."
+      "desc": "<em>Memetic warfare</em> is conflict waged through ideas, images and narratives designed to spread and change how people think and act. States, movements and individuals use it to sow division, demoralise opponents and shape elections, exploiting platforms that let messages travel faster than they can be checked. See <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#information-warfare\" target=\"_blank\" rel=\"noopener\">information warfare</a>."
      }
     ],
     "title": "Techno-Epistemic Dynamics",
@@ -157,7 +157,7 @@ var ctDomains = [
      }
     ],
     "title": "The Sensemaking Crisis",
-    "desc": "<em>The sensemaking crisis</em> is the failure of individuals and societies to make reliable sense of the world: to know what is true, whom to trust and what matters. It has technological causes, but also deeper ones in the successive shocks that modern thought has dealt to inherited frameworks of meaning – figured here as the Darwinian, Cartesian and Nietzschean crises. See <a href=\"https://maxramsahoye.github.io/civilisationtheory/#sensemaking\" target=\"_blank\" rel=\"noopener\">sensemaking</a>."
+    "desc": "<em>The sensemaking crisis</em> is the failure of individuals and societies to make reliable sense of the world: to know what is true, whom to trust and what matters. It has technological causes, but also deeper ones in the successive shocks that modern thought has dealt to inherited frameworks of meaning – figured here as the Darwinian, Cartesian and Nietzschean crises. See <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#sensemaking\" target=\"_blank\" rel=\"noopener\">sensemaking</a>."
    },
    {
     "id": "the-meaning-crisis",
@@ -216,7 +216,7 @@ var ctDomains = [
       "id": "us-versus-china",
       "children": [],
       "title": "US Civilisation versus Chinese Civilisation",
-      "desc": "The rivalry between <em>the United States and China</em> is increasingly framed as a contest between civilisations as well as states – liberal democracy against a Confucian-inflected party state – over technology, trade, Taiwan and the shape of world order. It is the central case of the <a href=\"https://maxramsahoye.github.io/civilisationtheory/#thucydides-trap\" target=\"_blank\" rel=\"noopener\">Thucydides trap</a>."
+      "desc": "The rivalry between <em>the United States and China</em> is increasingly framed as a contest between civilisations as well as states – liberal democracy against a Confucian-inflected party state – over technology, trade, Taiwan and the shape of world order. It is the central case of the <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#thucydides-trap\" target=\"_blank\" rel=\"noopener\">Thucydides trap</a>."
      },
      {
       "id": "global-south-and-indigenous-cultures",
@@ -303,7 +303,7 @@ var ctDomains = [
       "id": "antimicrobial-resistance",
       "children": [],
       "title": "Antimicrobial Resistance",
-      "desc": "<em>Antimicrobial resistance</em> is the evolution of bacteria, viruses, fungi and parasites to withstand the drugs used against them, so that infections become harder or impossible to treat. Driven by the overuse of antibiotics in medicine and agriculture, it threatens to undo a century of medical progress, making routine surgery, childbirth and cancer treatment dangerous again. The Review on Antimicrobial Resistance led by Jim O’Neill warned in 2016 that it could cause ten million deaths a year by 2050. It is a textbook <a href=\"https://maxramsahoye.github.io/civilisationtheory/#tragedy-of-the-commons\" target=\"_blank\" rel=\"noopener\">tragedy of the commons</a>: each prescription is individually rational, while the effectiveness of antibiotics is a shared resource being depleted. See <a href=\"https://maxramsahoye.github.io/civilisationtheory/#global-public-health-crisis\" target=\"_blank\" rel=\"noopener\">global public health crisis</a>."
+      "desc": "<em>Antimicrobial resistance</em> is the evolution of bacteria, viruses, fungi and parasites to withstand the drugs used against them, so that infections become harder or impossible to treat. Driven by the overuse of antibiotics in medicine and agriculture, it threatens to undo a century of medical progress, making routine surgery, childbirth and cancer treatment dangerous again. The Review on Antimicrobial Resistance led by Jim O’Neill warned in 2016 that it could cause ten million deaths a year by 2050. It is a textbook <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#tragedy-of-the-commons\" target=\"_blank\" rel=\"noopener\">tragedy of the commons</a>: each prescription is individually rational, while the effectiveness of antibiotics is a shared resource being depleted. See <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#global-public-health-crisis\" target=\"_blank\" rel=\"noopener\">global public health crisis</a>."
      }
     ],
     "title": "Global Public Health Crisis",
@@ -347,7 +347,7 @@ var ctDomains = [
       "id": "dark-triad-traits",
       "children": [],
       "title": "Dark Triad Traits",
-      "desc": "The <em>dark triad</em> is the cluster of three socially aversive personality traits identified by Delroy Paulhus and Kevin Williams in 2002: narcissism, Machiavellianism and psychopathy. Where institutions reward ruthlessness and self-promotion, people high in these traits may rise to positions of power. See the <a href=\"https://maxramsahoye.github.io/civilisationtheory/#psychopathic-selection-hypothesis\" target=\"_blank\" rel=\"noopener\">psychopathic selection hypothesis</a>."
+      "desc": "The <em>dark triad</em> is the cluster of three socially aversive personality traits identified by Delroy Paulhus and Kevin Williams in 2002: narcissism, Machiavellianism and psychopathy. Where institutions reward ruthlessness and self-promotion, people high in these traits may rise to positions of power. See the <a href=\"https://maxramsahoye.github.io/civilisationtheory.map/#psychopathic-selection-hypothesis\" target=\"_blank\" rel=\"noopener\">psychopathic selection hypothesis</a>."
      },
      {
       "id": "political-radicalisation",
