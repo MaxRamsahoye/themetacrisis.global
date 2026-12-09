@@ -39,8 +39,8 @@
   <meta property="og:site_name" content="The Metacrisis">
   <meta property="og:title" content="Readings — The Metacrisis">
   <meta property="og:description" content="A reading list for civilisation research, from The Civilisation Research Paradigm.">
-  <meta property="og:url" content="https://maxramsahoye.github.io/themetacrisis/readings/">
-  <meta property="og:image" content="https://maxramsahoye.github.io/themetacrisis/preview.png">
+  <meta property="og:url" content="https://maxramsahoye.github.io/themetacrisis.global/readings/">
+  <meta property="og:image" content="https://maxramsahoye.github.io/themetacrisis.global/preview.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -595,7 +595,7 @@
     // as it now stands, its links made to lead back there; the copy above
     // stays wherever it cannot be fetched
     (function () {
-      var url = location.hostname === 'maxramsahoye.github.io' ? '/civilisationresearchparadigm/readings/' : 'https://maxramsahoye.github.io/civilisationresearchparadigm/readings/';
+      var url = location.hostname === 'maxramsahoye.github.io' ? '/civilisationresearchparadigm/readings/' : 'https://maxramsahoye.github.io/civilisationresearch.paradigm/readings/';
       if (!window.fetch || !window.DOMParser) return;
       fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (text) {
         var doc = new DOMParser().parseFromString(text, 'text/html');
@@ -604,7 +604,7 @@
         [top, main].forEach(function (root) {
           root.querySelectorAll('a[href]').forEach(function (a) {
             var h = a.getAttribute('href');
-            if (h && h.charAt(0) !== '#' && !/^(https?:|mailto:)/.test(h)) a.setAttribute('href', new URL(h, 'https://maxramsahoye.github.io/civilisationresearchparadigm/readings/').href);
+            if (h && h.charAt(0) !== '#' && !/^(https?:|mailto:)/.test(h)) a.setAttribute('href', new URL(h, 'https://maxramsahoye.github.io/civilisationresearch.paradigm/readings/').href);
           });
         });
         document.querySelector('.rl-top-inner').innerHTML = top.innerHTML;

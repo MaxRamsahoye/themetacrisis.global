@@ -13,7 +13,7 @@ Usage (from the repository root): python3 tools/make-decomposed-pages.py
 import os
 import re
 
-SITE = 'https://maxramsahoye.github.io/themetacrisis/'
+SITE = 'https://maxramsahoye.github.io/themetacrisis.global/'
 
 src = open('tools/make-diagram-pages.py', encoding='utf-8').read()
 HEAD = re.search(r"HEAD = '''(.*?)'''", src, re.S).group(1)

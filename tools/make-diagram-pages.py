@@ -15,7 +15,7 @@ Usage (from the repository root): python3 tools/make-diagram-pages.py
 """
 import os
 
-SITE = 'https://maxramsahoye.github.io/themetacrisis/'
+SITE = 'https://maxramsahoye.github.io/themetacrisis.global/'
 
 HEAD = '''<!DOCTYPE html>
 <html lang="en">

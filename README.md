@@ -1,2 +1,2 @@
-# themetacrisis
-https://maxramsahoye.github.io/themetacrisis/
+# themetacrisis.global
+https://maxramsahoye.github.io/themetacrisis.global/
