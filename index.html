@@ -692,6 +692,7 @@
     html.hero-wait .frame-header,
     html.hero-wait .top-nav,
     html.hero-wait .left-controls,
+    html.hero-wait .article-header .article-status,
     html.hero-wait .article-header .article-author,
     html.hero-wait .article-header .title-line,
     html.hero-wait .article-header .article-subtitle,
@@ -706,12 +707,14 @@
       animation: hero-fade 1.2s ease-out backwards;
     }
 
+    html.hero-in .article-header .article-status,
     html.hero-in .article-header .article-author,
     html.hero-in .article-header .title-line,
     html.hero-in .article-header .article-subtitle {
       animation: hero-rise 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
     }
 
+    html.hero-in .article-header .article-status { animation-delay: 0.15s; }
     html.hero-in .article-header .article-author { animation-delay: 0.25s; }
     html.hero-in .article-header .title-line:nth-child(1) { animation-delay: 0.4s; }
     html.hero-in .article-header .title-line:nth-child(2) { animation-delay: 0.52s; }
@@ -731,6 +734,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      html.hero-in .article-header .article-status,
       html.hero-in .article-header .article-author,
       html.hero-in .article-header .title-line,
       html.hero-in .article-header .article-subtitle {
@@ -2049,6 +2053,16 @@
       text-decoration-color: currentColor;
     }
 
+    /* above the author: the paper's status, with a link to its notes on AI
+       use on The Civilisational Papers */
+    .article-status {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
     /* author, title and subtitle on the left; sitemap on the right */
     /* the footer spans the central text column exactly: the left block starts
        at its left edge and the menu ends at its right edge (the column is 760px,
@@ -2864,6 +2878,7 @@
       <main class="main-area">
         <article>
           <div class="article-header">
+            <p class="article-status">Work-in-Progress &ndash; Currently AI-assisted (see notes on AI use <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/ai-use/" target="_blank" rel="noopener">here</a>)</p>
             <p class="article-author"><a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a></p>
             <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">The Metacrisis:</span><span class="title-line">as Problem Complex, Generative</span><span class="title-line">Dynamics and Attractor States</span></a></h1>
             <p class="article-subtitle">Foundational conceptual engineering &ndash; deconfusion, differentiation, decomposition &ndash; of the metacrisis frame.</p>
