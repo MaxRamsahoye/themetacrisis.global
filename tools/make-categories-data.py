@@ -13,7 +13,7 @@ import re
 import sys
 
 src = open(sys.argv[1], encoding='utf-8').read()
-CT = 'https://maxramsahoye.github.io/civilisationtheory/'
+CT = 'https://maxramsahoye.github.io/civilisationtheory.map/'
 
 # the Map's own tree of the generative dynamics
 m = re.search(r"\{ head: 'Generative Dynamics', entry: 'generative-dynamics'.*?items: \[(.*?)\n      \] \}", src, re.S)

@@ -160,9 +160,9 @@
     'problem-main': { section: 'view-network', title: 'Problem Complex', slug: 'problem-complex', wideDesc: true,
       desc: 'What makes the crises of the metacrisis a complex rather than a list is that they compound one another. Each line joins two of the <a href="../#problem-complex">six domains</a>: select one to see the crises each drives in the other, and the possibilities that run the other way; select a domain to see its lines.' },
     'problem-domains-alt': { section: 'view-domains', title: 'Problem Complex: Domains', slug: 'problem-complex-domains',
-      desc: 'Each domain of the <a href="../#problem-complex">problem complex</a> as <a href="https://maxramsahoye.github.io/civilisationtheory/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a> sets it out: the crises, trajectories and risks within it, branch by branch.' },
+      desc: 'Each domain of the <a href="../#problem-complex">problem complex</a> as <a href="https://maxramsahoye.github.io/civilisationtheory.map/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a> sets it out: the crises, trajectories and risks within it, branch by branch.' },
     'generative-main': { section: 'view-categories', title: 'Generative Dynamics: Categories', slug: 'generative-dynamics',
-      desc: 'The generative dynamics in their six categories, as <a href="https://maxramsahoye.github.io/civilisationtheory/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a> and the <a href="../#categorisation">article</a> set them out: from the game-theoretic to the mytho-poetic.' },
+      desc: 'The generative dynamics in their six categories, as <a href="https://maxramsahoye.github.io/civilisationtheory.map/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a> and the <a href="../#categorisation">article</a> set them out: from the game-theoretic to the mytho-poetic.' },
     'generative-chains-alt': { section: 'view-chains', title: 'Generative Dynamics: Chains', slug: 'generative-dynamics-chains',
       desc: 'The <a href="../#generative-dynamics">generative dynamics</a> as chains: three emergent civilisational patterns running down through geopolitics and economics, game, systems and evolutionary theory, to their ontological roots.' },
     'generative-verticals-alt': { section: 'view-verticals', title: 'Generative Dynamics: Verticals', slug: 'generative-dynamics-verticals',
@@ -386,7 +386,7 @@
         var n = byId[id], trail = [], p = n.parentNode;
         while (p) { trail.unshift(p.depth === 0 ? short(p) + ' Crisis' : p.title); p = p.parentNode; }
         out.innerHTML = '<p class="dg-eyebrow">' + (trail.length ? trail.join(' &middot; ') : 'Domain of the problem complex') + '</p><h2>' + n.title + '</h2><p>' + n.desc + '</p>' +
-          '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + n.id + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>';
+          '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory.map/#' + n.id + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>';
       });
       choose(d.id);
     }
@@ -509,12 +509,12 @@
           cat.items.map(function (it) {
             var parent = it.parent && byId[it.parent];
             return '<div class="dg-block"><p class="dg-eyebrow">' + (parent ? parent.title : cat.label) + '</p><h3 class="dg-gen-title">' + it.title + '</h3><p>' + it.desc + '</p>' +
-              '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + it.id + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p></div>';
+              '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory.map/#' + it.id + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p></div>';
           }).join('');
         return;
       }
       var it = byId[id], parent = it.parent && byId[it.parent];
-      var link = '<a href="https://maxramsahoye.github.io/civilisationtheory/#' + it.id + '" target="_blank" rel="noopener">The Civilisational Map</a>';
+      var link = '<a href="https://maxramsahoye.github.io/civilisationtheory.map/#' + it.id + '" target="_blank" rel="noopener">The Civilisational Map</a>';
       out.innerHTML = '<p class="dg-eyebrow">' + it.cat + (parent ? ' &middot; ' + parent.title : '') + '</p><h2>' + it.title + '</h2><p>' + it.desc + '</p>' +
         '<p class="dg-hint">Its entry in ' + link + '.</p>';
     });
@@ -709,7 +709,7 @@
     // (the model's own three in its words; the rest after it, their
     // definitions from The Civilisational Map)
     function sourceNote(d) {
-      var map = '<a href="https://maxramsahoye.github.io/civilisationtheory/#' + d.id + '" target="_blank" rel="noopener">The Civilisational Map</a>';
+      var map = '<a href="https://maxramsahoye.github.io/civilisationtheory.map/#' + d.id + '" target="_blank" rel="noopener">The Civilisational Map</a>';
       return d.cem ? '<p class="dg-hint dg-source-note">From <a href="' + cemSource + '#' + d.anchor + '" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>' +
           (plain(d.cem) !== plain(d.title) ? ', as ' + d.cem : '') + '; its entry in ' + map + '.</p>'
         : '<p class="dg-hint dg-source-note">Decomposed after <a href="' + cemSource + '" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>; its definition from ' + map + '.</p>';
@@ -766,7 +766,7 @@
       });
       return res;
     }
-    var genLink = function (g) { return '<a href="https://maxramsahoye.github.io/civilisationtheory/#' + g + '" target="_blank" rel="noopener">' + gens[g].title + '</a>'; };
+    var genLink = function (g) { return '<a href="https://maxramsahoye.github.io/civilisationtheory.map/#' + g + '" target="_blank" rel="noopener">' + gens[g].title + '</a>'; };
     // the selection: one card in each column at most. A category shows its
     // generators, all of them selected; a generator narrows to itself; a
     // domain or attractor selects every generator leading to it; a
@@ -866,7 +866,7 @@
           '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
           (opts.order ? leadsTable(byOrder(lit).map(function (l) { return { to: l.to, text: l.how + through(l) }; }))
             : list(lit.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.how + through(l); }))) +
-          '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + G + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>';
+          '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory.map/#' + G + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>';
       } else if (T) {
         var t = targetOf[T], cl = catLinks.filter(function (x) { return x.from === state.cat && x.to === T; })[0];
         var owns = lit.filter(function (l) { return l.own; });

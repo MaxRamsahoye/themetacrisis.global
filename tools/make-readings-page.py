@@ -15,8 +15,8 @@ import os
 import re
 import sys
 
-SITE = 'https://maxramsahoye.github.io/themetacrisis/'
-SOURCE = 'https://maxramsahoye.github.io/civilisationresearchparadigm/readings/'
+SITE = 'https://maxramsahoye.github.io/themetacrisis.global/'
+SOURCE = 'https://maxramsahoye.github.io/civilisationresearch.paradigm/readings/'
 
 src = open(sys.argv[1], encoding='utf-8').read()
 CSS = re.search(r'<style>(.*?)</style>', src, re.S).group(1)

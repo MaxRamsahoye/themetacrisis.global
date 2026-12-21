@@ -12,7 +12,7 @@ Usage (from the repository root): python3 tools/make-timeline-page.py
 import os
 import re
 
-SITE = 'https://maxramsahoye.github.io/themetacrisis/'
+SITE = 'https://maxramsahoye.github.io/themetacrisis.global/'
 DEFINED = 'https://maxramsahoye.github.io/themetacrisis.defined/'
 
 src = open('tools/make-diagram-pages.py', encoding='utf-8').read()

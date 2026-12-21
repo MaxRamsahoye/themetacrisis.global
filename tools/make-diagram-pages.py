@@ -15,7 +15,7 @@ Usage (from the repository root): python3 tools/make-diagram-pages.py
 """
 import os
 
-SITE = 'https://maxramsahoye.github.io/themetacrisis/'
+SITE = 'https://maxramsahoye.github.io/themetacrisis.global/'
 
 HEAD = '''<!DOCTYPE html>
 <html lang="en">
@@ -160,7 +160,7 @@ SOURCE = ('    <p class="dg-source wide-top">Adapted from <a href="https://maxra
           '<em>The Metacrisis Map</em></a>; the page follows the diagram pages of <a href="https://maxramsahoye.github.io/complexemergencemodel.systems/diagram/" '
           'target="_blank" rel="noopener"><em>Complex Emergence</em></a> and <a href="https://maxramsahoye.github.io/mechanicsofmetautopia.ai/diagrams/" '
           'target="_blank" rel="noopener"><em>The Mechanics of Meta-Utopia</em></a>. Terms are defined in '
-          '<a href="https://maxramsahoye.github.io/civilisationtheory/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a>.</p>\n')
+          '<a href="https://maxramsahoye.github.io/civilisationtheory.map/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a>.</p>\n')
 
 
 def section(view_id, hint, wide=False, inner=None, label=''):
