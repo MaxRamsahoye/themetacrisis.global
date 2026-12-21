@@ -2062,7 +2062,7 @@
       font-family: 'IBM Plex Sans', sans-serif;
       font-size: 14px;
       letter-spacing: 0.01em;
-      color: var(--muted);
+      color: var(--link-blue);
       margin: 0 0 10px;
     }
 
@@ -2071,6 +2071,23 @@
     .article-header .article-author {
       position: relative;
       top: -28px;
+    }
+
+    /* the status higher again, clear of the author (as on
+       civilisationresearch.paradigm) */
+    .article-header .article-status {
+      top: -64px;
+    }
+
+    @media (max-width: 600px) {
+      .article-header .article-status {
+        top: -40px;
+      }
+    }
+
+    /* (its link in the same accent) */
+    html .article-header .article-status a.author-link {
+      color: inherit;
     }
 
     /* author, title and subtitle on the left; sitemap on the right */
