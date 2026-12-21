@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the Timeline page, timeline/: the macrohistorical civilisational
 process of the metacrisis, from protocrisis to hypercrisis - the diagram that
-closes the (hidden) article of themetacrisisdefined, kept here as
+closes the (hidden) article of themetacrisis.defined, kept here as
 tools/timeline/diagram.svg.
 
 It shares the head of the diagrams pages (tools/make-diagram-pages.py), on
@@ -13,7 +13,7 @@ import os
 import re
 
 SITE = 'https://maxramsahoye.github.io/themetacrisis/'
-DEFINED = 'https://maxramsahoye.github.io/themetacrisisdefined/'
+DEFINED = 'https://maxramsahoye.github.io/themetacrisis.defined/'
 
 src = open('tools/make-diagram-pages.py', encoding='utf-8').read()
 HEAD = re.search(r"HEAD = '''(.*?)'''", src, re.S).group(1)
@@ -22,7 +22,7 @@ HEAD = HEAD.replace('<body class="no-band diagram-page" data-show="overview-main
 HEAD = re.sub(r'\s*<!-- \?embed:.*?</script>', '', HEAD, flags=re.S)
 
 # the timeline: drawn in the ink, hairline rules, the stages in italic, the
-# dates and notes in the muted ink (after themetacrisisdefined)
+# dates and notes in the muted ink (after themetacrisis.defined)
 CSS = '''    .timeline-figure { width: var(--wide-col); margin: 8px 0 140px calc((100% - var(--wide-col)) / 2); }
     .timeline-figure .figure-title { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.3; text-align: center; }
     .timeline-figure .figure-subtitle { margin: 6px 0 44px; font-family: var(--serif); font-size: 24px; font-style: italic; color: var(--muted); text-align: center; }
