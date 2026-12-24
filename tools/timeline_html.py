@@ -18,7 +18,7 @@ STAGES = [
     ('', 'Classical Antiquity &amp; The Axial Age', '', ['Ancient Philosophy: Western, Eastern',
                                                        'World-Religions: Buddhism, Confucianism, Judaism, Christianity, Islam']),
     ('', 'Urban Revolution', '', ['Ancient Civilisations: Egypt, India, China']),
-    ('', 'Neolithic (Agricultural) Revolution', '&minus;12,000', ['Hunter-Gatherers to Settled Agriculture']),
+    ('', 'Neolithic (Agricultural) Revolution', '&minus;12,000', ['Nomad Hunter-Gatherer Tribes to Settled Agricultural Civilisations']),
 ]
 
 # (name, first row, last row, small line)
