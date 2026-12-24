@@ -493,3 +493,7 @@ button.tlx-sp-arrow:focus-visible { outline: 2px solid var(--tl-accent); outline
   .tlx-sp-grid { grid-template-columns: 30px 46px 28px minmax(0, 1fr) 34px; }
   .tlx-sp-arrow span { font-size: 12px; }
 }
+
+/* (more room again around the spine and the cards) */
+[data-tl-views] .tl-view[data-view="spine"], [data-tl-views] .tl-view[data-view="cards"] { margin: 112px 0 128px; }
+@media (max-width: 700px) { [data-tl-views] .tl-view[data-view="spine"], [data-tl-views] .tl-view[data-view="cards"] { margin: 64px 0 80px; } }
