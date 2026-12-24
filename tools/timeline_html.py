@@ -33,7 +33,9 @@ DESC = ('A diagram of the macrohistorical civilisational process of <a class="pl
         'from the Neolithic Revolution to the (Artificial) Intelligence Revolution. It introduces the neologisms of the protocrisis and the '
         'hypercrisis to indicate the early-stage and late-stage of the metacrisis and represent a synthesis of the civilisational and modernist views.')
 
-AXIS = 'Military-Economic Adaptationism &amp; Cultural Evolution'
+AXIS = 'Military-Economic &amp; Cultural-Psychological Adaptationism'
+# (the spine sets it across, on three lines)
+AXIS_LINES = ('Military-Economic &amp;', 'Cultural-Psychological', 'Adaptationism')
 
 # what the panel beneath says of each period and stage (after the essay of
 # themetacrisis.defined, 'What is the Metacrisis and What Should it Be?')
@@ -57,9 +59,13 @@ TEXT = {
                     'economic and evolutionary constraints of the first settled, proto-state-market societies.'],
     's1': ['The present stage, and the one to come: the development of (artificial) intelligence, and with it the '
            'possibility of AI-Exterminism.'],
-    'drive': ['The drive beneath the whole process, from the Neolithic Revolution to the present: the competitive '
-              'adaptation of societies to one another, in military and economic power, and the cultural evolution '
-              'that carries what succeeds from one stage to the next.'],
+    'drive': ['The drive beneath the whole process, from the Neolithic Revolution to the present. Civilisations '
+              'under sustained competitive pressure selectively favour institutions, technologies and strategies '
+              'optimised for military and economic dominance, regardless of their broader costs to wellbeing or '
+              'sustainability.',
+              'The same selection pressure operates on minds and cultures, favouring dispositions &ndash; tribalism, '
+              'status-seeking, short-termism &ndash; that succeed at competition even when they degrade long-run '
+              'collective welfare.'],
     's2': ['From the mid-twentieth century, the Great Acceleration of human activity and its impact on the Earth system, '
            'after the two world wars and in the shadow of the twin nuclei problem: nuclear and bio technology.'],
     's3': ['From the nineteenth century, the Industrial Revolution, on the thought of the Age of Enlightenment, sets '
@@ -148,7 +154,7 @@ def _spine():
                    '<span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">%s</span>%s</span></button>'
                    % (' is-late' if late else '', i, i, i, title,
                       ('<span class="tlx-notes">%s</span>' % ' &middot; '.join(notes)) if notes else ''))
-    out.append('      <button class="tlx-sp-arrow" type="button" aria-pressed="false" data-key="drive" style="grid-row:1 / %d"><span>%s</span></button>' % (n + 1, AXIS))
+    out.append('      <button class="tlx-sp-arrow" type="button" aria-pressed="false" data-key="drive" style="grid-row:1 / %d"><span>%s</span></button>' % (n + 1, ' '.join('<b>%s</b>' % x for x in AXIS_LINES)))
     out.append('    </div>')
     out.append('  </div>')
     return '\n'.join(out)

@@ -113,8 +113,8 @@ CSS = '''    /* the essay in the article's text column: as wide (760px, 660px at
     .essay-notes .essay-mark { font-size: 1em; vertical-align: 0; margin: 0; }
     .essay-head .essay-subtitle { margin: 14px 0 0; font-style: italic; font-size: 1.05em; line-height: 1.35; color: var(--muted); text-wrap: balance; }
     /* the subtitle as on the Timeline: Inter, grey */
-    .appendix-page .page-subtitle { margin: 14px 0 0; font-family: var(--sans); font-weight: 400; font-size: 20px; font-style: normal; line-height: 1.3; color: var(--muted); }
-    @media (max-width: 700px) { .appendix-page .page-subtitle { font-size: 19px; } }
+    .appendix-page .page-subtitle { margin: 14px 0 0; font-family: var(--sans); font-weight: 400; font-style: normal; line-height: 1.3; color: var(--muted); }
+    @media (max-width: 699.98px) { .appendix-page .page-subtitle { font-size: 19px; } }
     .appendix-page .diagram-head .essay-byline { margin: 28px 0 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 17px; color: var(--muted); }
     .diagram-head .essay-byline a { color: inherit; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: transparent; }
     .diagram-head .essay-byline a:hover { text-decoration-color: currentColor; }
@@ -207,7 +207,7 @@ page = (HEAD.format(b=b, title='Appendix — The Metacrisis', site=SITE, url=SIT
         '    <article class="essay" id="essay">\n' + essay.rstrip() + '\n    </article>\n' +
         timeline_html.SCRIPT + '\n' + TONE_SCRIPT + '\n' + FOOT.format(b=b))
 page = page.replace('  <style>\n', '  <style>\n' + CSS, 1)
-page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl10">\n  <style>\n', 1)
+page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl14">\n  <style>\n', 1)
 os.makedirs('appendix', exist_ok=True)
 open('appendix/index.html', 'w', encoding='utf-8').write(page)
 print('Wrote appendix/index.html')

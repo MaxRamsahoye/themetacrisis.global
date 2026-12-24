@@ -497,3 +497,33 @@ button.tlx-sp-arrow:focus-visible { outline: 2px solid var(--tl-accent); outline
 /* (more room again around the spine and the cards) */
 [data-tl-views] .tl-view[data-view="spine"], [data-tl-views] .tl-view[data-view="cards"] { margin: 112px 0 128px; }
 @media (max-width: 700px) { [data-tl-views] .tl-view[data-view="spine"], [data-tl-views] .tl-view[data-view="cards"] { margin: 64px 0 80px; } }
+
+/* spine: the drive set across, on three lines, beside its arrow */
+@media (min-width: 701px) {
+  .tlx-sp-grid { grid-template-columns: 176px 200px 92px 36px minmax(0, 1fr) 210px; }
+  button.tlx-sp-arrow { justify-content: flex-start; padding-left: 28px; }
+  .tlx-sp-arrow::before { left: 0; }
+  .tlx-sp-arrow::after { left: -4px; }
+  .tlx-sp-arrow span { writing-mode: horizontal-tb; transform: none; background: none; padding: 0; white-space: normal;
+    font-size: 13px; line-height: 1.55; letter-spacing: 0.07em; }
+  .tlx-sp-arrow span b { display: block; font-weight: inherit; }
+}
+@media (max-width: 700px) { .tlx-sp-arrow span b { font-weight: inherit; } }
+@media (min-width: 701px) {
+  .tlx-sp-grid { grid-template-columns: 176px 200px 92px 36px minmax(0, 1fr) max-content; }
+  button.tlx-sp-arrow { padding-left: 22px; }
+  .tlx-sp-arrow span { font-size: 12px; letter-spacing: 0.05em; }
+  .tlx-sp-arrow span b { white-space: nowrap; }
+}
+@media (min-width: 701px) and (max-width: 1180px) {
+  .tlx-sp-grid { grid-template-columns: 112px 150px 72px 30px minmax(0, 1fr) max-content; }
+  .tlx-sp-meta-name { font-size: 26px; }
+  .tlx-sp-period .tlx-name { font-size: 28px; }
+  .tlx-sp .tlx-title { font-size: 22px; }
+  .tlx-sp-arrow span { font-size: 11px; }
+  button.tlx-sp-arrow { padding-left: 16px; }
+}
+@media (min-width: 701px) { .tlx-sp-stage { padding-right: 36px !important; } }
+@media (min-width: 1181px) { .tlx-sp-grid { grid-template-columns: 156px 196px 88px 36px minmax(0, 1fr) max-content; } }
+@media (min-width: 1181px) { .tlx-sp-grid { grid-template-columns: 176px 190px 84px 34px minmax(0, 1fr) max-content; } }
+@media (min-width: 701px) { .tlx-sp-meta small { white-space: nowrap; } }
