@@ -18,7 +18,7 @@ STAGES = [
     ('', 'Classical Antiquity &amp; The Axial Age', '', ['Ancient Philosophy: Western, Eastern',
                                                        'World-Religions: Buddhism, Confucianism, Judaism, Christianity, Islam']),
     ('', 'Urban Revolution', '', ['Ancient Civilisations: Egypt, India, China']),
-    ('', 'Neolithic (Agricultural) Revolution', '&minus;12,000', []),
+    ('', 'Neolithic (Agricultural) Revolution', '&minus;12,000', ['Hunter-Gatherers to Settled Agriculture']),
 ]
 
 # (name, first row, last row, small line)
@@ -41,43 +41,68 @@ AXIS_LINES = ('Military-Economic &amp;', 'Cultural-Psychological', 'Adaptationis
 # themetacrisis.defined, 'What is the Metacrisis and What Should it Be?')
 TEXT = {
     'metacrisis': ['The macrohistorical civilisational process of the metacrisis, from the Neolithic Revolution to the '
-                   '(Artificial) Intelligence Revolution. On the civilisational view, its root causes were put down when '
-                   'the darker angels of human nature met the new conditions of the Holocene; on the modernist view, it '
-                   'is a product of modernity, set in motion by the Enlightenment.',
-                   'The timeline integrates the two: an early stage, the <em>protocrisis</em>, in which the drivers and '
-                   'causes of the metacrisis develop across macrohistorical time, and a late stage, the '
-                   '<em>hypercrisis</em>, in which they are amplified into the global, critical and terminal crisis of '
-                   'the present.'],
-    'hypercrisis': ['The late stage of the metacrisis, from proto-globalisation to the present: the period the modernist '
-                    'view takes for the whole. It emphasises amplification and consequences, distinct to the '
-                    'contemporary period &ndash; the global, critical and terminal nature of the metacrisis, as '
-                    'advanced, technological, globalised civilisation comes to interfere with the biosphere at '
-                    'planetary scale.'],
-    'protocrisis': ['The early stage of the metacrisis, from the Neolithic Revolution to proto-globalisation: the period '
-                    'the civilisational view puts at its root. It emphasises drivers and causes, continuous across '
-                    'time &ndash; the evolutionary, developmental and recurring nature of the metacrisis, in the '
-                    'economic and evolutionary constraints of the first settled, proto-state-market societies.'],
-    's1': ['The present stage, and the one to come: the development of (artificial) intelligence, and with it the '
-           'possibility of AI-Exterminism.'],
-    'drive': ['The drive beneath the whole process, from the Neolithic Revolution to the present. Civilisations '
-              'under sustained competitive pressure selectively favour institutions, technologies and strategies '
-              'optimised for military and economic dominance, regardless of their broader costs to wellbeing or '
-              'sustainability.',
+                   '(Artificial) Intelligence Revolution: one process, in two stages.',
+                   'On the civilisational view, its root causes were put down when the darker angels of human nature met '
+                   'the new conditions of the Holocene. On the modernist view, it is a product of modernity, set in '
+                   'motion by the period and thought of the Enlightenment.',
+                   'The timeline integrates the two: an early stage, the <em>protocrisis</em>, in which its drivers and '
+                   'causes develop across macrohistorical time, and a late stage, the <em>hypercrisis</em>, in which '
+                   'they are amplified into the global, critical and terminal crisis of the present.'],
+    'hypercrisis': ['The late stage of the metacrisis, from proto-globalisation to the present: the stage the modernist '
+                    'view describes, and takes for the whole.',
+                    'It emphasises amplification and consequences, distinct to the contemporary period &ndash; the '
+                    'global, critical and terminal nature of the metacrisis.',
+                    'Its mark is the rise of an advanced, technological, globalised civilisation: its planetary-scale '
+                    'interference with the biosphere, and the first civilisation-terminating technology.'],
+    'protocrisis': ['The early stage of the metacrisis, from the Neolithic Revolution to around 1500: the stage the '
+                    'civilisational view describes, in which the drivers of the metacrisis develop.',
+                    'It emphasises drivers and causes, continuous across time &ndash; the evolutionary, developmental '
+                    'and recurring nature of the metacrisis.',
+                    'Its roots lie in the economic and evolutionary constraints of the early proto-state-market '
+                    'complexes. Those most adept at status competition and conquest were selected for, as individuals '
+                    'and as groups, and societies fell into competitive traps: arms races, races to the bottom and '
+                    'status races.'],
+    'drive': ['Civilisations under sustained competitive pressure selectively favour institutions, technologies and '
+              'strategies optimised for military and economic dominance, regardless of their broader costs to wellbeing '
+              'or sustainability.',
               'The same selection pressure operates on minds and cultures, favouring dispositions &ndash; tribalism, '
               'status-seeking, short-termism &ndash; that succeed at competition even when they degrade long-run '
-              'collective welfare.'],
-    's2': ['From the mid-twentieth century, the Great Acceleration of human activity and its impact on the Earth system, '
-           'after the two world wars and in the shadow of the twin nuclei problem: nuclear and bio technology.'],
+              'collective welfare.',
+              'It runs beneath both stages. On the civilisational view, the races it sets going, for status, security '
+              'and advantage, are the main drivers of the metacrisis today.'],
+    's1': ['The present stage, and the one to come: the development of (artificial) intelligence.',
+           'With it comes the possibility of AI-Exterminism &ndash; among the contributors to global catastrophic risk '
+           'into which, on the civilisational view, the old competitive traps have now branched.',
+           'It is the latest stage of the hypercrisis, in which the drivers of the metacrisis reach their most critical '
+           'and terminal form.'],
+    's2': ['From the mid-twentieth century, the Great Acceleration of human activity and its impact on the Earth system.',
+           'It follows the two world wars and the Atomic Age, in the shadow of the twin nuclei problem: nuclear and bio '
+           'technology.',
+           'For some, this is where the metacrisis itself begins: with planetary-scale interference with the biosphere, '
+           'and the first civilisation-terminating technology.'],
     's3': ['From the nineteenth century, the Industrial Revolution, on the thought of the Age of Enlightenment, sets '
-           'technological civilisation on its modern course &ndash; for the modernist view, where the metacrisis begins.'],
+           'technological civilisation on its modern course.',
+           'For the modernist view, this is where the metacrisis begins: a cultural paradigm of empiricism, '
+           'reductionism and rationalism comes to dominate a globalised, market-based civilisation.',
+           'For the civilisational view, it exacerbates a process begun long before, with the Neolithic Revolution.'],
     's4': ['From around 1500, the beginnings of a world system: the order of sovereign states of the Peace of '
-           'Westphalia, and the chartered trading empires of the East India Company. The threshold between the '
-           'protocrisis and the hypercrisis.'],
+           'Westphalia, and the chartered trading empires of the East India Company.',
+           'It is the threshold between the two stages, where the protocrisis ends and the hypercrisis begins.',
+           'From here, the drivers that developed in the protocrisis begin to be amplified on a global scale.'],
     's5': ['The age of the ancient philosophies, Western and Eastern, and of the world-religions: Buddhism, '
-           'Confucianism, Judaism, Christianity and Islam.'],
-    's6': ['The first cities and states: the ancient civilisations of Egypt, India and China.'],
+           'Confucianism, Judaism, Christianity and Islam.',
+           'A stage of the protocrisis, in which the drivers of the metacrisis continue to develop.'],
+    's6': ['The first cities and states: the ancient civilisations of Egypt, India and China.',
+           'For the civilisational view, these early proto-state-market complexes are where its cause lies: in their '
+           'economic and evolutionary constraints, and the developmental process they set in motion.',
+           'Communities more effective at conquest tended to outcompete their neighbours and grow.'],
     's7': ['Around twelve thousand years ago, the transition from nomadic hunter-gatherer societies to settled '
-           'agricultural civilisations &ndash; where the civilisational view locates the origin of the metacrisis.'],
+           'agricultural civilisations.',
+           'Here the civilisational view locates the origin of the metacrisis: the darker angels of human nature '
+           '&ndash; status competition, power corrupting, the authoritarian impulse &ndash; meet the new conditions of '
+           'the Holocene, such as lootable resources.',
+           'The deep Anthropocene view places the origin earlier still, in stone tools and fire; the agricultural '
+           'revolution is, in Daniel Schmachtenberger&rsquo;s words, &lsquo;a major step function&rsquo;.'],
 }
 
 
