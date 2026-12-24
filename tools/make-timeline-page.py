@@ -33,10 +33,9 @@ CSS = '''    /* the switch between the views, above the diagram on the right */
     @media (max-width: 700px) { .timeline-figure .tl-controls { justify-content: flex-start; } }
     .timeline-figure { width: var(--wide-col); margin: 8px 0 140px calc((100% - var(--wide-col)) / 2); }
     .timeline-page .page-title { text-wrap: balance; }
-    /* the subtitle as in the article's header (and the Appendix's) */
-    .timeline-page .page-subtitle { margin: 18px 0 28px; font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.3; color: var(--canvas-ink); }
-    @media (max-width: 960px) { .timeline-page .page-subtitle { font-size: 22px; } }
-    @media (max-width: 600px) { .timeline-page .page-subtitle { font-size: 19px; } }
+    /* the subtitle as in the diagram section of the Appendix: Inter, grey */
+    .timeline-page .page-subtitle { margin: 14px 0 28px; font-family: var(--sans); font-weight: 400; font-size: 20px; font-style: normal; line-height: 1.3; color: var(--muted); }
+    @media (max-width: 700px) { .timeline-page .page-subtitle { font-size: 19px; } }
 '''
 
 FOOT = '''  </main>
