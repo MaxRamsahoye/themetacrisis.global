@@ -66,14 +66,13 @@
        running up to 240px into the right margin (and clear of the window's
        edge), the type scaled down to fit where it must */
     @media (min-width: 700px) {
-      .appendix-page .diagram-head { --fit: min(var(--col) + 240px, 50vw + var(--col) / 2 - 48px); }
+      .appendix-page .diagram-head { --fit: var(--wide-col); }
       .appendix-page .page-title, .appendix-page .page-subtitle { width: max-content; max-width: none; white-space: nowrap; text-wrap: nowrap; }
       .appendix-page .page-title { font-size: min(52px, var(--fit) / 20.9); }
       .appendix-page .page-subtitle { font-size: min(26px, var(--fit) / 31.4); }
     }
     /* the title section in the essay's text column */
-    .appendix-page .diagram-top.wide-top { --col: min(760px, 100vw - 48px); width: var(--col); margin-left: calc(50% - var(--col) / 2); margin-right: 0; }
-    @media (max-width: 1180px) { .appendix-page .diagram-top.wide-top { --col: min(660px, 100vw - 48px); } }
+    /* (the title and subtitle on the wide column, as on the Timeline and the Genealogy) */
     .page-title i { font-family: var(--serif); font-weight: 400; font-size: 1.08em; letter-spacing: 0; }
     .page-title .essay-mark { font-size: 0.45em; vertical-align: 1.1em; line-height: 0; margin-left: 0.08em; font-weight: 500; }
     .essay-title { margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
