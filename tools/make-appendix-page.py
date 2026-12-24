@@ -92,13 +92,15 @@ CSS = '''    /* the essay in the article's text column: as wide (760px, 660px at
     .essay-head { margin: 0 0 28px; }
     .page-title .nowrap { white-space: nowrap; }
     .appendix-page .page-title { text-wrap: balance; }
+    /* (the title in one face: its Metacrisis in the title's own font, not the serif italic) */
+    .appendix-page .page-title :is(i, em) { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; font-size: inherit; }
     /* the title and the subtitle each on one line: like the article's title,
        running up to 240px into the right margin (and clear of the window's
        edge), the type scaled down to fit where it must */
     @media (min-width: 700px) {
       .appendix-page .diagram-head { --fit: var(--wide-col); }
       .appendix-page .page-title, .appendix-page .page-subtitle { width: max-content; max-width: none; white-space: nowrap; text-wrap: nowrap; }
-      .appendix-page .page-title { font-size: min(52px, var(--fit) / 20.9); }
+      .appendix-page .page-title { font-size: min(52px, var(--fit) / 21.8); }
       .appendix-page .page-subtitle { font-size: min(20px, var(--fit) / 39); }
     }
     /* the title section in the essay's text column */
@@ -187,7 +189,7 @@ TONE_SCRIPT = '''  <script>
 FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/site.js?v=dg5" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav18" data-hide-until=".diagram-top"></script>
+  <script src="{b}assets/tools.js?v=nav20" data-hide-until=".diagram-top"></script>
 </body>
 </html>
 '''
@@ -205,7 +207,7 @@ page = (HEAD.format(b=b, title='Appendix — The Metacrisis', site=SITE, url=SIT
         '    <article class="essay" id="essay">\n' + essay.rstrip() + '\n    </article>\n' +
         timeline_html.SCRIPT + '\n' + TONE_SCRIPT + '\n' + FOOT.format(b=b))
 page = page.replace('  <style>\n', '  <style>\n' + CSS, 1)
-page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl7">\n  <style>\n', 1)
+page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl8">\n  <style>\n', 1)
 os.makedirs('appendix', exist_ok=True)
 open('appendix/index.html', 'w', encoding='utf-8').write(page)
 print('Wrote appendix/index.html')

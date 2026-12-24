@@ -51,7 +51,7 @@ CSS = '''    html, body.list-page { background: var(--band-bg); }
 FOOT = '''  </main>
   <a class="site-title over-band" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/site.js?v=dg5" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav18"></script>
+  <script src="{b}assets/tools.js?v=nav20"></script>
 </body>
 </html>
 '''

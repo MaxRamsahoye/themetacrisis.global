@@ -65,7 +65,7 @@
     // (a small, light dot centred in the wider gap before each group; --d is
     // half that gap: the menu's gap plus the group's margin)
     '.top-nav { --d: 32px; }',
-    '@media (min-width: 1101px) and (max-width: 1260px) { .top-nav { --d: 28px; } }',
+    '@media (min-width: 1101px) and (max-width: 1360px) { .top-nav { --d: 28px; } }',
     '@media (min-width: 601px) and (max-width: 1100px) { .top-nav { --d: 22px; } }',
     '.top-nav a.top-nav-group { position: relative; }',
     '.top-nav a.top-nav-group::before { content: ""; position: absolute; left: calc(var(--d) * -1); top: 50%; width: 4px; height: 4px; margin-top: -2px;',
@@ -77,7 +77,7 @@
     // sideways where it is wider than the screen)
     // (between phone and wide screens, where its eight pages would meet the
     // corners: a row of its own beneath them, centred, scrolling if need be)
-    '@media (min-width: 601px) and (max-width: 1260px) { .top-nav { top: 84px; gap: 28px; max-width: calc(100vw - 48px); overflow-x: auto; scrollbar-width: none; }',
+    '@media (min-width: 601px) and (max-width: 1360px) { .top-nav { top: 84px; gap: 28px; max-width: calc(100vw - 48px); overflow-x: auto; scrollbar-width: none; }',
     '  .top-nav::-webkit-scrollbar { display: none; }',
     '  .top-nav.more-right { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }',
     '  .top-nav.more-left { -webkit-mask-image: linear-gradient(to left, #000 88%, transparent); mask-image: linear-gradient(to left, #000 88%, transparent); }',
@@ -101,10 +101,11 @@
 
   (function () {
     var base = new URL('../', script.src);
-    var pages = [['Article', ''], ['Diagrams', 'diagrams/'], ['Dynamics', 'dynamics/'], ['Decomposed', 'decomposed/'], ['Appendix', 'appendix/'], ['Timeline', 'timeline/'], ['Genealogy', 'genealogy/'], ['Readings', 'https://maxramsahoye.github.io/civilisationresearch.paradigm/readings/']];
+    var pages = [['Article', ''], ['Diagrams', 'diagrams/'], ['Dynamics', 'dynamics/'], ['Decomposed', 'decomposed/'], ['Appendix', 'appendix/'], ['Timeline', 'timeline/'], ['Genealogy', 'genealogy/'], ['Readings', 'https://maxramsahoye.github.io/civilisationresearch.paradigm/readings/'], ['Companion', 'https://maxramsahoye.github.io/themetacrisis.defined/']];
     // the first page of the second group (the article and its three diagram
-    // pages; then the Appendix, the Timeline, the Genealogy and the Readings)
-    var groupStarts = { 'appendix/': 1 };
+    // pages; then the Appendix, the Timeline, the Genealogy and the Readings;
+    // then the Companion, The Metacrisis Defined)
+    var groupStarts = { 'appendix/': 1, 'https://maxramsahoye.github.io/themetacrisis.defined/': 1 };
     // pages that count as one of those sections (none yet)
     var sectionOf = {};
     var nav = document.createElement('nav');

@@ -41,7 +41,7 @@ CSS = '''    /* the switch between the views, above the diagram on the right */
 FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/site.js?v=dg5" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav18" data-hide-until=".diagram-top"></script>
+  <script src="{b}assets/tools.js?v=nav20" data-hide-until=".diagram-top"></script>
 </body>
 </html>
 '''
@@ -74,7 +74,7 @@ page = page.replace('</head>', '''  <script>
     } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
   </script>
 </head>''', 1)
-page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl7">\n  <style>\n', 1)
+page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl8">\n  <style>\n', 1)
 os.makedirs('timeline', exist_ok=True)
 open('timeline/index.html', 'w', encoding='utf-8').write(page)
 print('Wrote timeline/index.html')

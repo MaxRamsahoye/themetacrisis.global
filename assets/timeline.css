@@ -470,3 +470,13 @@
 /* (the Hypercrisis's line neutral, like the Protocrisis's, until selected) */
 .tlx-sp-period.tlx-hypercrisis { border-right-color: color-mix(in srgb, var(--canvas-ink) 22%, var(--canvas-bg)) !important; }
 .tlx-sp-period.tlx-hypercrisis[aria-pressed="true"], .tlx-sp-period.tlx-hypercrisis.is-near { border-right-color: var(--tl-accent) !important; }
+
+/* spine: the Metacrisis set across, as the periods are, left of its line */
+@media (min-width: 701px) {
+  .tlx-sp-grid { grid-template-columns: 176px 200px 92px 36px minmax(0, 1fr) 64px; }
+  .tlx-sp-meta { align-items: flex-start !important; gap: 0 !important; padding: 0 22px 0 0 !important; margin-right: 14px !important; }
+  .tlx-sp-meta-name, .tlx-sp-meta small { writing-mode: horizontal-tb; transform: none; }
+  .tlx-sp-meta-name { font-style: italic; font-size: 34px; line-height: 1.1; margin-bottom: 8px; }
+  .tlx-sp-meta small { display: block; }
+  .tlx-sp-period { padding-left: 18px !important; }
+}
