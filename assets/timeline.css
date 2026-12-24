@@ -563,3 +563,6 @@ button.tl-arrow:focus-visible { outline: 2px solid var(--tl-accent); outline-off
 .tl-grid { grid-template-columns: 128px 168px 76px 30px minmax(0, 1fr) max-content; }
 @media (max-width: 1180px) { .tl-grid { grid-template-columns: 104px 136px 70px 28px minmax(0, 1fr) max-content; } .tl-arrow span { font-size: 11px; } button.tl-arrow { margin-left: 22px; padding-left: 16px; } }
 @media (max-width: 700px) { .tl-grid { grid-template-columns: 34px 38px 20px minmax(0, 1fr); } button.tl-arrow { display: none; } }
+
+/* axis: more room between the periods and the Metacrisis, and the Metacrisis centred in its level */
+.tlx-ax-meta { top: calc(var(--axis) + 92px); justify-content: center; text-align: center; }
