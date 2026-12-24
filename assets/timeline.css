@@ -284,3 +284,18 @@
     color: var(--muted);
   }
 }
+
+/* the panel beneath: what the selected period or stage is */
+.tl-panel { margin-top: 88px; }
+.tl-panel .tl-entry[hidden] { display: none; }
+.tl-panel .tl-list-head { margin-top: 26px; color: var(--muted); }
+.tl-panel li strong { font-weight: 600; }
+.tl-panel .tl-li-note {
+  margin-left: 8px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@media (max-width: 700px) { .tl-panel { margin-top: 56px; } .tl-panel h2 { font-size: 26px; } }

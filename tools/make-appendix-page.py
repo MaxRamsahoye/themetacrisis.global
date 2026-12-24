@@ -36,7 +36,7 @@ essay = open(ESSAY, encoding='utf-8').read()
 
 # the closing figure: the site's timeline in place of the drawing
 fig = re.search(r'<div class="figure-scroll">.*?</div>\n', essay, re.S)
-essay = essay[:fig.start()] + timeline_html.render(hint=False) + '\n' + essay[fig.end():]
+essay = essay[:fig.start()] + timeline_html.render(hint=False, with_panel=False) + '\n' + essay[fig.end():]
 # links within themetacrisis.defined lead there
 essay = re.sub(r'href="(?!https?:|mailto:|#)([^"]*)"', lambda m: 'href="%s%s"' % (DEFINED, m.group(1)), essay)
 essay = '\n'.join(('      ' + l) if l else l for l in essay.split('\n'))
@@ -108,7 +108,7 @@ page = (HEAD.format(b=b, title='Appendix — The Metacrisis', site=SITE, url=SIT
         '    <article class="essay" id="essay">\n' + essay.rstrip() + '\n    </article>\n' +
         timeline_html.SCRIPT + '\n' + FOOT.format(b=b))
 page = page.replace('  <style>\n', '  <style>\n' + CSS, 1)
-page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl1">\n  <style>\n', 1)
+page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl2">\n  <style>\n', 1)
 os.makedirs('appendix', exist_ok=True)
 open('appendix/index.html', 'w', encoding='utf-8').write(page)
 print('Wrote appendix/index.html')

@@ -61,7 +61,7 @@ page = (HEAD.format(b=b, title='Timeline — The Metacrisis', site=SITE, url=SIT
         '      ' + timeline_html.render().replace('\n', '\n      ') + '\n'
         '    </figure>\n' + timeline_html.SCRIPT + '\n' + FOOT.format(b=b))
 page = page.replace('  <style>\n', '  <style>\n' + CSS, 1)
-page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl1">\n  <style>\n', 1)
+page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl2">\n  <style>\n', 1)
 os.makedirs('timeline', exist_ok=True)
 open('timeline/index.html', 'w', encoding='utf-8').write(page)
 print('Wrote timeline/index.html')

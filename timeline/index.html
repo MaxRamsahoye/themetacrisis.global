@@ -47,7 +47,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="../assets/site.css?v=dg3" rel="stylesheet">
   <link href="../assets/diagrams.css?v=dg65" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/timeline.css?v=tl1">
+  <link rel="stylesheet" href="../assets/timeline.css?v=tl2">
   <style>
     .timeline-figure { width: var(--wide-col); margin: 8px 0 140px calc((100% - var(--wide-col)) / 2); }
     .timeline-figure .figure-title { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.3; text-align: center; text-wrap: balance; }
@@ -83,43 +83,119 @@
           <p class="tl-head tl-head-period" aria-hidden="true">Period</p>
           <p class="tl-head tl-head-date" aria-hidden="true">Date</p>
           <p class="tl-head tl-head-stage" aria-hidden="true">Stage</p>
-          <button class="tl-card tl-period tl-meta" type="button" aria-pressed="false" data-rows="1-7" style="--r0:2;--r1:9"><span class="tl-name">Metacrisis</span><small class="tl-span">&minus;12,000 &ndash; 2025+</small></button>
-          <button class="tl-card tl-period tl-hypercrisis" type="button" aria-pressed="false" data-rows="1-4" style="--r0:2;--r1:6"><span class="tl-name">Hypercrisis</span><small>Late stage</small><small class="tl-span">1500 &ndash; 2025+</small></button>
-          <button class="tl-card tl-period tl-protocrisis" type="button" aria-pressed="false" data-rows="5-7" style="--r0:6;--r1:9"><span class="tl-name">Protocrisis</span><small>Early stage</small><small class="tl-span">&minus;12,000 &ndash; 1500</small></button>
+          <button class="tl-card tl-period tl-meta" type="button" aria-pressed="false" data-key="metacrisis" data-rows="1-7" style="--r0:2;--r1:9"><span class="tl-name">Metacrisis</span><small class="tl-span">&minus;12,000 &ndash; 2025+</small></button>
+          <button class="tl-card tl-period tl-hypercrisis" type="button" aria-pressed="false" data-key="hypercrisis" data-rows="1-4" style="--r0:2;--r1:6"><span class="tl-name">Hypercrisis</span><small>Late stage</small><small class="tl-span">1500 &ndash; 2025+</small></button>
+          <button class="tl-card tl-period tl-protocrisis" type="button" aria-pressed="false" data-key="protocrisis" data-rows="5-7" style="--r0:6;--r1:9"><span class="tl-name">Protocrisis</span><small>Early stage</small><small class="tl-span">&minus;12,000 &ndash; 1500</small></button>
           <div class="tl-axis" aria-hidden="true" style="--r0:2;--r1:9"></div>
           <p class="tl-date" style="--r:2">2025+</p>
           <span class="tl-dot" aria-hidden="true" style="--r:2"></span>
-          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="1" style="--r:2"><small class="tl-eyebrow"><span class="tl-num">S3</span><span class="tl-edate">2025+</span></small><span class="tl-title">(Artificial) Intelligence Revolution</span><span class="tl-notes"><span>AI-Exterminism</span></span></button>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-key="s1" data-row="1" style="--r:2"><small class="tl-eyebrow"><span class="tl-num">S3</span><span class="tl-edate">2025+</span></small><span class="tl-title">(Artificial) Intelligence Revolution</span><span class="tl-notes"><span>AI-Exterminism</span></span></button>
           <p class="tl-date" style="--r:3">1950</p>
           <span class="tl-dot" aria-hidden="true" style="--r:3"></span>
-          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="2" style="--r:3"><small class="tl-eyebrow"><span class="tl-num">S2</span><span class="tl-edate">1950</span></small><span class="tl-title">The Great Acceleration</span><span class="tl-notes"><span>Twin Nuclei Problem (Nuclear, Bio tech)</span><span>World War I &amp; II</span></span></button>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-key="s2" data-row="2" style="--r:3"><small class="tl-eyebrow"><span class="tl-num">S2</span><span class="tl-edate">1950</span></small><span class="tl-title">The Great Acceleration</span><span class="tl-notes"><span>Twin Nuclei Problem (Nuclear, Bio tech)</span><span>World War I &amp; II</span></span></button>
           <p class="tl-date" style="--r:4">1800</p>
           <span class="tl-dot" aria-hidden="true" style="--r:4"></span>
-          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="3" style="--r:4"><small class="tl-eyebrow"><span class="tl-num">S1</span><span class="tl-edate">1800</span></small><span class="tl-title">Technological Modernity</span><span class="tl-notes"><span>Industrial Revolution</span><span>Age of Enlightenment</span></span></button>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-key="s3" data-row="3" style="--r:4"><small class="tl-eyebrow"><span class="tl-num">S1</span><span class="tl-edate">1800</span></small><span class="tl-title">Technological Modernity</span><span class="tl-notes"><span>Industrial Revolution</span><span>Age of Enlightenment</span></span></button>
           <p class="tl-date" style="--r:5">1500</p>
           <span class="tl-dot" aria-hidden="true" style="--r:5"></span>
-          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="4" style="--r:5"><small class="tl-eyebrow"><span class="tl-num">S.0</span><span class="tl-edate">1500</span></small><span class="tl-title">Proto-Globalisation</span><span class="tl-notes"><span>Peace of Westphalia</span><span>East India Company</span></span></button>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-key="s4" data-row="4" style="--r:5"><small class="tl-eyebrow"><span class="tl-num">S.0</span><span class="tl-edate">1500</span></small><span class="tl-title">Proto-Globalisation</span><span class="tl-notes"><span>Peace of Westphalia</span><span>East India Company</span></span></button>
           <p class="tl-date" style="--r:6"></p>
           <span class="tl-dot" aria-hidden="true" style="--r:6"></span>
-          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="5" style="--r:6"><span class="tl-title">Classical Antiquity &amp; The Axial Age</span><span class="tl-notes"><span>Ancient Philosophy: Western, Eastern</span><span>World-Religions: Buddhism, Confucianism, Judaism, Christianity, Islam</span></span></button>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-key="s5" data-row="5" style="--r:6"><span class="tl-title">Classical Antiquity &amp; The Axial Age</span><span class="tl-notes"><span>Ancient Philosophy: Western, Eastern</span><span>World-Religions: Buddhism, Confucianism, Judaism, Christianity, Islam</span></span></button>
           <p class="tl-date" style="--r:7"></p>
           <span class="tl-dot" aria-hidden="true" style="--r:7"></span>
-          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="6" style="--r:7"><span class="tl-title">Urban Revolution</span><span class="tl-notes"><span>Ancient Civilisations: Egypt, India, China</span></span></button>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-key="s6" data-row="6" style="--r:7"><span class="tl-title">Urban Revolution</span><span class="tl-notes"><span>Ancient Civilisations: Egypt, India, China</span></span></button>
           <p class="tl-date" style="--r:8">&minus;12,000</p>
           <span class="tl-dot" aria-hidden="true" style="--r:8"></span>
-          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="7" style="--r:8"><small class="tl-eyebrow tl-only-date"><span class="tl-edate">&minus;12,000</span></small><span class="tl-title">Neolithic (Agricultural) Revolution</span></button>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-key="s7" data-row="7" style="--r:8"><small class="tl-eyebrow tl-only-date"><span class="tl-edate">&minus;12,000</span></small><span class="tl-title">Neolithic (Agricultural) Revolution</span></button>
           <div class="tl-arrow" aria-hidden="true" style="--r0:2;--r1:9"><span>Military-Economic Adaptationism &amp; Cultural Evolution</span></div>
         </div>
         <p class="tl-axis-note">&uarr; Military-Economic Adaptationism &amp; Cultural Evolution</p>
+        <div class="dg-panel tl-panel" aria-live="polite">
+          <div class="tl-entry" data-key="metacrisis">
+            <p class="dg-eyebrow">Period &middot; &minus;12,000 &ndash; 2025+</p>
+            <h2>Metacrisis</h2>
+            <p>The macrohistorical civilisational process of the metacrisis, from the Neolithic Revolution to the (Artificial) Intelligence Revolution. On the civilisational view, its root causes were put down when the darker angels of human nature met the new conditions of the Holocene; on the modernist view, it is a product of modernity, set in motion by the Enlightenment.</p>
+            <p>The timeline integrates the two: an early stage, the <em>protocrisis</em>, in which the drivers and causes of the metacrisis develop across macrohistorical time, and a late stage, the <em>hypercrisis</em>, in which they are amplified into the global, critical and terminal crisis of the present.</p>
+            <p class="dg-eyebrow tl-list-head">Its periods</p>
+            <ul><li><strong>Hypercrisis</strong> <span class="tl-li-note">Late stage &middot; 1500 &ndash; 2025+</span></li><li><strong>Protocrisis</strong> <span class="tl-li-note">Early stage &middot; &minus;12,000 &ndash; 1500</span></li></ul>
+          </div>
+          <div class="tl-entry" data-key="hypercrisis" hidden>
+            <p class="dg-eyebrow">Late stage &middot; 1500 &ndash; 2025+</p>
+            <h2>Hypercrisis</h2>
+            <p>The late stage of the metacrisis, from proto-globalisation to the present: the period the modernist view takes for the whole. It emphasises amplification and consequences, distinct to the contemporary period &ndash; the global, critical and terminal nature of the metacrisis, as advanced, technological, globalised civilisation comes to interfere with the biosphere at planetary scale.</p>
+            <p class="dg-eyebrow tl-list-head">Its stages</p>
+            <ul><li><strong>(Artificial) Intelligence Revolution</strong> <span class="tl-li-note">S3 &middot; 2025+</span></li><li><strong>The Great Acceleration</strong> <span class="tl-li-note">S2 &middot; 1950</span></li><li><strong>Technological Modernity</strong> <span class="tl-li-note">S1 &middot; 1800</span></li><li><strong>Proto-Globalisation</strong> <span class="tl-li-note">S.0 &middot; 1500</span></li></ul>
+          </div>
+          <div class="tl-entry" data-key="protocrisis" hidden>
+            <p class="dg-eyebrow">Early stage &middot; &minus;12,000 &ndash; 1500</p>
+            <h2>Protocrisis</h2>
+            <p>The early stage of the metacrisis, from the Neolithic Revolution to proto-globalisation: the period the civilisational view puts at its root. It emphasises drivers and causes, continuous across time &ndash; the evolutionary, developmental and recurring nature of the metacrisis, in the economic and evolutionary constraints of the first settled, proto-state-market societies.</p>
+            <p class="dg-eyebrow tl-list-head">Its stages</p>
+            <ul><li><strong>Classical Antiquity &amp; The Axial Age</strong></li><li><strong>Urban Revolution</strong></li><li><strong>Neolithic (Agricultural) Revolution</strong> <span class="tl-li-note">&minus;12,000</span></li></ul>
+          </div>
+          <div class="tl-entry" data-key="s1" hidden>
+            <p class="dg-eyebrow">Hypercrisis &middot; S3 &middot; 2025+</p>
+            <h2>(Artificial) Intelligence Revolution</h2>
+            <p>The present stage, and the one to come: the development of (artificial) intelligence, and with it the possibility of AI-Exterminism.</p>
+            <p class="dg-eyebrow tl-list-head">Within it</p>
+            <ul><li>AI-Exterminism</li></ul>
+          </div>
+          <div class="tl-entry" data-key="s2" hidden>
+            <p class="dg-eyebrow">Hypercrisis &middot; S2 &middot; 1950</p>
+            <h2>The Great Acceleration</h2>
+            <p>From the mid-twentieth century, the Great Acceleration of human activity and its impact on the Earth system, after the two world wars and in the shadow of the twin nuclei problem: nuclear and bio technology.</p>
+            <p class="dg-eyebrow tl-list-head">Within it</p>
+            <ul><li>Twin Nuclei Problem (Nuclear, Bio tech)</li><li>World War I &amp; II</li></ul>
+          </div>
+          <div class="tl-entry" data-key="s3" hidden>
+            <p class="dg-eyebrow">Hypercrisis &middot; S1 &middot; 1800</p>
+            <h2>Technological Modernity</h2>
+            <p>From the nineteenth century, the Industrial Revolution, on the thought of the Age of Enlightenment, sets technological civilisation on its modern course &ndash; for the modernist view, where the metacrisis begins.</p>
+            <p class="dg-eyebrow tl-list-head">Within it</p>
+            <ul><li>Industrial Revolution</li><li>Age of Enlightenment</li></ul>
+          </div>
+          <div class="tl-entry" data-key="s4" hidden>
+            <p class="dg-eyebrow">Hypercrisis &middot; S.0 &middot; 1500</p>
+            <h2>Proto-Globalisation</h2>
+            <p>From around 1500, the beginnings of a world system: the order of sovereign states of the Peace of Westphalia, and the chartered trading empires of the East India Company. The threshold between the protocrisis and the hypercrisis.</p>
+            <p class="dg-eyebrow tl-list-head">Within it</p>
+            <ul><li>Peace of Westphalia</li><li>East India Company</li></ul>
+          </div>
+          <div class="tl-entry" data-key="s5" hidden>
+            <p class="dg-eyebrow">Protocrisis</p>
+            <h2>Classical Antiquity &amp; The Axial Age</h2>
+            <p>The age of the ancient philosophies, Western and Eastern, and of the world-religions: Buddhism, Confucianism, Judaism, Christianity and Islam.</p>
+            <p class="dg-eyebrow tl-list-head">Within it</p>
+            <ul><li>Ancient Philosophy: Western, Eastern</li><li>World-Religions: Buddhism, Confucianism, Judaism, Christianity, Islam</li></ul>
+          </div>
+          <div class="tl-entry" data-key="s6" hidden>
+            <p class="dg-eyebrow">Protocrisis</p>
+            <h2>Urban Revolution</h2>
+            <p>The first cities and states: the ancient civilisations of Egypt, India and China.</p>
+            <p class="dg-eyebrow tl-list-head">Within it</p>
+            <ul><li>Ancient Civilisations: Egypt, India, China</li></ul>
+          </div>
+          <div class="tl-entry" data-key="s7" hidden>
+            <p class="dg-eyebrow">Protocrisis &middot; &minus;12,000</p>
+            <h2>Neolithic (Agricultural) Revolution</h2>
+            <p>Around twelve thousand years ago, the transition from nomadic hunter-gatherer societies to settled agricultural civilisations &ndash; where the civilisational view locates the origin of the metacrisis.</p>
+          </div>
+        </div>
       </div>
     </figure>
 <script>
   // the timeline: a period selects its stages; a stage selects itself and
-  // its periods; selecting the same card again clears it
+  // its periods; selecting the same card again clears it. The panel
+  // beneath says what the selected card is
   document.querySelectorAll('[data-tl]').forEach(function (tl) {
     var cards = [].slice.call(tl.querySelectorAll('.tl-card'));
     function range(c) { var r = (c.getAttribute('data-rows') || '').split('-'); return [+r[0], +r[1]]; }
-    function clear() { cards.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); c.classList.remove('is-near'); }); tl.classList.remove('has-sel'); }
+    var entries = [].slice.call(tl.querySelectorAll('.tl-entry'));
+    // the panel beneath shows the selected card's entry (the Metacrisis's
+    // when nothing is selected)
+    function show(key) { entries.forEach(function (e) { e.hidden = e.getAttribute('data-key') !== key; }); }
+    function clear() { cards.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); c.classList.remove('is-near'); }); tl.classList.remove('has-sel'); show('metacrisis'); }
     cards.forEach(function (card) {
       card.addEventListener('click', function () {
         var was = card.getAttribute('aria-pressed') === 'true';
@@ -127,6 +203,7 @@
         if (was) return;
         tl.classList.add('has-sel');
         card.setAttribute('aria-pressed', 'true');
+        show(card.getAttribute('data-key'));
         if (card.classList.contains('tl-period')) {
           var r = range(card);
           cards.forEach(function (c) { var k = +c.getAttribute('data-row'); if (k >= r[0] && k <= r[1]) c.classList.add('is-near'); });
