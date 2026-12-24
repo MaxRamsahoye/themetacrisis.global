@@ -45,9 +45,8 @@ essay = re.sub(r'\s*<p class="essay-subtitle">.*?</p>', '', essay, count=1, flag
 # the byline goes up into the page's head, under the subtitle; the essay's own
 # head, then empty, goes
 BYLINE = re.search(r'<p class="essay-byline">.*?</p>', essay, re.S).group(0)
-# (in the article's form: the series, then the author, both in italics)
-BYLINE = ('<p class="essay-byline">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener">'
-          '<em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a></p>')
+# (in the article's form: the author's name in italics)
+BYLINE = ('<p class="essay-byline">By <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a></p>')
 essay = re.sub(r'\s*<header class="essay-head">.*?</header>\s*', '', essay, count=1, flags=re.S)
 # the notes under the abstract: a band across the window
 essay = essay.replace('<div class="essay-notes">', '<div class="essay-notes on-band">', 1)
