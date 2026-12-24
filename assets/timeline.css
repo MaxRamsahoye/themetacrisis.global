@@ -566,3 +566,55 @@ button.tl-arrow:focus-visible { outline: 2px solid var(--tl-accent); outline-off
 
 /* axis: more room between the periods and the Metacrisis, and the Metacrisis centred in its level */
 .tlx-ax-meta { top: calc(var(--axis) + 92px); justify-content: center; text-align: center; }
+
+/* vertical: more room between its four sections (the Metacrisis, the periods,
+   the stages, the drive); on wide screens it takes a little more width */
+@media (min-width: 1181px) {
+  [data-tl-views] .tl-view[data-view="spine"] { --spw: min(1280px, 100vw - 96px); width: var(--spw); margin-left: calc(50% - var(--spw) / 2); }
+  .tlx-sp-grid { grid-template-columns: 214px 222px 124px 34px minmax(0, 1fr) max-content; }
+  .tlx-sp-meta { margin-right: 44px !important; }
+  .tlx-sp-period { padding-left: 34px !important; }
+  .tlx-sp-stage { padding-right: 72px !important; }
+}
+@media (min-width: 701px) and (max-width: 1180px) {
+  .tlx-sp-grid { grid-template-columns: 128px 162px 92px 30px minmax(0, 1fr) max-content; }
+  .tlx-sp-meta { margin-right: 26px !important; }
+  .tlx-sp-period { padding-left: 22px !important; }
+  .tlx-sp-stage { padding-right: 48px !important; }
+}
+@media (min-width: 1181px) and (max-width: 1399px) {
+  .tlx-sp-grid { grid-template-columns: 172px 188px 100px 32px minmax(0, 1fr) max-content; }
+  .tlx-sp-meta { margin-right: 30px !important; }
+  .tlx-sp-period { padding-left: 26px !important; }
+  .tlx-sp-stage { padding-right: 52px !important; }
+  .tlx-sp-meta-name { font-size: 30px; }
+  .tlx-sp-period .tlx-name { font-size: 30px; }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .tlx-sp-grid { grid-template-columns: 104px 140px 70px 28px minmax(0, 1fr) max-content; }
+  .tlx-sp-meta { margin-right: 18px !important; padding-right: 14px !important; }
+  .tlx-sp-period { padding-left: 18px !important; padding-right: 14px !important; }
+  .tlx-sp-stage { padding-right: 36px !important; }
+  .tlx-sp-meta-name { font-size: 22px; }
+  .tlx-sp-period .tlx-name { font-size: 24px; }
+  .tlx-sp .tlx-title { font-size: 20px; }
+  .tlx-sp-arrow span { font-size: 10.5px; }
+}
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .tlx-sp-grid { grid-template-columns: 112px 148px 76px 28px minmax(0, 1fr) max-content; }
+  .tlx-sp-meta { margin-right: 20px !important; padding-right: 16px !important; }
+  .tlx-sp-period { padding-left: 20px !important; padding-right: 16px !important; }
+  .tlx-sp-stage { padding-right: 40px !important; }
+  .tlx-sp-meta-name { font-size: 24px; }
+  .tlx-sp-period .tlx-name { font-size: 26px; }
+}
+/* (tablets: the drive's label upright again, to leave the stages room) */
+@media (min-width: 701px) and (max-width: 880px) {
+  button.tlx-sp-arrow { justify-content: center; padding-left: 0; width: 40px; }
+  .tlx-sp-arrow::before { left: 50%; }
+  .tlx-sp-arrow::after { left: calc(50% - 4.5px); }
+  .tlx-sp-arrow span { writing-mode: vertical-rl; transform: rotate(180deg); background: var(--canvas-bg); padding: 14px 0; align-self: center; }
+  .tlx-sp-arrow span b { display: inline; }
+  .tlx-sp-stage { padding-right: 24px !important; }
+}
+.tlx-sp-date { margin: 0 !important; }
