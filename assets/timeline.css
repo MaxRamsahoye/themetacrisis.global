@@ -618,3 +618,44 @@ button.tl-arrow:focus-visible { outline: 2px solid var(--tl-accent); outline-off
   .tlx-sp-stage { padding-right: 24px !important; }
 }
 .tlx-sp-date { margin: 0 !important; }
+
+/* horizontal: the Hypercrisis neutral until selected, as the Protocrisis is;
+   the Metacrisis a box like theirs; more room between the timeline and the
+   periods; and the line longer, with more room between its stages (wider on
+   large screens, scrolling on smaller ones) */
+.tlx-ax-period.tlx-hypercrisis { background: var(--tl-wash) !important; }
+.tlx-ax-meta { border: 0 !important; background: var(--tl-wash) !important; height: 42px; top: calc(var(--axis) + 118px); }
+.tlx-ax-period { top: calc(var(--axis) + 46px); }
+.tlx-ax-period[aria-pressed="true"], .tlx-ax-period.is-near, .tlx-ax-meta[aria-pressed="true"], .tlx-ax-meta.is-near { background: var(--tl-tint) !important; }
+.tlx-ax { height: 640px; min-width: 1320px; }
+@media (min-width: 1181px) {
+  [data-tl-views] .tl-view[data-view="axis"] { --axw: min(1440px, 100vw - 96px); width: var(--axw); margin-left: calc(50% - var(--axw) / 2); }
+}
+
+/* vertical: more room again between its four sections */
+@media (min-width: 1400px) {
+  [data-tl-views] .tl-view[data-view="spine"] { --spw: min(1440px, 100vw - 96px); }
+  .tlx-sp-grid { grid-template-columns: 250px 250px 150px 34px minmax(0, 1fr) max-content; }
+  .tlx-sp-meta { margin-right: 72px !important; }
+  .tlx-sp-period { padding-left: 56px !important; }
+  .tlx-sp-stage { padding-right: 104px !important; }
+}
+@media (min-width: 1181px) and (max-width: 1399px) {
+  [data-tl-views] .tl-view[data-view="spine"] { --spw: min(1320px, 100vw - 64px); }
+  .tlx-sp-grid { grid-template-columns: 196px 204px 116px 32px minmax(0, 1fr) max-content; }
+  .tlx-sp-meta { margin-right: 46px !important; }
+  .tlx-sp-period { padding-left: 36px !important; }
+  .tlx-sp-stage { padding-right: 68px !important; }
+}
+@media (min-width: 1001px) and (max-width: 1180px) {
+  .tlx-sp-grid { grid-template-columns: 124px 158px 86px 28px minmax(0, 1fr) max-content; }
+  .tlx-sp-meta { margin-right: 30px !important; }
+  .tlx-sp-period { padding-left: 28px !important; }
+  .tlx-sp-stage { padding-right: 52px !important; }
+}
+@media (min-width: 881px) and (max-width: 1000px) {
+  .tlx-sp-grid { grid-template-columns: 112px 148px 80px 28px minmax(0, 1fr) max-content; }
+  .tlx-sp-meta { margin-right: 26px !important; }
+  .tlx-sp-period { padding-left: 24px !important; }
+  .tlx-sp-stage { padding-right: 44px !important; }
+}
