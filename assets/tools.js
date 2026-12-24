@@ -62,6 +62,14 @@
     // diagram pages; the Appendix and the Timeline; the Genealogy and the Readings)
     '.top-nav a.top-nav-group { margin-left: 28px; }',
     '@media (max-width: 1100px) { .top-nav a.top-nav-group { margin-left: 16px; } }',
+    // (a small, light dot centred in the wider gap before each group; --d is
+    // half that gap: the menu's gap plus the group's margin)
+    '.top-nav { --d: 32px; }',
+    '@media (min-width: 1101px) and (max-width: 1260px) { .top-nav { --d: 28px; } }',
+    '@media (min-width: 601px) and (max-width: 1100px) { .top-nav { --d: 22px; } }',
+    '.top-nav a.top-nav-group { position: relative; }',
+    '.top-nav a.top-nav-group::before { content: ""; position: absolute; left: calc(var(--d) * -1); top: 50%; width: 4px; height: 4px; margin-top: -2px;',
+    '  border-radius: 50%; background: color-mix(in srgb, var(--canvas-ink, #111) 24%, transparent); transform: translate(-50%, -50%); pointer-events: none; }',
     'html .top-nav a.top-nav-ext { color: var(--muted, #8c8c8c); }',
     'html .top-nav a.top-nav-ext:hover { color: var(--canvas-ink); }',
     // (it stays on narrow screens, on a row of its own beneath the corners,
@@ -78,6 +86,8 @@
     '@media (max-width: 600px) { .top-nav { gap: 20px; font-size: 14px; max-width: calc(100vw - 48px); overflow-x: auto; scrollbar-width: none; }',
     '  .top-nav::-webkit-scrollbar { display: none; }',
     '  .top-nav a.top-nav-group { margin-left: 12px; }',
+    '  .top-nav { --d: 16px; }',
+    '  .top-nav a.top-nav-group::before { width: 3.5px; height: 3.5px; }',
     '  body:not(:has(.frame-header)) .top-nav { top: 78px; left: 24px; transform: none; }',
     '  .top-nav.more-right { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }',
     '  .top-nav.more-left { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }',
