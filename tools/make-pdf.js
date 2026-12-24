@@ -199,7 +199,7 @@ const CSS = `
     const title = q('.article-title').cloneNode(true);
     title.querySelectorAll('.heading-link').forEach((a) => a.replaceWith(...a.childNodes));
     return {
-      author: q('.article-author').innerHTML,
+      author: q('.article-author .article-by').innerHTML,
       title: title.innerHTML,
       titleText: q('.article-title').textContent.replace(/\s+/g, ' ').trim(),
       subtitle: q('.article-subtitle').innerHTML,

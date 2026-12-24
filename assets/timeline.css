@@ -1,0 +1,286 @@
+/* The timeline of the metacrisis (tools/timeline_html.py), in the hand of
+   the site's diagrams: cards with a hairline border and a soft shadow, the
+   periods as tall cards beside the stages, small-capital column heads, the
+   stages on a line of dates, and a selected card in the accent crimson.
+   Used on the Timeline page and in the Appendix. */
+
+.tl {
+  --tl-ink: var(--canvas-ink);
+  --tl-line: color-mix(in srgb, var(--canvas-ink) 28%, var(--canvas-bg));
+  --tl-border: color-mix(in srgb, var(--canvas-ink) 16%, var(--canvas-bg));
+  --tl-accent: var(--link-blue);
+  --tl-tint: color-mix(in srgb, var(--link-blue) 10%, var(--canvas-bg));
+  --tl-near: color-mix(in srgb, var(--link-blue) 4.5%, var(--canvas-bg));
+  --tl-wash: color-mix(in srgb, var(--canvas-ink) 3.5%, var(--canvas-bg));
+  max-width: 1080px;
+  margin: 0 auto;
+  color: var(--tl-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tl .tl-hint { margin: 0 0 40px; }
+
+.tl-grid {
+  display: grid;
+  grid-template-columns: 128px 168px 76px 30px minmax(0, 1fr) 64px;
+  grid-template-rows: auto repeat(var(--tl-rows), auto);
+  column-gap: 0;
+  row-gap: 14px;
+}
+
+/* the column heads, as over the Dynamics diagrams */
+.tl-head {
+  grid-row: 1;
+  margin: 0 0 6px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tl-head-period { grid-column: 1 / 3; padding-left: 2px; }
+.tl-head-date { grid-column: 3; text-align: right; padding-right: 12px; }
+.tl-head-stage { grid-column: 5; padding-left: 16px; }
+
+/* every card */
+.tl-card {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--tl-border);
+  border-radius: 10px;
+  background: var(--canvas-bg);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--canvas-ink) 9%, transparent);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.tl-card:hover { border-color: color-mix(in srgb, var(--canvas-ink) 45%, var(--canvas-bg)); }
+.tl-card:focus { outline: none; }
+.tl-card:focus-visible { border-color: var(--tl-accent); }
+
+.tl-card[aria-pressed="true"] {
+  border-color: var(--tl-accent);
+  border-width: 1.75px;
+  background: var(--tl-tint);
+  color: var(--tl-accent);
+}
+
+.tl-card.is-near {
+  border-color: color-mix(in srgb, var(--tl-accent) 55%, var(--canvas-bg));
+  background: var(--tl-near);
+}
+
+.tl-card small {
+  display: block;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tl-card[aria-pressed="true"] small { color: inherit; opacity: 0.85; }
+
+/* the periods: tall cards, the name centred down their height */
+.tl-period {
+  grid-row: var(--r0) / var(--r1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.tl-meta { grid-column: 1; margin-right: 14px; background: var(--tl-wash); }
+.tl-hypercrisis, .tl-protocrisis { grid-column: 2; }
+
+.tl-period .tl-name {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.tl-period small.tl-span { margin-top: -4px; letter-spacing: 0.04em; text-transform: none; font-size: 11.5px; white-space: nowrap; }
+
+/* the line of dates: a hairline down the stages, a ring at each */
+.tl-axis {
+  grid-column: 4;
+  grid-row: var(--r0) / var(--r1);
+  justify-self: center;
+  width: 1px;
+  margin: 28px 0;
+  background: var(--tl-line);
+}
+
+.tl-dot {
+  grid-column: 4;
+  grid-row: var(--r);
+  align-self: center;
+  justify-self: center;
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--canvas-ink);
+  border-radius: 50%;
+  background: var(--canvas-bg);
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.tl-date {
+  grid-column: 3;
+  grid-row: var(--r);
+  align-self: center;
+  margin: 0;
+  padding-right: 12px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--muted);
+}
+
+/* the stages */
+.tl-stage {
+  grid-column: 5;
+  grid-row: var(--r);
+  margin-left: 16px;
+  padding: 14px 20px 15px;
+}
+
+/* (a hairline from the ring to the card) */
+.tl-stage::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -32px;
+  width: 31px;
+  height: 1px;
+  background: var(--tl-line);
+}
+
+.tl-stage[aria-pressed="true"]::before,
+.tl-stage.is-near::before { background: var(--tl-accent); }
+
+.tl-eyebrow { margin-bottom: 5px; }
+.tl-eyebrow .tl-edate { display: none; }
+.tl-eyebrow.tl-only-date { display: none; }
+
+.tl-stage .tl-title {
+  display: block;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tl-notes {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.tl-notes > span { display: block; padding-left: 1em; text-indent: -1em; }
+.tl-notes > span::before { content: '\2013\00a0'; }
+
+.tl-card[aria-pressed="true"] .tl-notes { color: inherit; }
+
+/* the drive beneath it all: a dotted arrow up the right, labelled */
+.tl-arrow {
+  grid-column: 6;
+  grid-row: var(--r0) / var(--r1);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-left: 22px;
+}
+
+.tl-arrow::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 0;
+  left: 50%;
+  border-left: 1.5px dotted var(--tl-line);
+}
+
+.tl-arrow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - 4.5px);
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid var(--tl-line);
+  border-left: 1.5px solid var(--tl-line);
+  transform: rotate(45deg);
+  transform-origin: center;
+  box-sizing: border-box;
+}
+
+.tl-arrow span {
+  position: relative;
+  align-self: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 14px 0;
+  background: var(--canvas-bg);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.tl-axis-note { display: none; }
+
+/* narrower: the periods drop the small lines */
+@media (max-width: 960px) {
+  .tl-grid { grid-template-columns: 104px 136px 70px 28px minmax(0, 1fr) 52px; }
+  .tl-period small { display: none; }
+  .tl-period .tl-name { font-size: 19px; }
+}
+
+/* phones: the periods as narrow upright bars, the date inside each card,
+   and the arrow's label beneath */
+@media (max-width: 700px) {
+  .tl .tl-hint { margin-bottom: 24px; }
+  .tl-grid { grid-template-columns: 34px 38px 20px minmax(0, 1fr); row-gap: 10px; }
+  .tl-head, .tl-date, .tl-arrow { display: none; }
+  .tl-grid > .tl-axis, .tl-grid > .tl-dot { grid-column: 3; }
+  .tl-stage { grid-column: 4; margin-left: 10px; padding: 11px 14px 12px; }
+  .tl-stage::before { left: -21px; width: 20px; }
+  .tl-meta { margin-right: 6px; }
+  .tl-meta, .tl-period { grid-row: calc(var(--r0) - 1) / calc(var(--r1) - 1); padding: 12px 0; }
+  .tl-stage, .tl-dot { grid-row: calc(var(--r) - 1); }
+  .tl-axis { grid-row: calc(var(--r0) - 1) / calc(var(--r1) - 1); }
+  .tl-period .tl-name { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 17px; }
+  .tl-eyebrow.tl-only-date { display: block; }
+  .tl-eyebrow .tl-edate { display: inline; }
+  .tl-eyebrow .tl-num + .tl-edate::before { content: '\00a0\00b7\00a0'; }
+  .tl-stage .tl-title { font-size: 18px; }
+  .tl-notes { font-size: 15px; }
+  .tl-axis-note {
+    display: block;
+    margin: 22px 0 0 92px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}

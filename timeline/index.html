@@ -47,22 +47,13 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="../assets/site.css?v=dg3" rel="stylesheet">
   <link href="../assets/diagrams.css?v=dg65" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/timeline.css?v=tl1">
   <style>
     .timeline-figure { width: var(--wide-col); margin: 8px 0 140px calc((100% - var(--wide-col)) / 2); }
-    .timeline-figure .figure-title { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.3; text-align: center; }
-    .timeline-figure .figure-subtitle { margin: 6px 0 44px; font-family: var(--serif); font-size: 24px; font-style: italic; color: var(--muted); text-align: center; }
-    .timeline-figure .figure-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    .timeline-figure .diagram { display: block; width: 100%; max-width: 860px; min-width: 560px; height: auto; margin: 0 auto; overflow: visible; font-family: var(--serif); color: var(--canvas-ink); }
-    .diagram line, .diagram path { fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; }
-    .diagram .d-dots { stroke: var(--muted); stroke-dasharray: 2 4; stroke-linecap: butt; }
-    .diagram .d-head { stroke: var(--muted); stroke-linejoin: miter; }
-    .diagram text { fill: currentColor; stroke: none; }
-    .diagram .d-label { font-size: 17px; font-weight: 600; }
-    .diagram .d-date { font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; letter-spacing: 0.04em; fill: var(--muted); }
-    .diagram .d-stage { font-size: 18px; font-style: italic; }
-    .diagram .d-note { font-size: 15px; fill: var(--muted); }
-    .diagram .d-axis { font-size: 15px; font-style: italic; fill: var(--muted); }
-    .timeline-figure figcaption { max-width: 640px; margin: 48px auto 0; font-family: var(--serif); font-size: 19px; line-height: 1.45; color: var(--muted); text-align: center; }
+    .timeline-figure .figure-title { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.3; text-align: center; text-wrap: balance; }
+    .timeline-figure .figure-subtitle { margin: 6px 0 48px; font-family: var(--serif); font-size: 24px; font-style: italic; color: var(--muted); text-align: center; }
+    .timeline-figure figcaption { max-width: 640px; margin: 56px auto 0; font-family: var(--serif); font-size: 19px; line-height: 1.45; color: var(--muted); text-align: center; text-wrap: balance; }
+    @media (max-width: 700px) { .timeline-figure .figure-title { font-size: 22px; } .timeline-figure .figure-subtitle { font-size: 19px; margin-bottom: 32px; } }
     .site-footer { display: none !important; }
     html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {
       --canvas-ink: #000000; --muted: #8c8c8c; --link-blue: #dc143c;
@@ -87,58 +78,71 @@
     <figure class="timeline-figure">
       <p class="figure-title">The Macrohistorical Civilisational Process of the Metacrisis:</p>
       <p class="figure-subtitle">From Protocrisis to Hypercrisis</p>
-      <div class="figure-scroll">
-        <svg class="diagram" viewBox="0 0 678 703" role="img" aria-label="Timeline of the metacrisis from the Neolithic Revolution (12,000 years ago) to the Intelligence Revolution (2025 onwards). The protocrisis runs from the Neolithic, Urban Revolution and Classical Antiquity and the Axial Age up to 1500; the hypercrisis runs from Proto-Globalisation (1500) through Technological Modernity (1800) and the Great Acceleration (1950) to the Intelligence Revolution (2025+). An arrow alongside reads: Military-Economic Adaptationism and Cultural Evolution.">
-          <line x1="326" y1="40" x2="326" y2="655"/>
-          <line x1="326" y1="40" x2="342" y2="40"/>
-          <text class="d-date" x="308" y="40" text-anchor="end" dominant-baseline="middle">2025+</text>
-          <text class="d-stage" x="352" y="40" dominant-baseline="middle">S3 – (Artificial) Intelligence Revolution</text>
-          <line x1="326" y1="144" x2="342" y2="144"/>
-          <text class="d-date" x="308" y="144" text-anchor="end" dominant-baseline="middle">1950</text>
-          <text class="d-stage" x="352" y="144" dominant-baseline="middle">S2 – The Great Acceleration</text>
-          <text class="d-note" x="358" y="170" dominant-baseline="middle">– Twin Nuclei Problem (Nuclear, Bio tech)</text>
-          <text class="d-note" x="358" y="190" dominant-baseline="middle">– World War I &amp; II</text>
-          <line x1="326" y1="249" x2="342" y2="249"/>
-          <text class="d-date" x="308" y="249" text-anchor="end" dominant-baseline="middle">1800</text>
-          <text class="d-stage" x="352" y="249" dominant-baseline="middle">S1 – Technological Modernity</text>
-          <text class="d-note" x="358" y="275" dominant-baseline="middle">– Industrial Revolution</text>
-          <text class="d-note" x="358" y="295" dominant-baseline="middle">– Age of Enlightenment</text>
-          <line x1="326" y1="353" x2="342" y2="353"/>
-          <text class="d-date" x="308" y="353" text-anchor="end" dominant-baseline="middle">1500</text>
-          <text class="d-stage" x="352" y="353" dominant-baseline="middle">S.0 – Proto-Globalisation</text>
-          <text class="d-note" x="358" y="379" dominant-baseline="middle">– Peace of Westphalia</text>
-          <text class="d-note" x="358" y="399" dominant-baseline="middle">– East India Company</text>
-          <line x1="326" y1="458" x2="342" y2="458"/>
-          <text class="d-stage" x="352" y="458" dominant-baseline="middle">Classical Antiquity &amp; The Axial Age</text>
-          <text class="d-note" x="358" y="484" dominant-baseline="middle">– Ancient Philosophy: Western, Eastern</text>
-          <text class="d-note" x="358" y="504" dominant-baseline="middle">– World-Religions: Buddhism, Confucianism,</text>
-          <text class="d-note" x="367" y="524" dominant-baseline="middle">Judaism, Christianity, Islam</text>
-          <line x1="326" y1="574" x2="342" y2="574"/>
-          <text class="d-stage" x="352" y="574" dominant-baseline="middle">Urban Revolution</text>
-          <text class="d-note" x="358" y="600" dominant-baseline="middle">– Ancient Civilisations: Egypt, India, China</text>
-          <line x1="326" y1="655" x2="342" y2="655"/>
-          <text class="d-date" x="308" y="655" text-anchor="end" dominant-baseline="middle">−12,000</text>
-          <text class="d-stage" x="352" y="655" dominant-baseline="middle">Neolithic (Agricultural) Revolution</text>
-          <text class="d-note" x="358" y="16" dominant-baseline="middle">– AI-Exterminism</text>
-          <path d="M114 40 H98 V655 H114"/>
-          <line x1="80" y1="347.5" x2="98" y2="347.5"/>
-          <text class="d-label" x="72" y="347.5" text-anchor="end" dominant-baseline="middle">Metacrisis</text>
-          <path d="M248 40 H232 V353 H248"/>
-          <line x1="214" y1="196.5" x2="232" y2="196.5"/>
-          <text class="d-label" x="206" y="196.5" text-anchor="end" dominant-baseline="middle">Hypercrisis</text>
-          <path d="M248 369 H232 V655 H248"/>
-          <line x1="214" y1="512.0" x2="232" y2="512.0"/>
-          <text class="d-label" x="206" y="512.0" text-anchor="end" dominant-baseline="middle">Protocrisis</text>
-          <line class="d-dots" x1="664" y1="18" x2="664" y2="655"/>
-          <path class="d-head" d="M659.5 27 L664 18 L668.5 27"/>
-          <text class="d-axis" x="664" y="689" text-anchor="end" dominant-baseline="middle">Military-Economic Adaptationism &amp; Cultural Evolution</text>
-          </svg>
+      <div class="tl" data-tl>
+        <p class="dg-hint tl-hint">Select a period or a stage; select it again to remove it.</p>
+        <div class="tl-grid" style="--tl-rows:7">
+          <p class="tl-head tl-head-period" aria-hidden="true">Period</p>
+          <p class="tl-head tl-head-date" aria-hidden="true">Date</p>
+          <p class="tl-head tl-head-stage" aria-hidden="true">Stage</p>
+          <button class="tl-card tl-period tl-meta" type="button" aria-pressed="false" data-rows="1-7" style="--r0:2;--r1:9"><span class="tl-name">Metacrisis</span><small class="tl-span">&minus;12,000 &ndash; 2025+</small></button>
+          <button class="tl-card tl-period tl-hypercrisis" type="button" aria-pressed="false" data-rows="1-4" style="--r0:2;--r1:6"><span class="tl-name">Hypercrisis</span><small>Late stage</small><small class="tl-span">1500 &ndash; 2025+</small></button>
+          <button class="tl-card tl-period tl-protocrisis" type="button" aria-pressed="false" data-rows="5-7" style="--r0:6;--r1:9"><span class="tl-name">Protocrisis</span><small>Early stage</small><small class="tl-span">&minus;12,000 &ndash; 1500</small></button>
+          <div class="tl-axis" aria-hidden="true" style="--r0:2;--r1:9"></div>
+          <p class="tl-date" style="--r:2">2025+</p>
+          <span class="tl-dot" aria-hidden="true" style="--r:2"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="1" style="--r:2"><small class="tl-eyebrow"><span class="tl-num">S3</span><span class="tl-edate">2025+</span></small><span class="tl-title">(Artificial) Intelligence Revolution</span><span class="tl-notes"><span>AI-Exterminism</span></span></button>
+          <p class="tl-date" style="--r:3">1950</p>
+          <span class="tl-dot" aria-hidden="true" style="--r:3"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="2" style="--r:3"><small class="tl-eyebrow"><span class="tl-num">S2</span><span class="tl-edate">1950</span></small><span class="tl-title">The Great Acceleration</span><span class="tl-notes"><span>Twin Nuclei Problem (Nuclear, Bio tech)</span><span>World War I &amp; II</span></span></button>
+          <p class="tl-date" style="--r:4">1800</p>
+          <span class="tl-dot" aria-hidden="true" style="--r:4"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="3" style="--r:4"><small class="tl-eyebrow"><span class="tl-num">S1</span><span class="tl-edate">1800</span></small><span class="tl-title">Technological Modernity</span><span class="tl-notes"><span>Industrial Revolution</span><span>Age of Enlightenment</span></span></button>
+          <p class="tl-date" style="--r:5">1500</p>
+          <span class="tl-dot" aria-hidden="true" style="--r:5"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="4" style="--r:5"><small class="tl-eyebrow"><span class="tl-num">S.0</span><span class="tl-edate">1500</span></small><span class="tl-title">Proto-Globalisation</span><span class="tl-notes"><span>Peace of Westphalia</span><span>East India Company</span></span></button>
+          <p class="tl-date" style="--r:6"></p>
+          <span class="tl-dot" aria-hidden="true" style="--r:6"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="5" style="--r:6"><span class="tl-title">Classical Antiquity &amp; The Axial Age</span><span class="tl-notes"><span>Ancient Philosophy: Western, Eastern</span><span>World-Religions: Buddhism, Confucianism, Judaism, Christianity, Islam</span></span></button>
+          <p class="tl-date" style="--r:7"></p>
+          <span class="tl-dot" aria-hidden="true" style="--r:7"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="6" style="--r:7"><span class="tl-title">Urban Revolution</span><span class="tl-notes"><span>Ancient Civilisations: Egypt, India, China</span></span></button>
+          <p class="tl-date" style="--r:8">&minus;12,000</p>
+          <span class="tl-dot" aria-hidden="true" style="--r:8"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="7" style="--r:8"><small class="tl-eyebrow tl-only-date"><span class="tl-edate">&minus;12,000</span></small><span class="tl-title">Neolithic (Agricultural) Revolution</span></button>
+          <div class="tl-arrow" aria-hidden="true" style="--r0:2;--r1:9"><span>Military-Economic Adaptationism &amp; Cultural Evolution</span></div>
+        </div>
+        <p class="tl-axis-note">&uarr; Military-Economic Adaptationism &amp; Cultural Evolution</p>
       </div>
       <figcaption>A diagram introducing the neologisms of the protocrisis and the hypercrisis to indicate the early-stage and late-stage of the metacrisis and represent a synthesis of the civilisational and modernist views.</figcaption>
     </figure>
+<script>
+  // the timeline: a period selects its stages; a stage selects itself and
+  // its periods; selecting the same card again clears it
+  document.querySelectorAll('[data-tl]').forEach(function (tl) {
+    var cards = [].slice.call(tl.querySelectorAll('.tl-card'));
+    function range(c) { var r = (c.getAttribute('data-rows') || '').split('-'); return [+r[0], +r[1]]; }
+    function clear() { cards.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); c.classList.remove('is-near'); }); tl.classList.remove('has-sel'); }
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        var was = card.getAttribute('aria-pressed') === 'true';
+        clear();
+        if (was) return;
+        tl.classList.add('has-sel');
+        card.setAttribute('aria-pressed', 'true');
+        if (card.classList.contains('tl-period')) {
+          var r = range(card);
+          cards.forEach(function (c) { var k = +c.getAttribute('data-row'); if (k >= r[0] && k <= r[1]) c.classList.add('is-near'); });
+        } else {
+          var k = +card.getAttribute('data-row');
+          cards.forEach(function (c) { if (c.classList.contains('tl-period')) { var r = range(c); if (k >= r[0] && k <= r[1]) c.classList.add('is-near'); } });
+        }
+      });
+    });
+  });
+</script>
   </main>
   <a class="site-title" href="../">The<br>Metacrisis</a>
   <script src="../assets/site.js?v=dg3" data-base="../"></script>
-  <script src="../assets/tools.js?v=nav11" data-hide-until=".diagram-top"></script>
+  <script src="../assets/tools.js?v=nav12" data-hide-until=".diagram-top"></script>
 </body>
 </html>

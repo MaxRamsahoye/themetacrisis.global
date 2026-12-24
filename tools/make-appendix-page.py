@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Write the Appendix page, appendix/: the essay 'What is the Metacrisis and
+What Should it Be?', kept hidden on themetacrisis.defined, set in the site's
+text column. Its closing figure is the site's timeline (tools/timeline_html.py),
+the same drawing as the Timeline page.
+
+The essay is kept as tools/appendix/essay.html. Given a checkout of
+themetacrisis.defined, it is first taken afresh from there.
+
+It shares the head of the diagrams pages (tools/make-diagram-pages.py), on
+the canvas.
+
+Usage (from the repository root):
+  python3 tools/make-appendix-page.py [path/to/themetacrisis.defined/index.html]
+"""
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import timeline_html
+
+SITE = 'https://maxramsahoye.github.io/themetacrisis.global/'
+DEFINED = 'https://maxramsahoye.github.io/themetacrisis.defined/'
+ESSAY = 'tools/appendix/essay.html'
+
+if len(sys.argv) > 1:
+    src = open(sys.argv[1], encoding='utf-8').read()
+    m = re.search(r'<article class="essay" id="essay" hidden>\n(.*?)\n\s*</article>', src, re.S)
+    body = m.group(1)
+    # four spaces less, so that the essay starts at the margin of the file
+    body = '\n'.join(l[6:] if l.startswith('      ') else l.lstrip() for l in body.split('\n'))
+    open(ESSAY, 'w', encoding='utf-8').write(body.strip() + '\n')
+
+essay = open(ESSAY, encoding='utf-8').read()
+
+# the closing figure: the site's timeline in place of the drawing
+fig = re.search(r'<div class="figure-scroll">.*?</div>\n', essay, re.S)
+essay = essay[:fig.start()] + timeline_html.render(hint=False) + '\n' + essay[fig.end():]
+# links within themetacrisis.defined lead there
+essay = re.sub(r'href="(?!https?:|mailto:|#)([^"]*)"', lambda m: 'href="%s%s"' % (DEFINED, m.group(1)), essay)
+essay = '\n'.join(('      ' + l) if l else l for l in essay.split('\n'))
+
+src = open('tools/make-diagram-pages.py', encoding='utf-8').read()
+HEAD = re.search(r"HEAD = '''(.*?)'''", src, re.S).group(1)
+HEAD = HEAD.replace('<body class="no-band diagram-page" data-show="overview-main">',
+                    '<body class="no-band diagram-page appendix-page desc-wide" data-show="appendix">')
+HEAD = re.sub(r'\s*<!-- \?embed:.*?</script>', '', HEAD, flags=re.S)
+
+# the essay in the article's text column: serif prose, Inter headings, quotes
+# set in with a rule down the left, notes and proponents in the muted ink
+CSS = '''    .essay { width: min(760px, 100%); margin: 24px auto 160px; font-family: var(--serif); font-size: clamp(20px, 0.485vw + 14.3px, 23px); line-height: 1.4; color: var(--canvas-ink); }
+    .essay p { margin: 0 0 15px; text-wrap: pretty; }
+    .essay a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .essay a:hover { color: var(--link-blue); }
+    .essay-head { margin: 0 0 40px; padding-bottom: 36px; border-bottom: 1px solid color-mix(in srgb, var(--canvas-ink) 16%, var(--canvas-bg)); }
+    .essay-title { margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+    .essay-title i { font-family: var(--serif); font-weight: 400; font-size: 1.08em; letter-spacing: 0; }
+    .essay-mark { font-size: 0.55em; vertical-align: 0.9em; line-height: 0; margin-left: 0.05em; }
+    .essay-notes .essay-mark { font-size: 1em; vertical-align: 0; margin: 0; }
+    .essay-head .essay-subtitle { margin: 14px 0 0; font-style: italic; font-size: 1.05em; line-height: 1.35; color: var(--muted); text-wrap: balance; }
+    .essay-head .essay-byline { margin: 18px 0 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .essay-head .essay-byline a { font-weight: 500; color: var(--canvas-ink); text-decoration: none; }
+    .essay-head .essay-byline a:hover { color: var(--link-blue); }
+    .essay-abstract { font-size: 1.04em; }
+    .essay h3 { margin: 56px 0 14px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.9em; letter-spacing: -0.01em; line-height: 1.25; }
+    .essay-notes, .essay-note, .essay-proponents { font-size: 0.8em; line-height: 1.45; color: var(--muted); }
+    .essay-notes { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--canvas-ink) 16%, var(--canvas-bg)); }
+    .essay-notes p { margin-bottom: 10px; }
+    .essay-views { margin: 22px 0 26px; padding-left: 28px; border-left: 2px solid currentColor; }
+    .essay-views .essay-proponents { margin-top: -8px; }
+    .essay blockquote { margin: 28px 0; padding-left: 28px; border-left: 2px solid currentColor; }
+    .essay blockquote p { margin: 0 0 12px; font-size: 0.9em; line-height: 1.4; }
+    .essay blockquote p:last-child { margin-bottom: 0; }
+    .essay-cite { margin-top: 10px !important; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.72em !important; line-height: 1.5; opacity: 0.75; }
+    .essay-cite::before { content: '\\2013\\00a0'; }
+    .essay-cite a { font-weight: 400; }
+    .essay-figure { width: var(--wide-col); max-width: calc(100vw - 48px); margin: 88px 0 0; position: relative; left: 50%; transform: translateX(-50%); }
+    .essay-figure .figure-title { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.3; text-align: center; text-wrap: balance; }
+    .essay-figure .figure-subtitle { margin: 6px 0 48px; font-size: 24px; font-style: italic; color: var(--muted); text-align: center; }
+    .essay-figure figcaption { max-width: 640px; margin: 56px auto 0; font-size: 19px; line-height: 1.45; color: var(--muted); text-align: center; text-wrap: balance; }
+    @media (max-width: 700px) {
+      .essay-figure .figure-title { font-size: 22px; }
+      .essay-figure .figure-subtitle { font-size: 19px; margin-bottom: 32px; }
+      .essay-views, .essay blockquote { padding-left: 18px; }
+    }
+'''
+
+FOOT = '''  </main>
+  <a class="site-title" href="{b}">The<br>Metacrisis</a>
+  <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
+  <script src="{b}assets/tools.js?v=nav12" data-hide-until=".diagram-top"></script>
+</body>
+</html>
+'''
+
+b = '../'
+page = (HEAD.format(b=b, title='Appendix — The Metacrisis', site=SITE, url=SITE + 'appendix/',
+                    desc='What is the Metacrisis and What Should it Be? Using conceptual engineering to arrive at a clearer definition of the metacrisis.',
+                    back='../', back_label='Back to the article') +
+        '    <div class="diagram-top wide-top">\n'
+        '    <div class="diagram-head">\n'
+        '    <h1 class="page-title"><a class="heading-link title-top" href="#">Appendix</a></h1>\n'
+        '    <p class="diagram-desc">An essay on where <a class="plain-link" href="../"><em>The Metacrisis</em></a> begins and what caused it, '
+        'from <a class="plain-link" href="' + DEFINED + '"><em>The Metacrisis Defined</em></a>.</p>\n'
+        '    </div>\n'
+        '    </div>\n\n'
+        '    <article class="essay" id="essay">\n' + essay.rstrip() + '\n    </article>\n' +
+        timeline_html.SCRIPT + '\n' + FOOT.format(b=b))
+page = page.replace('  <style>\n', '  <style>\n' + CSS, 1)
+page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl1">\n  <style>\n', 1)
+os.makedirs('appendix', exist_ok=True)
+open('appendix/index.html', 'w', encoding='utf-8').write(page)
+print('Wrote appendix/index.html')

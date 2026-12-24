@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="What is the Metacrisis and What Should it Be? Using conceptual engineering to arrive at a clearer definition of the metacrisis.">
+  <link id="favicon-ico" rel="icon" href="../favicon/favicon-light.ico?v=penrose" sizes="any">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32-light.png?v=penrose">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../favicon/favicon-192-light.png?v=penrose">
+  <link id="favicon-apple" rel="apple-touch-icon" href="../favicon/apple-touch-icon-light.png?v=penrose">
+  <script>
+    try {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      // arriving from another page of this site, or a refresh, or back/forward: fade in
+      var fromSite = false;
+      try { fromSite = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('../', location.href)); } catch (e) {}
+      var vt = 'CSSViewTransitionRule' in window;
+      if (vt) document.documentElement.classList.add('vt');
+      if ((fromSite || (navEntry && navEntry.type !== 'navigate')) && (!vt || (navEntry && navEntry.type === 'reload'))) document.documentElement.classList.add('page-entering');
+    } catch (e) {}
+    try {
+      // no theme chosen yet: follow the system setting
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('tmc.theme');
+      if (t && localStorage.getItem('tmc.themeSystem') !== sys) { t = null; localStorage.removeItem('tmc.theme'); }
+      t = t || sys;
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('tmc.blueLinks') !== 'off') document.documentElement.classList.add('colour');
+      if (localStorage.getItem('tmc.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+      // the band colour (b): crimson by default, or sepia, midnight blue or black
+      var band = localStorage.getItem('tmc.bandColour') || 'crimson';
+      if (band === 'purple' || band === 'green') band = 'crimson';
+      if (band === 'crimson' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+    } catch (e) {}
+  </script>
+  <title>Appendix — The Metacrisis</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Metacrisis">
+  <meta property="og:title" content="Appendix — The Metacrisis">
+  <meta property="og:description" content="What is the Metacrisis and What Should it Be? Using conceptual engineering to arrive at a clearer definition of the metacrisis.">
+  <meta property="og:url" content="https://maxramsahoye.github.io/themetacrisis.global/appendix/">
+  <meta property="og:image" content="https://maxramsahoye.github.io/themetacrisis.global/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../assets/site.css?v=dg3" rel="stylesheet">
+  <link href="../assets/diagrams.css?v=dg65" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/timeline.css?v=tl1">
+  <style>
+    .essay { width: min(760px, 100%); margin: 24px auto 160px; font-family: var(--serif); font-size: clamp(20px, 0.485vw + 14.3px, 23px); line-height: 1.4; color: var(--canvas-ink); }
+    .essay p { margin: 0 0 15px; text-wrap: pretty; }
+    .essay a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .essay a:hover { color: var(--link-blue); }
+    .essay-head { margin: 0 0 40px; padding-bottom: 36px; border-bottom: 1px solid color-mix(in srgb, var(--canvas-ink) 16%, var(--canvas-bg)); }
+    .essay-title { margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+    .essay-title i { font-family: var(--serif); font-weight: 400; font-size: 1.08em; letter-spacing: 0; }
+    .essay-mark { font-size: 0.55em; vertical-align: 0.9em; line-height: 0; margin-left: 0.05em; }
+    .essay-notes .essay-mark { font-size: 1em; vertical-align: 0; margin: 0; }
+    .essay-head .essay-subtitle { margin: 14px 0 0; font-style: italic; font-size: 1.05em; line-height: 1.35; color: var(--muted); text-wrap: balance; }
+    .essay-head .essay-byline { margin: 18px 0 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .essay-head .essay-byline a { font-weight: 500; color: var(--canvas-ink); text-decoration: none; }
+    .essay-head .essay-byline a:hover { color: var(--link-blue); }
+    .essay-abstract { font-size: 1.04em; }
+    .essay h3 { margin: 56px 0 14px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.9em; letter-spacing: -0.01em; line-height: 1.25; }
+    .essay-notes, .essay-note, .essay-proponents { font-size: 0.8em; line-height: 1.45; color: var(--muted); }
+    .essay-notes { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--canvas-ink) 16%, var(--canvas-bg)); }
+    .essay-notes p { margin-bottom: 10px; }
+    .essay-views { margin: 22px 0 26px; padding-left: 28px; border-left: 2px solid currentColor; }
+    .essay-views .essay-proponents { margin-top: -8px; }
+    .essay blockquote { margin: 28px 0; padding-left: 28px; border-left: 2px solid currentColor; }
+    .essay blockquote p { margin: 0 0 12px; font-size: 0.9em; line-height: 1.4; }
+    .essay blockquote p:last-child { margin-bottom: 0; }
+    .essay-cite { margin-top: 10px !important; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.72em !important; line-height: 1.5; opacity: 0.75; }
+    .essay-cite::before { content: '\2013\00a0'; }
+    .essay-cite a { font-weight: 400; }
+    .essay-figure { width: var(--wide-col); max-width: calc(100vw - 48px); margin: 88px 0 0; position: relative; left: 50%; transform: translateX(-50%); }
+    .essay-figure .figure-title { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.3; text-align: center; text-wrap: balance; }
+    .essay-figure .figure-subtitle { margin: 6px 0 48px; font-size: 24px; font-style: italic; color: var(--muted); text-align: center; }
+    .essay-figure figcaption { max-width: 640px; margin: 56px auto 0; font-size: 19px; line-height: 1.45; color: var(--muted); text-align: center; text-wrap: balance; }
+    @media (max-width: 700px) {
+      .essay-figure .figure-title { font-size: 22px; }
+      .essay-figure .figure-subtitle { font-size: 19px; margin-bottom: 32px; }
+      .essay-views, .essay blockquote { padding-left: 18px; }
+    }
+    .site-footer { display: none !important; }
+    html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {
+      --canvas-ink: #000000; --muted: #8c8c8c; --link-blue: #dc143c;
+    }
+  </style>
+</head>
+<body class="no-band diagram-page appendix-page desc-wide" data-show="appendix">
+  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
+    <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
+      <path d="M10,10.5 L5,6"/>
+    </svg>
+  </a>
+  <main class="page-main">
+    <div class="diagram-top wide-top">
+    <div class="diagram-head">
+    <h1 class="page-title"><a class="heading-link title-top" href="#">Appendix</a></h1>
+    <p class="diagram-desc">An essay on where <a class="plain-link" href="../"><em>The Metacrisis</em></a> begins and what caused it, from <a class="plain-link" href="https://maxramsahoye.github.io/themetacrisis.defined/"><em>The Metacrisis Defined</em></a>.</p>
+    </div>
+    </div>
+
+    <article class="essay" id="essay">
+      <header class="essay-head">
+        <h2 class="essay-title">What is the <i>Metacrisis</i> and What Should it Be?<sup class="essay-mark">*</sup></h2>
+        <p class="essay-subtitle">Using conceptual engineering to arrive at a clearer definition of the metacrisis</p>
+        <p class="essay-byline">by <a href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a></p>
+      </header>
+      <p class="essay-abstract">The ‘metacrisis’ is a nascent frame pointing towards the total landscape of interacting crises, the critical trajectories of technological civilisation and the causal mechanisms from which they emerge. Whilst the concept is now employed by a range of interdisciplinary theorists – across existential risk studies (Kemp, Hagens), social philosophy (Schmachtenberger, Rowson) and cognitive psychology (McGilchrist, Vervaeke) – it remains relatively underdeveloped, lacking a substantial literature, a canonical definition and an integrated meta-theory. This article identifies two prominent views of what the metacrisis is and what is causing it – (1) the Modernist-Idealist view and (2) the Civilisational-Materialist view – as well as conceptual confusions regarding cause and effect with the <i>-meta</i> in metacrisis.</p>
+      <div class="essay-notes">
+        <p><span class="essay-mark">*</span> The title follows the form of David Chalmers’ paper <a href="https://philarchive.org/rec/CHAWIC-3" target="_blank" rel="noopener">‘What is Conceptual Engineering and What Should it Be’</a>, which itself pays tribute to Sally Haslanger’s paper <a href="https://philpapers.org/rec/HASGAR" target="_blank" rel="noopener">‘Gender and Race: What are they? What do we want them to be?’</a>.</p>
+        <p>This is in large part a successor to Jonah Wilberg’s excellent in-depth article <a href="https://thewiderangle.substack.com/p/metacrisis-an-overview" target="_blank" rel="noopener">‘Metacrisis: an Overview’</a>.</p>
+        <p>This question was the premise of a session we ran at the Sensemaking summer school 2025; with most participants defining the Metacrisis as a 20–21st century phenomenon vs my own civilisation-scale view that it extends across macrohistorical time; giving rise to an early stage and late stage or developmental/endgame model of the Metacrisis.</p>
+      </div>
+
+      <h3>When is the Metacrisis and What Caused it?</h3>
+      <p>A major point of contention within the discourse surrounding the metacrisis pertains to where to situate its emergence within world-history and, inextricably bound with this, what its initial generative conditions were. Here there are two main views:</p>
+      <div class="essay-views">
+        <p><strong>(1) The Modernist-Idealist view:</strong> the metacrisis is a product of modernity, set in motion by the period and thought of the Enlightenment.</p>
+        <p class="essay-proponents"><i>Proponents:</i> Pollock, Rowson, McGilchrist, Vervaeke; <i>related:</i> Adorno/Horkheimer</p>
+        <p><strong>(2) The Civilisational-Materialist view:</strong> the metacrisis originates with the neolithic revolution, the transition from nomadic hunter-gatherer societies to settled agricultural civilisations, later exacerbated by the industrial and information revolutions.</p>
+        <p class="essay-proponents"><i>Proponents:</i> Kemp, Hagens, (Peter) Joseph; <i>informed by:</i> Diamond, Graeber, Sapolsky</p>
+      </div>
+      <p>To provide a brief (oversimplified) characterisation, the modernist view is more of a proximate and idealist theory of causation locating the metacrisis in recent history and in the realm of ideas. Whereas the civilisational view is more macrohistorical and materialist, identifying the economic and evolutionary constraints and subsequent developmental process of early proto-state-market complexes as the cause.</p>
+      <p class="essay-note">*There may also be a modernist-materialist view and a civilisational-idealist view.</p>
+
+      <h3>The Modernist-Idealist View</h3>
+      <p>Exemplifying the modernist view is a recent whitepaper <a href="https://metacrisis.info/paper" target="_blank" rel="noopener"><i>‘From Polycrisis to Metacrisis: a Short Introduction’</i></a> by Pollock and Bell (Life Itself, 2025),</p>
+      <blockquote>
+        <p>Throughout the modern age, a cultural paradigm rooted in the embrace of empiricism, reductionism and rationalism has come to dominate a globalised, market-based civilisation…over the four centuries since the European ‘Enlightenment’…Most theorists of the metacrisis identify our root condition with the dying paradigm and / or its manifestations in particular systemic effects and behaviours…Systems of knowledge, ways of life, structures and institutions built on modern principles reproduce our metacrisis…</p>
+        <p>…intermediate [structural] dysfunctions are in turn rooted in deeper cultural-ideological and psychological substrates. The root layer of our crises consists of foundational ideologies (cultural paradigms) interacting with deep human tendencies. For example: Core ideological features of modernity such as anthropocentrism, individualism, mechanistic reductionism, rationalism. Potential human tendencies such as greed, fear and control, amplified by systemic factors…it makes sense to understand shared worldviews as directly foundational to structures and behaviors (including institutions and technologies).</p>
+      </blockquote>
+
+      <h3>The Civilisational-Materialist View</h3>
+      <p>Representing the civilisational view is a recent book <a href="https://www.penguin.co.uk/books/321192/goliaths-curse-by-kemp-luke/9781405974899" target="_blank" rel="noopener"><i>‘Goliath’s Curse: The History &amp; Future of Civilisational Collapse’</i></a> by Luke Kemp (CSER, 2025).</p>
+      <blockquote>
+        <p>The root causes of our endgame [metacrisis] were put down when the darker angels of our nature (status competition, power corrupting, the dark triad, and the authoritarian impulse) met the new environmental conditions of the Holocene (such as lootable resources). Goliaths began to emerge. At the individual level, those who were the strongest status seekers (and often the most adept at violence and manipulation) were selected for. At the group level, communities that were more effective at conquest tended to outcompete their neighbours and grow. It was multi-level selection. These new groups even invented myths to valorize growth and conquest. From the civilizing mission of European colonizers to the jihad of the Islamic caliphate, dominance hierarchies have had ideologies which justify universal expansion.</p>
+        <p>These new Goliaths amplified our darker angels. They fell into competitive ‘Goliath traps’: arms races, races to the bottom, and status races using conspicuous consumption. Yet these weren’t just races; they were rackets. Groups who were competing to extract resources from a given population would regularly trade (as with the Late Bronze Age or today) and band together when necessary. Those races/rackets, whether it be for protection or the extraction of data or fossil fuels, are the main drivers of our endgame today.</p>
+        <p>Goliath fuel and our darker angels are the root causes of our endgame. They spurred the creation of Goliath systems which became stuck in different, interlinked races whether it be for status, security, or a competitive advantage. Today these Goliath traps have branched out into all the contributors to global catastrophic risk: nuclear weapons, AI, killer robots, climate change, the infringement of planetary boundaries, and others. This tree, from the root causes to our unfolding endgame, is still growing. Unfortunately, it’s difficult to see how this thousand-year-old process is going to end well.</p>
+      </blockquote>
+      <p>Each view has a different emphasis. The macrohistorical conception emphasises drivers and causes (continuous across time); the evolutionary, developmental and recurring nature of the metacrisis. The modernity view emphasises amplification and consequences (distinct to the contemporary period); the global, critical and terminal nature of the metacrisis.</p>
+      <p>There is an asymmetry between the two views such that the big history view can incorporate the modernist view, but the modernist view cannot extend back to the civilisational view.</p>
+      <p>A complete meta-theory of the metacrisis integrates these two views into a holistic theory of history and causation. (CosmoErotic Humanism: ‘the metacrisis, understanding existential and catastrophic risks as rooted not only in failures of economics, governments, and technology, but in failed worldviews’).</p>
+
+      <h3>The Deep Anthropocene View</h3>
+      <p>There is a third ‘deep anthropocene’ view that the metacrisis originated in the human capacity for tool-making and iterative improvement that outpaced the natural equilibrium between predator and prey.</p>
+      <blockquote>
+        <p>I wouldn’t describe the agricultural revolution as the beginning of Game A … In a way you could say it was a major step function in the beginning of the anthropocene … But I would take it back to stone tools and fire …</p>
+        <p class="essay-cite">Daniel Schmachtenberger, <a href="https://youtu.be/PKz9TAsqsRo?t=2921" target="_blank" rel="noopener"><i>Game B Dialogos</i>, 48:30</a></p>
+      </blockquote>
+
+      <h3>Cause and Effect</h3>
+      <p>There is a potential conceptual confusion here between whether the <i>-meta</i> crisis encompasses the ‘root causes’ or is an (branch?) ‘effect’ of them.</p>
+      <p>In the former case, the metacrisis can be classified into early-stage and late-stage variants with the root causes and developmental trajectory across hundreds or thousands of years, leading to a more critical and terminal stage in the 21st century.</p>
+      <p>In the latter case, it could be stated that the initial conditions existed in the Enlightenment or Neolithic, but that the metacrisis itself did not develop until later – perhaps with the Industrial Revolution (1800s), the Great Acceleration (1950s+), or the Atomic Age (1945) – with the rise of advanced, technological, globalised civilisation, planetary-scale interference with the biosphere (climate change) and the first civilisation-terminating technology (nuclear weapons).</p>
+      <figure class="essay-figure">
+        <p class="figure-title">The Macrohistorical Civilisational Process of the Metacrisis:</p>
+        <p class="figure-subtitle">From Protocrisis to Hypercrisis</p>
+        <div class="tl" data-tl>
+        <div class="tl-grid" style="--tl-rows:7">
+          <p class="tl-head tl-head-period" aria-hidden="true">Period</p>
+          <p class="tl-head tl-head-date" aria-hidden="true">Date</p>
+          <p class="tl-head tl-head-stage" aria-hidden="true">Stage</p>
+          <button class="tl-card tl-period tl-meta" type="button" aria-pressed="false" data-rows="1-7" style="--r0:2;--r1:9"><span class="tl-name">Metacrisis</span><small class="tl-span">&minus;12,000 &ndash; 2025+</small></button>
+          <button class="tl-card tl-period tl-hypercrisis" type="button" aria-pressed="false" data-rows="1-4" style="--r0:2;--r1:6"><span class="tl-name">Hypercrisis</span><small>Late stage</small><small class="tl-span">1500 &ndash; 2025+</small></button>
+          <button class="tl-card tl-period tl-protocrisis" type="button" aria-pressed="false" data-rows="5-7" style="--r0:6;--r1:9"><span class="tl-name">Protocrisis</span><small>Early stage</small><small class="tl-span">&minus;12,000 &ndash; 1500</small></button>
+          <div class="tl-axis" aria-hidden="true" style="--r0:2;--r1:9"></div>
+          <p class="tl-date" style="--r:2">2025+</p>
+          <span class="tl-dot" aria-hidden="true" style="--r:2"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="1" style="--r:2"><small class="tl-eyebrow"><span class="tl-num">S3</span><span class="tl-edate">2025+</span></small><span class="tl-title">(Artificial) Intelligence Revolution</span><span class="tl-notes"><span>AI-Exterminism</span></span></button>
+          <p class="tl-date" style="--r:3">1950</p>
+          <span class="tl-dot" aria-hidden="true" style="--r:3"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="2" style="--r:3"><small class="tl-eyebrow"><span class="tl-num">S2</span><span class="tl-edate">1950</span></small><span class="tl-title">The Great Acceleration</span><span class="tl-notes"><span>Twin Nuclei Problem (Nuclear, Bio tech)</span><span>World War I &amp; II</span></span></button>
+          <p class="tl-date" style="--r:4">1800</p>
+          <span class="tl-dot" aria-hidden="true" style="--r:4"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="3" style="--r:4"><small class="tl-eyebrow"><span class="tl-num">S1</span><span class="tl-edate">1800</span></small><span class="tl-title">Technological Modernity</span><span class="tl-notes"><span>Industrial Revolution</span><span>Age of Enlightenment</span></span></button>
+          <p class="tl-date" style="--r:5">1500</p>
+          <span class="tl-dot" aria-hidden="true" style="--r:5"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="4" style="--r:5"><small class="tl-eyebrow"><span class="tl-num">S.0</span><span class="tl-edate">1500</span></small><span class="tl-title">Proto-Globalisation</span><span class="tl-notes"><span>Peace of Westphalia</span><span>East India Company</span></span></button>
+          <p class="tl-date" style="--r:6"></p>
+          <span class="tl-dot" aria-hidden="true" style="--r:6"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="5" style="--r:6"><span class="tl-title">Classical Antiquity &amp; The Axial Age</span><span class="tl-notes"><span>Ancient Philosophy: Western, Eastern</span><span>World-Religions: Buddhism, Confucianism, Judaism, Christianity, Islam</span></span></button>
+          <p class="tl-date" style="--r:7"></p>
+          <span class="tl-dot" aria-hidden="true" style="--r:7"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="6" style="--r:7"><span class="tl-title">Urban Revolution</span><span class="tl-notes"><span>Ancient Civilisations: Egypt, India, China</span></span></button>
+          <p class="tl-date" style="--r:8">&minus;12,000</p>
+          <span class="tl-dot" aria-hidden="true" style="--r:8"></span>
+          <button class="tl-card tl-stage" type="button" aria-pressed="false" data-row="7" style="--r:8"><small class="tl-eyebrow tl-only-date"><span class="tl-edate">&minus;12,000</span></small><span class="tl-title">Neolithic (Agricultural) Revolution</span></button>
+          <div class="tl-arrow" aria-hidden="true" style="--r0:2;--r1:9"><span>Military-Economic Adaptationism &amp; Cultural Evolution</span></div>
+        </div>
+        <p class="tl-axis-note">&uarr; Military-Economic Adaptationism &amp; Cultural Evolution</p>
+      </div>
+        <figcaption>A diagram introducing the neologisms of the protocrisis and the hypercrisis to indicate the early-stage and late-stage of the metacrisis and represent a synthesis of the civilisational and modernist views.</figcaption>
+      </figure>
+    </article>
+<script>
+  // the timeline: a period selects its stages; a stage selects itself and
+  // its periods; selecting the same card again clears it
+  document.querySelectorAll('[data-tl]').forEach(function (tl) {
+    var cards = [].slice.call(tl.querySelectorAll('.tl-card'));
+    function range(c) { var r = (c.getAttribute('data-rows') || '').split('-'); return [+r[0], +r[1]]; }
+    function clear() { cards.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); c.classList.remove('is-near'); }); tl.classList.remove('has-sel'); }
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        var was = card.getAttribute('aria-pressed') === 'true';
+        clear();
+        if (was) return;
+        tl.classList.add('has-sel');
+        card.setAttribute('aria-pressed', 'true');
+        if (card.classList.contains('tl-period')) {
+          var r = range(card);
+          cards.forEach(function (c) { var k = +c.getAttribute('data-row'); if (k >= r[0] && k <= r[1]) c.classList.add('is-near'); });
+        } else {
+          var k = +card.getAttribute('data-row');
+          cards.forEach(function (c) { if (c.classList.contains('tl-period')) { var r = range(c); if (k >= r[0] && k <= r[1]) c.classList.add('is-near'); } });
+        }
+      });
+    });
+  });
+</script>
+  </main>
+  <a class="site-title" href="../">The<br>Metacrisis</a>
+  <script src="../assets/site.js?v=dg3" data-base="../"></script>
+  <script src="../assets/tools.js?v=nav12" data-hide-until=".diagram-top"></script>
+</body>
+</html>
