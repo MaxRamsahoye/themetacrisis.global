@@ -57,7 +57,12 @@ heads = re.search(r'  <p class="figure-title">.*?</p>\n  <p class="figure-subtit
 essay = essay.replace(heads, '', 1)
 # (the title without its colon)
 heads = heads.replace('of the Metacrisis:</p>', 'of the Metacrisis</p>')
-essay = essay.replace('<figure class="essay-figure">\n', '<figure class="essay-figure">\n' + heads +
+TONE = ('  <button class="fig-tone" type="button" aria-label="Switch the diagram between dark and light">'
+        '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/>'
+        '<path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M4.5 19.5l2-2M17.5 6.5l2-2"/></svg>'
+        '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><span class="fig-tone-label">Light</span></button>\n')
+essay = essay.replace('<figure class="essay-figure">\n', '<figure class="essay-figure" data-tone="dark">\n' + TONE + heads +
                       '  <p class="figure-desc">' + timeline_html.DESC + '</p>\n', 1)
 essay = re.sub(r'\s*<figcaption>.*?</figcaption>', '', essay, flags=re.S)
 # links within themetacrisis.defined lead there
@@ -118,22 +123,53 @@ CSS = '''    /* the essay in the article's text column: as wide (760px, 660px at
     .essay-cite { margin-top: 10px !important; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.72em !important; line-height: 1.5; opacity: 0.75; }
     .essay-cite::before { content: '\\2013\\00a0'; }
     .essay-cite a { font-weight: 400; }
-    .essay-figure { width: var(--wide-col); max-width: calc(100vw - 48px); margin: 200px 0 0; position: relative; left: 50%; transform: translateX(-50%); }
-    /* a rule across the window between the essay's text and the diagram */
-    .essay-figure::before { content: ''; position: absolute; top: -100px; left: 50%; width: 100vw; height: 1px; transform: translateX(-50%); background: color-mix(in srgb, var(--canvas-ink) 16%, var(--canvas-bg)); }
+    /* the diagram: a section across the window in its own theme, dark unless
+       its toggle (top right) says otherwise; it runs on to the footer */
+    .essay-figure { width: var(--wide-col); max-width: calc(100vw - 48px); margin: 120px 0 0; padding: 112px 0 128px; position: relative; left: 50%; transform: translateX(-50%); color: var(--canvas-ink); }
+    .essay-figure::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--canvas-bg); }
+    .essay-figure[data-tone="dark"] { --canvas-bg: #000; --canvas-ink: #fff; --muted: #8c8c8c; --link-blue: #ffb3bf; --track-tint: rgba(255, 255, 255, 0.15); --selection-bg: rgba(255, 138, 156, 0.35); }
+    html[data-theme="dark"] .essay-figure[data-tone="light"], html[data-theme="midnight"] .essay-figure[data-tone="light"] { --canvas-bg: #fff; --canvas-ink: #000; --muted: #8c8c8c; --link-blue: #dc143c; --track-tint: rgba(0, 0, 0, 0.08); --selection-bg: rgba(220, 20, 60, 0.18); }
+    .appendix-page .essay { margin-bottom: 0; }
+    .appendix-page .page-main { padding-bottom: 0; }
+    .fig-tone { position: absolute; top: 40px; right: 0; display: flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; color: var(--muted); font: 500 13px/1 Inter, sans-serif; cursor: pointer; transition: color 0.2s ease; }
+    .fig-tone:hover, .fig-tone:focus-visible { color: var(--canvas-ink); }
+    .fig-tone svg { width: 18px; height: 18px; }
+    .essay-figure[data-tone="dark"] .fig-tone .icon-moon, .essay-figure[data-tone="light"] .fig-tone .icon-sun { display: none; }
     .essay-figure .figure-desc { max-width: 760px; margin: 0 0 56px; }
     .essay-figure .plain-link { font-weight: inherit; }
     .essay-figure .figure-title { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.3; text-align: left; text-wrap: balance; }
     .essay-figure .figure-subtitle { margin: 6px 0 20px; font-size: 24px; font-style: italic; color: var(--muted); text-align: left; }
     .essay-figure figcaption { max-width: 640px; margin: 56px auto 0; font-size: 19px; line-height: 1.45; color: var(--muted); text-align: center; text-wrap: balance; }
     @media (max-width: 700px) {
-      .essay-figure { margin-top: 144px; }
-      .essay-figure::before { top: -72px; }
+      .essay-figure { margin-top: 88px; padding: 88px 0 96px; }
+      .fig-tone { top: 28px; }
       .essay-figure .figure-title { font-size: 22px; }
       .essay-figure .figure-subtitle { font-size: 19px; margin-bottom: 16px; }
       .essay-views, .essay blockquote { padding-left: 18px; }
     }
 '''
+
+# the diagram's own theme: dark by default, kept between visits
+TONE_SCRIPT = '''  <script>
+    (function () {
+      var fig = document.querySelector('.essay-figure'), btn = fig && fig.querySelector('.fig-tone');
+      if (!btn) return;
+      var label = btn.querySelector('.fig-tone-label');
+      function set(t) {
+        fig.setAttribute('data-tone', t);
+        label.textContent = t === 'dark' ? 'Light' : 'Dark';
+        btn.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('tmc.diagramTone'); } catch (e) {}
+      set(saved === 'light' ? 'light' : 'dark');
+      btn.addEventListener('click', function () {
+        var t = fig.getAttribute('data-tone') === 'dark' ? 'light' : 'dark';
+        set(t);
+        try { localStorage.setItem('tmc.diagramTone', t); } catch (e) {}
+      });
+    })();
+  </script>'''
 
 FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
@@ -155,7 +191,7 @@ page = (HEAD.format(b=b, title='Appendix — The Metacrisis', site=SITE, url=SIT
         '    </div>\n'
         '    </div>\n\n'
         '    <article class="essay" id="essay">\n' + essay.rstrip() + '\n    </article>\n' +
-        timeline_html.SCRIPT + '\n' + FOOT.format(b=b))
+        timeline_html.SCRIPT + '\n' + TONE_SCRIPT + '\n' + FOOT.format(b=b))
 page = page.replace('  <style>\n', '  <style>\n' + CSS, 1)
 page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl2">\n  <style>\n', 1)
 os.makedirs('appendix', exist_ok=True)
