@@ -92,6 +92,15 @@ CSS = '''    /* the essay in the article's text column: as wide (760px, 660px at
     .essay-head { margin: 0 0 28px; }
     .page-title .nowrap { white-space: nowrap; }
     .appendix-page .page-title { text-wrap: balance; }
+    /* the title and the subtitle each on one line: like the article's title,
+       running up to 240px into the right margin (and clear of the window's
+       edge), the type scaled down to fit where it must */
+    @media (min-width: 700px) {
+      .appendix-page .diagram-head { --fit: min(var(--col) + 240px, 50vw + var(--col) / 2 - 48px); }
+      .appendix-page .page-title, .appendix-page .page-subtitle { width: max-content; max-width: none; white-space: nowrap; text-wrap: nowrap; }
+      .appendix-page .page-title { font-size: min(52px, var(--fit) / 20.9); }
+      .appendix-page .page-subtitle { font-size: min(26px, var(--fit) / 31.4); }
+    }
     /* the title section in the essay's text column */
     .appendix-page .diagram-top.wide-top { --col: min(760px, 100vw - 48px); width: var(--col); margin-left: calc(50% - var(--col) / 2); margin-right: 0; }
     @media (max-width: 1180px) { .appendix-page .diagram-top.wide-top { --col: min(660px, 100vw - 48px); } }
