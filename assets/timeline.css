@@ -659,3 +659,4 @@ button.tl-arrow:focus-visible { outline: 2px solid var(--tl-accent); outline-off
   .tlx-sp-period { padding-left: 24px !important; }
   .tlx-sp-stage { padding-right: 44px !important; }
 }
+.tlx-ax-meta .tlx-name { font-size: 25px; }
