@@ -109,7 +109,7 @@ def panel():
         lead = ' &middot; '.join(x for x in (num, date) if x)
         return ('<strong>%s</strong>' % title) + ((' <span class="tl-li-note">%s</span>' % lead) if lead else '')
 
-    entry('metacrisis', 'Period &middot; &minus;12,000 &ndash; 2025+', 'Metacrisis', TEXT['metacrisis'], 'Its periods',
+    entry('metacrisis', 'Macrohistorical process &middot; &minus;12,000 &ndash; 2025+', 'Metacrisis', TEXT['metacrisis'], 'Its periods',
           ['<strong>%s</strong> <span class="tl-li-note">%s &middot; %s</span>' % (nm, st, sp) for nm, a, b, st, sp in PERIODS],
           shown=True)
     for name, a, b, stage, span in PERIODS:
@@ -142,7 +142,7 @@ def _spine():
     out = ['  <div class="tl-view tlx-sp" data-view="spine">',
            '    <div class="tlx-sp-grid" style="--n:%d">' % n,
            '      <button class="tlx-sp-meta" type="button" aria-pressed="false" data-key="metacrisis" data-rows="1-%d" style="grid-row:1 / %d">'
-           '<span class="tlx-sp-meta-name">Metacrisis</span><small>&minus;12,000 &ndash; 2025+</small></button>' % (n, n + 1)]
+           '<span class="tlx-sp-meta-name">Metacrisis</span><small>Macrohistorical process</small><small>&minus;12,000 &ndash; 2025+</small></button>' % (n, n + 1)]
     for name, a, b, stage, span in PERIODS:
         out.append('      <button class="tlx-sp-period tlx-%s" type="button" aria-pressed="false" data-key="%s" data-rows="%d-%d" style="grid-row:%d / %d">'
                    '<span class="tlx-name">%s</span><small>%s</small><small>%s</small></button>'
@@ -184,7 +184,7 @@ def _axis():
     out.append('      <button class="tlx-ax-period tlx-hypercrisis" type="button" aria-pressed="false" data-key="hypercrisis" data-rows="1-4" style="left:45%;right:28px">'
                '<span class="tlx-name">Hypercrisis</span><small>Late stage &middot; 1500 &ndash; 2025+</small></button>')
     out.append('      <button class="tlx-ax-meta" type="button" aria-pressed="false" data-key="metacrisis" data-rows="1-%d">'
-               '<span class="tlx-name">Metacrisis</span><small>&minus;12,000 &ndash; 2025+</small></button>' % n)
+               '<span class="tlx-name">Metacrisis</span><small>Macrohistorical process &middot; &minus;12,000 &ndash; 2025+</small></button>' % n)
     out.append('    </div>')
     out.append('    <p class="tl-axis-note">%s &rarr;</p>' % AXIS)
     out.append('  </div>')

@@ -660,3 +660,6 @@ button.tl-arrow:focus-visible { outline: 2px solid var(--tl-accent); outline-off
   .tlx-sp-stage { padding-right: 44px !important; }
 }
 .tlx-ax-meta .tlx-name { font-size: 25px; }
+@media (min-width: 701px) and (max-width: 1399px) { .tlx-sp-meta small { white-space: normal !important; } }
+@media (min-width: 701px) and (max-width: 1180px) { .tlx-sp-meta small { font-size: 12px !important; } }
+@media (min-width: 701px) and (max-width: 1000px) { .tlx-sp-meta small { font-size: 11px !important; } }
