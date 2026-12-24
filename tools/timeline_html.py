@@ -47,13 +47,13 @@ TEXT = {
     ],
     'hypercrisis': [
         'The late stage of the metacrisis, from proto-globalisation to the present. It is the stage the modernist view describes, and takes for the whole: the five centuries in which a globalised, market-based civilisation, and the modern paradigm behind it, come to dominate the world.',
-        'It emphasises amplification and consequences, distinct to the contemporary period &ndash; the global, critical and terminal nature of the metacrisis. Drivers that developed over millennia are now magnified by global reach, industrial power and exponential technology.',
-        'Its mark is the rise of an advanced, technological, globalised civilisation: its planetary-scale interference with the biosphere, as in climate change, and the first civilisation-terminating technology, nuclear weapons. On the civilisational view, the old competitive traps have now branched out into all the contributors to global catastrophic risk, from AI to the infringement of planetary boundaries.',
+        'It emphasises amplification and consequences, distinct to the contemporary period: the global, critical and terminal nature of the metacrisis. What in the protocrisis was local and recurring &ndash; the rise and fall of particular states &ndash; becomes, in a connected world, a single crisis for civilisation as a whole.',
+        'Its mark is the rise of an advanced, technological, globalised civilisation: its planetary-scale interference with the biosphere, as in climate change, and the first civilisation-terminating technology, nuclear weapons. Its stages run from the first world system, through industrial modernity and the Great Acceleration, to the development of artificial intelligence.',
     ],
     'protocrisis': [
         'The early stage of the metacrisis, from the Neolithic Revolution to around 1500. It is the stage the civilisational view describes, and puts at the root: more than eleven thousand years in which the drivers of the metacrisis develop, long before they could threaten civilisation as a whole.',
-        'It emphasises drivers and causes, continuous across time &ndash; the evolutionary, developmental and recurring nature of the metacrisis. Its crises are local and regional rather than global: the rise and collapse of states and empires, again and again.',
-        'Its roots lie in the economic and evolutionary constraints of the early proto-state-market complexes. Those most adept at status competition and conquest were selected for, as individuals and as groups, and societies fell into competitive traps &ndash; arms races, races to the bottom and status races &ndash; that would later go global.',
+        'It emphasises drivers and causes, continuous across time: the evolutionary, developmental and recurring nature of the metacrisis. Its crises are local and regional rather than global &ndash; the rise and collapse of states and empires, again and again &ndash; but each turn leaves the competitive pattern more entrenched, and its means more powerful.',
+        'Its roots lie in the economic and evolutionary constraints of the early proto-state-market complexes. Selection worked at more than one level: within groups, those most adept at status competition were favoured; among groups, those most effective at conquest &ndash; what Luke Kemp calls multi-level selection.',
     ],
     'drive': [
         'Military-economic adaptationism: civilisations under sustained competitive pressure selectively favour institutions, technologies and strategies optimised for military and economic dominance, regardless of their broader costs to wellbeing or sustainability. A society that declines the race risks being outcompeted, conquered or absorbed by one that does not.',
@@ -61,14 +61,14 @@ TEXT = {
         'It runs beneath both stages, as the arrow beside the timeline shows. On the civilisational view, the races it sets going, for status, security and competitive advantage, are the main drivers of the metacrisis today; what changes from the protocrisis to the hypercrisis is the scale and power with which they are run.',
     ],
     's1': [
-        'The present stage, and the one to come: the development of (artificial) intelligence. After the revolutions in farming, cities, industry and information, intelligence itself becomes something that can be engineered and scaled.',
-        'With it comes the possibility of AI-Exterminism: the end of humanity at the hands of the technology it has built. On the civilisational view, AI is one of the branches into which the old competitive traps have grown, developed in a race between rival companies and states, each unwilling to fall behind.',
-        'It is the latest stage of the hypercrisis, and perhaps its most critical: the point at which the drivers of the metacrisis, amplified by a technology of unprecedented power, could reach a terminal form.',
+        'The present stage, and the one to come: the development of (artificial) intelligence. It follows the Information Revolution, which the civilisational view counts, with the Industrial Revolution, among the later exacerbations of the metacrisis; now intelligence itself becomes something that can be engineered and scaled.',
+        'With it comes the possibility of AI-Exterminism: the end of humanity at the hands of the technology it has built. On Kemp&rsquo;s account, AI and killer robots are among the branches into which the old competitive traps have grown, alongside nuclear weapons, climate change and the infringement of planetary boundaries.',
+        'Like nuclear weapons before it, it is developed in a race between rival companies and states, each unwilling to fall behind: the same race, run with the most powerful technology yet. In Kemp&rsquo;s words, it is &lsquo;difficult to see how this thousand-year-old process is going to end well&rsquo;.',
     ],
     's2': [
         'From the mid-twentieth century, the Great Acceleration: the sharp and simultaneous rise, from around 1950, in population, energy use, production and consumption, and in their impact on the Earth system &ndash; on the climate, the oceans and the diversity of life.',
         'It follows the two world wars and the beginning of the Atomic Age in 1945, and lives in the shadow of the twin nuclei problem: the splitting of the atom&rsquo;s nucleus and the editing of the cell&rsquo;s, in nuclear and bio technology. These are the first technologies able to end civilisation.',
-        'For some, this is where the metacrisis itself begins, rather than its causes: with an advanced, technological, globalised civilisation, its planetary-scale interference with the biosphere, and the first civilisation-terminating technology.',
+        'If the metacrisis is taken to be an effect of its root causes, rather than to include them, this is among the likeliest places for it to begin, with the Atomic Age just before it and the Industrial Revolution further back. Here a civilisation&rsquo;s power to alter the Earth system, and to destroy itself, first becomes undeniable.',
     ],
     's3': [
         'From the nineteenth century, the Industrial Revolution, on the thought of the Age of Enlightenment, sets technological civilisation on its modern course. Fossil fuels, machines and factories transform production, and with it the scale of human power over nature.',
@@ -76,19 +76,19 @@ TEXT = {
         'For the civilisational view, it exacerbates a process begun long before, with the Neolithic Revolution: the same competitive drivers, now running on industrial power. With the later Information Revolution, it is one of the turns at which the process gathers pace.',
     ],
     's4': [
-        'From around 1500, the beginnings of a world system. European voyages connect the continents, and trade, conquest and colonisation begin to bind together societies that had developed apart.',
-        'Its markers are the order of sovereign states set out in the Peace of Westphalia, in 1648, and the chartered trading empires of the East India Company, which joined commerce to military power on a global scale.',
-        'It is the threshold between the two stages, where the protocrisis ends and the hypercrisis begins. From here the drivers that developed over millennia begin to be amplified worldwide, as competition between states and companies comes to span the globe.',
+        'From around 1500, the beginnings of a world system. European voyages connect the continents, and trade, conquest and colonisation begin to bind together societies that had developed apart, while the scientific revolution, and later the Enlightenment, take shape in Europe.',
+        'Its markers are the Peace of Westphalia, in 1648, which set out the order of sovereign states, and chartered trading empires such as the East India Company, which joined commerce to military power. Expansion had its ideology too: on Kemp&rsquo;s account, the civilising mission of European colonisers is one of the myths with which dominance hierarchies justify universal expansion.',
+        'It is the threshold between the two stages. For the civilisational view, competition between states and companies now begins to span the globe; for the modernist view, the paradigm of the four centuries since the Enlightenment &ndash; empiricism, reductionism, rationalism &ndash; begins to form. Here the two views, and the two stages, meet.',
     ],
     's5': [
         'The age of the ancient philosophies, Western and Eastern, and of the world-religions: Buddhism, Confucianism, Judaism, Christianity and Islam. From around the middle of the first millennium BCE, in Greece, India, China and the Near East, traditions of thought and ethics took shape that still underlie much of the world&rsquo;s culture.',
-        'It is also an age of great empires &ndash; Persian, Hellenistic, Roman, Mauryan and Han &ndash; larger and more organised than any before them.',
-        'A stage of the protocrisis, in which the drivers of the metacrisis continue to develop, at a larger scale and across larger empires.',
+        'It is also an age of great empires &ndash; Persian, Hellenistic, Roman, Mauryan and Han &ndash; larger and more organised than any before them. Thought and power are bound together: on Kemp&rsquo;s account, dominance hierarchies come to have ideologies that justify universal expansion, and faith and philosophy could serve conquest as readily as they questioned it.',
+        'For the modernist view, which takes worldviews and ideas to be the root layer of the crisis, this is a formative age: the source of the traditions that modernity would inherit, and break from. Within the protocrisis, it is the age in which competition and expansion acquire ideas to match them, carried on in the name of a universal good.',
     ],
     's6': [
         'The first cities and states: the ancient civilisations of Egypt, India and China, with Mesopotamia before them. Writing, monumental building, bureaucracies and standing armies appear, and with them kings, priests and the first great inequalities.',
-        'For the civilisational view, these early proto-state-market complexes are where the cause of the metacrisis lies: in their economic and evolutionary constraints, and the developmental process they set in motion.',
-        'In Luke Kemp&rsquo;s terms, the first &lsquo;Goliaths&rsquo; emerge. Communities more effective at conquest tended to outcompete their neighbours and grow, while within them the strongest status seekers, often the most adept at violence and manipulation, rose to the top.',
+        'For the civilisational view, these early proto-state-market complexes are where the cause of the metacrisis lies: in their economic and evolutionary constraints, and the developmental process they set in motion. Lootable resources such as grain could be taxed, stored and seized, and power gathered around those who controlled them.',
+        'In Kemp&rsquo;s terms, the first &lsquo;Goliaths&rsquo; emerge: communities more effective at conquest outcompete their neighbours and grow, and fall into competitive &lsquo;Goliath traps&rsquo; &ndash; arms races, races to the bottom and status races. These were rackets as much as races: rival groups extracting from the same populations would trade, and band together when necessary, as in the Late Bronze Age.',
     ],
     's7': [
         'Around twelve thousand years ago, at the start of the Holocene, the transition from nomadic hunter-gatherer tribes to settled agricultural civilisations. Farming makes a surplus possible, and with it larger populations, property and lasting hierarchy.',
