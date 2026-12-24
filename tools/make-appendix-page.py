@@ -14,6 +14,7 @@ Usage (from the repository root):
   python3 tools/make-appendix-page.py [path/to/themetacrisis.defined/index.html]
 """
 import os
+import html
 import re
 import sys
 
@@ -50,6 +51,20 @@ BYLINE = ('<p class="essay-byline">By <a class="author-link" href="https://maxra
 essay = re.sub(r'\s*<header class="essay-head">.*?</header>\s*', '', essay, count=1, flags=re.S)
 # the notes under the abstract: a band across the window
 essay = essay.replace('<div class="essay-notes">', '<div class="essay-notes on-band">', 1)
+
+# the contents menu (as in the article): one item for each of the essay's
+# headings, and one for the diagram
+TOC = []
+def _id_heading(m):
+    text = re.sub(r'<[^>]+>', '', m.group(1)).strip()
+    slug = re.sub(r'[^a-z0-9]+', '-', html.unescape(text).lower()).strip('-')
+    TOC.append((slug, text))
+    return '<h3 id="%s">%s</h3>' % (slug, m.group(1))
+essay = re.sub(r'<h3>(.*?)</h3>', _id_heading, essay, flags=re.S)
+TOC.append(('diagram', 'The Diagram'))
+TOC_HTML = ('  <nav class="toc" aria-label="Contents">\n    <p class="toc-label">Appendix</p>\n    <ol>\n' +
+            ''.join('      <li><a href="#%s">%s</a></li>\n' % x for x in TOC) + '    </ol>\n  </nav>\n')
+
 
 # the closing figure: the site's timeline in place of the drawing
 fig = re.search(r'<div class="figure-scroll">.*?</div>\n', essay, re.S)
@@ -92,6 +107,25 @@ CSS = '''    /* the essay in the article's text column: as wide (760px, 660px at
     .essay-head { margin: 0 0 28px; }
     .page-title .nowrap { white-space: nowrap; }
     .appendix-page .page-title { text-wrap: balance; }
+    /* the contents menu, as in the article: fixed at the middle left, shown
+       once the notes' band is passed, fading after 1.5 seconds and back while
+       the pointer is in the column left of the text; light over a band or a
+       dark figure */
+    .toc { position: fixed; top: 50%; transform: translateY(-50%); left: 40px; z-index: 45; width: clamp(180px, 50vw - 460px, 280px);
+      opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+    body.toc-open .toc { opacity: 1; visibility: visible; transition: opacity 0.3s ease, visibility 0s; }
+    @media (max-width: 1279px) { .toc { display: none; } }
+    .toc-label { margin: 0 0 14px; font: 500 16px/1.3 Inter, sans-serif; letter-spacing: -0.01em; color: var(--ink); }
+    .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+    .toc li { counter-increment: toc; margin-bottom: 7px; font: 14px/1.35 Inter, sans-serif; }
+    .toc li::before { content: counter(toc) '. '; color: var(--link-blue); }
+    .toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+    .toc a:hover { border-bottom-color: currentColor; }
+    .toc li.is-here a { border-bottom-color: currentColor; }
+    .toc :is(.toc-label, li).toc-on-band, .toc li.toc-on-band::before, .toc li.toc-on-band a { color: var(--inverse-ink, #fbf6ec); transition: color 0.2s ease; }
+    .toc :is(.toc-label, li).toc-on-dark, .toc li.toc-on-dark::before, .toc li.toc-on-dark a { color: #fff; transition: color 0.2s ease; }
+    .toc :is(.toc-label, li).toc-on-light, .toc li.toc-on-light::before, .toc li.toc-on-light a { color: #000; transition: color 0.2s ease; }
+    @media (min-width: 1181px) and (min-resolution: 1.25dppx) { .toc-label { font-size: 22px; } .toc li { font-size: 17px; } }
     /* no grey text on this page: the muted colour is the ink, in the page and
        in the figure (the menu and the figure's controls keep it, to show what
        is not chosen) */
@@ -160,18 +194,79 @@ CSS = '''    /* the essay in the article's text column: as wide (760px, 660px at
     .essay-figure .figure-desc { max-width: 760px; margin: 0 0 56px; }
     .essay-figure .plain-link { font-weight: inherit; }
     .essay-figure .figure-title { margin: 0; font-family: var(--sans); font-weight: 600; letter-spacing: -0.015em; font-size: 28px; line-height: 1.3; text-align: left; text-wrap: balance; }
-    .essay-figure .figure-subtitle { margin: 8px 0 20px; font-family: var(--sans); font-size: 20px; font-style: normal; color: var(--muted); text-align: left; }
+    .essay-figure .figure-subtitle { margin: 10px 0 20px; font-family: var(--sans); font-size: 24px; font-style: normal; color: var(--muted); text-align: left; }
     .essay-figure figcaption { max-width: 640px; margin: 56px auto 0; font-size: 19px; line-height: 1.45; color: var(--muted); text-align: center; text-wrap: balance; }
     @media (max-width: 700px) {
       .essay-figure { margin-top: 88px; padding: 88px 0 96px; }
       .fig-controls { top: 24px; left: 0; right: 0; justify-content: space-between; }
       .essay-figure .figure-title { font-size: 22px; }
-      .essay-figure .figure-subtitle { font-size: 19px; margin-bottom: 16px; }
+      .essay-figure .figure-subtitle { font-size: 20px; margin-bottom: 16px; }
       .essay-views, .essay blockquote { padding-left: 18px; }
     }
 '''
 
 # the diagram's own theme: dark by default, kept between visits
+TOC_SCRIPT = '''  <script>
+    // the contents menu (as in the article): shown once the notes' band is
+    // scrolled past (not over the footer), fading after 1.5 seconds, back
+    // while the pointer is in the column left of the text or on the menu;
+    // each line light over a band or a dark figure, dark over a light one;
+    // the section in view underlined
+    (function () {
+      var toc = document.querySelector('.toc');
+      if (!toc) return;
+      var start = document.querySelector('.essay-notes'), essay = document.querySelector('.essay');
+      var footer = document.querySelector('.site-footer');
+      var active = false, hovering = false, timer = null;
+      function setOpen(on) { document.body.classList.toggle('toc-open', on); }
+      function fadeLater() { clearTimeout(timer); timer = setTimeout(function () { if (!hovering) setOpen(false); }, 1500); }
+      var links = [].slice.call(toc.querySelectorAll('a'));
+      var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+      function paint() {
+        var darkPage = /^(dark|midnight)$/.test(document.documentElement.getAttribute('data-theme') || '');
+        var rect = function (b) { return b.getBoundingClientRect(); };
+        var bands = [].map.call(document.querySelectorAll('.essay-notes'), rect);
+        var fig = document.querySelector('.essay-figure'), fr = fig ? [rect(fig)] : [];
+        var tone = fig ? fig.getAttribute('data-tone') : '';
+        var darks = (tone === 'dark' && !darkPage) ? fr : [], lights = (tone === 'light' && darkPage) ? fr : [];
+        toc.querySelectorAll('.toc-label, li').forEach(function (el) {
+          var r = el.getBoundingClientRect(), y = r.top + Math.min(r.height, 22) / 2;
+          var over = function (b) { return b.top <= y && b.bottom >= y; };
+          el.classList.toggle('toc-on-band', bands.some(over));
+          el.classList.toggle('toc-on-dark', darks.some(over));
+          el.classList.toggle('toc-on-light', lights.some(over));
+        });
+        var here = -1;
+        targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < innerHeight * 0.4) here = i; });
+        links.forEach(function (a, i) { a.parentNode.classList.toggle('is-here', i === here); });
+      }
+      function check() {
+        // (not over the diagram, which takes the full width)
+        var f = document.querySelector('.essay-figure'), fr = f && f.getBoundingClientRect();
+        var overFig = fr && fr.top < innerHeight * 0.75 && fr.bottom > innerHeight * 0.25;
+        var now = start.getBoundingClientRect().bottom < 0 && !overFig && !(footer && footer.getBoundingClientRect().top < innerHeight);
+        paint();
+        if (now === active) return;
+        active = now;
+        if (active) { setOpen(true); fadeLater(); } else { clearTimeout(timer); setOpen(false); }
+      }
+      document.addEventListener('mousemove', function (e) {
+        var inColumn = (e.clientX < essay.getBoundingClientRect().left && !e.target.closest('.essay-figure')) || toc.contains(e.target);
+        if (inColumn === hovering) return;
+        hovering = inColumn;
+        if (!active) return;
+        if (hovering) { clearTimeout(timer); setOpen(true); } else fadeLater();
+      });
+      document.addEventListener('mouseleave', function () { if (hovering && active) fadeLater(); hovering = false; });
+      new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      document.addEventListener('click', function (e) { if (e.target.closest('.fig-tone')) setTimeout(paint, 0); });
+      addEventListener('scroll', check, { passive: true });
+      addEventListener('resize', check);
+      check();
+    })();
+  </script>
+'''
+
 TONE_SCRIPT = '''  <script>
     (function () {
       var fig = document.querySelector('.essay-figure'), btn = fig && fig.querySelector('.fig-tone');
@@ -212,7 +307,8 @@ page = (HEAD.format(b=b, title='Appendix — The Metacrisis', site=SITE, url=SIT
         '    </div>\n'
         '    </div>\n\n'
         '    <article class="essay" id="essay">\n' + essay.rstrip() + '\n    </article>\n' +
-        timeline_html.SCRIPT + '\n' + TONE_SCRIPT + '\n' + FOOT.format(b=b))
+        timeline_html.SCRIPT + '\n' + TONE_SCRIPT + '\n' + TOC_HTML + TOC_SCRIPT + FOOT.format(b=b))
+page = page.replace('<figure class="essay-figure" data-tone', '<figure class="essay-figure" id="diagram" data-tone', 1)
 page = page.replace('  <style>\n', '  <style>\n' + CSS, 1)
 page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl27">\n  <style>\n', 1)
 os.makedirs('appendix', exist_ok=True)
