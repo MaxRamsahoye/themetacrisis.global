@@ -27,6 +27,12 @@ PERIODS = [
     ('Protocrisis', 5, 7, 'Early stage', '&minus;12,000 &ndash; 1500'),
 ]
 
+# the description of the drawing: on the Timeline page, under its title, and
+# in the Appendix, under the figure's heading
+DESC = ('A diagram of the macrohistorical civilisational process of <a class="plain-link" href="../"><em>The Metacrisis</em></a>, '
+        'from the Neolithic Revolution to the (Artificial) Intelligence Revolution. It introduces the neologisms of the protocrisis and the '
+        'hypercrisis to indicate the early-stage and late-stage of the metacrisis and represent a synthesis of the civilisational and modernist views.')
+
 AXIS = 'Military-Economic Adaptationism &amp; Cultural Evolution'
 
 # what the panel beneath says of each period and stage (after the essay of
