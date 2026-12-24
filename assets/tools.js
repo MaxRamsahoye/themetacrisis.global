@@ -102,8 +102,9 @@
   (function () {
     var base = new URL('../', script.src);
     var pages = [['Article', ''], ['Diagrams', 'diagrams/'], ['Dynamics', 'dynamics/'], ['Decomposed', 'decomposed/'], ['Appendix', 'appendix/'], ['Timeline', 'timeline/'], ['Genealogy', 'genealogy/'], ['Readings', 'https://maxramsahoye.github.io/civilisationresearch.paradigm/readings/']];
-    // the first page of each group after the first
-    var groupStarts = { 'appendix/': 1, 'genealogy/': 1 };
+    // the first page of the second group (the article and its three diagram
+    // pages; then the Appendix, the Timeline, the Genealogy and the Readings)
+    var groupStarts = { 'appendix/': 1 };
     // pages that count as one of those sections (none yet)
     var sectionOf = {};
     var nav = document.createElement('nav');
