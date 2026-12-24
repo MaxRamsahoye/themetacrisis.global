@@ -17,9 +17,9 @@ SITE = 'https://maxramsahoye.github.io/themetacrisis.global/'
 # the diagrams pages' head, without their own stylesheet and script settings
 src = open('tools/make-diagram-pages.py', encoding='utf-8').read()
 HEAD = re.search(r"HEAD = '''(.*?)'''", src, re.S).group(1)
-HEAD = HEAD.replace('{b}assets/diagrams.css?v=dg', '{b}assets/genealogy.css?v=gen12&amp;d=')
+HEAD = HEAD.replace('{b}assets/diagrams.css?v=dg', '{b}assets/genealogy.css?v=gen14&amp;d=')
 HEAD = re.sub(r'<link href="\{b\}assets/genealogy\.css\?v=gen1&amp;d=[^"]*" rel="stylesheet">',
-              '<link href="{b}assets/genealogy.css?v=gen12" rel="stylesheet">', HEAD)
+              '<link href="{b}assets/genealogy.css?v=gen14" rel="stylesheet">', HEAD)
 # (on the canvas, with no band at the top: no-band keeps the corner controls
 # and the top menu in the page's colours)
 HEAD = HEAD.replace('<body class="no-band diagram-page" data-show="overview-main">', '<body class="no-band genealogy-page">')
