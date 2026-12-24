@@ -527,3 +527,23 @@ button.tlx-sp-arrow:focus-visible { outline: 2px solid var(--tl-accent); outline
 @media (min-width: 1181px) { .tlx-sp-grid { grid-template-columns: 156px 196px 88px 36px minmax(0, 1fr) max-content; } }
 @media (min-width: 1181px) { .tlx-sp-grid { grid-template-columns: 176px 190px 84px 34px minmax(0, 1fr) max-content; } }
 @media (min-width: 701px) { .tlx-sp-meta small { white-space: nowrap; } }
+
+/* spine: the lines as brackets, as in the original diagram: a tick at each
+   end, turned towards the stages, and one at the middle, towards the label;
+   the Hypercrisis and the Protocrisis apart, each its own bracket */
+.tlx-sp-meta, .tlx-sp-period { position: relative; --br: color-mix(in srgb, var(--canvas-ink) 22%, var(--canvas-bg)); --bw: 2px; --tick: 12px; }
+.tlx-sp-meta { --bw: 1px; }
+.tlx-sp-meta[aria-pressed="true"], .tlx-sp-meta.is-near,
+.tlx-sp-period[aria-pressed="true"], .tlx-sp-period.is-near { --br: var(--tl-accent); }
+.tlx-sp-meta, .tlx-sp-period, .tlx-sp-period.tlx-hypercrisis { border-right: var(--bw) solid var(--br) !important; transition: border-color .2s ease; }
+.tlx-sp-meta::before, .tlx-sp-period::before {
+  content: ''; position: absolute; right: calc(-1 * var(--tick) - var(--bw)); top: 0; bottom: 0; width: var(--tick);
+  border-top: var(--bw) solid var(--br); border-bottom: var(--bw) solid var(--br); pointer-events: none; transition: border-color .2s ease;
+}
+.tlx-sp-meta::after, .tlx-sp-period::after {
+  content: ''; position: absolute; right: 0; top: calc(50% - var(--bw) / 2); width: var(--tick);
+  border-top: var(--bw) solid var(--br); pointer-events: none; transition: border-color .2s ease;
+}
+.tlx-sp-period.tlx-hypercrisis { margin-bottom: 9px !important; }
+.tlx-sp-period.tlx-protocrisis { margin-top: 9px !important; }
+@media (max-width: 700px) { .tlx-sp-meta, .tlx-sp-period { --tick: 7px; } }
