@@ -17,12 +17,12 @@ SITE = 'https://maxramsahoye.github.io/themetacrisis.global/'
 # the diagrams pages' head, without their own stylesheet and script settings
 src = open('tools/make-diagram-pages.py', encoding='utf-8').read()
 HEAD = re.search(r"HEAD = '''(.*?)'''", src, re.S).group(1)
-HEAD = HEAD.replace('{b}assets/diagrams.css?v=dg', '{b}assets/genealogy.css?v=gen8&amp;d=')
+HEAD = HEAD.replace('{b}assets/diagrams.css?v=dg', '{b}assets/genealogy.css?v=gen10&amp;d=')
 HEAD = re.sub(r'<link href="\{b\}assets/genealogy\.css\?v=gen1&amp;d=[^"]*" rel="stylesheet">',
-              '<link href="{b}assets/genealogy.css?v=gen8" rel="stylesheet">', HEAD)
-# (with a band at the top, as on mechanicsofmetautopia.ai's Supplements: the corner
-# controls and the top menu take the band's colours over it)
-HEAD = HEAD.replace('<body class="no-band diagram-page" data-show="overview-main">', '<body class="genealogy-page">')
+              '<link href="{b}assets/genealogy.css?v=gen10" rel="stylesheet">', HEAD)
+# (on the canvas, with no band at the top: no-band keeps the corner controls
+# and the top menu in the page's colours)
+HEAD = HEAD.replace('<body class="no-band diagram-page" data-show="overview-main">', '<body class="no-band genealogy-page">')
 HEAD = re.sub(r'\s*<!-- \?embed:.*?</script>', '', HEAD, flags=re.S)
 
 FOOT = '''  </main>
@@ -93,7 +93,7 @@ write('genealogy/index.html',
       HEAD.format(b=b, title='Genealogy — The Metacrisis', site=SITE, url=SITE + 'genealogy/',
                   desc='The genealogies of the three attractors model and the multi-polar trap.',
                   back='../', back_label='Back to the article') +
-      '    <div class="genealogy-top wide-top on-band">\n'
+      '    <div class="genealogy-top wide-top">\n'
       '    <h1 class="page-title"><a class="heading-link title-top" href="#">Genealogy</a></h1>\n'
       '    <p class="page-intro">The genealogies of two frames of <a class="plain-link" href="../"><em>The Metacrisis</em></a>: '
       'the three attractors model and the multi-polar trap.</p>\n'

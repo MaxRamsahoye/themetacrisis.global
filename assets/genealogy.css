@@ -260,3 +260,9 @@ html.colour .genealogy-body a[href*="/civilisationtheory/#"] {
 @media (max-width: 600px) {
   .gen-tabs { margin-top: -24px; gap: 0 22px; font-size: 15px; }
 }
+
+/* the Genealogy page, with no band: its title and intro on the canvas, as on
+   the Timeline (the Readings page keeps its band) */
+body.no-band .genealogy-top { margin-bottom: 72px; padding-top: 80px; }
+body.no-band .genealogy-top::before { display: none; }
+@media (max-width: 600px) { body.no-band .genealogy-top { margin-bottom: 56px; padding-top: 40px; } }

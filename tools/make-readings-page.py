@@ -38,7 +38,7 @@ TOP, MAIN = absolute(TOP), absolute(MAIN)
 gsrc = open('tools/make-genealogy-pages.py', encoding='utf-8').read()
 dsrc = open('tools/make-diagram-pages.py', encoding='utf-8').read()
 HEAD = re.search(r"HEAD = '''(.*?)'''", dsrc, re.S).group(1)
-HEAD = HEAD.replace('{b}assets/diagrams.css?v=', '{b}assets/genealogy.css?v=gen8&amp;d=')
+HEAD = HEAD.replace('{b}assets/diagrams.css?v=', '{b}assets/genealogy.css?v=gen10&amp;d=')
 HEAD = HEAD.replace('<body class="no-band diagram-page" data-show="overview-main">', '<body class="genealogy-page readings-page">')
 HEAD = re.sub(r'\s*<!-- \?embed:.*?</script>', '', HEAD, flags=re.S)
 
