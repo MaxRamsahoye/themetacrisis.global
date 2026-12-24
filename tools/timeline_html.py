@@ -221,7 +221,7 @@ def render(hint=True, with_panel=True, views=False):
             card.append('<span class="tl-notes">' + ''.join('<span>%s</span>' % x for x in notes) + '</span>')
         card.append('</button>')
         out.append('    ' + ''.join(card))
-    out.append('    <div class="tl-arrow" aria-hidden="true" style="--r0:2;--r1:%d"><span>%s</span></div>' % (n + 2, AXIS))
+    out.append('    <button class="tl-arrow" type="button" aria-pressed="false" data-key="drive" style="--r0:2;--r1:%d"><span>%s</span></button>' % (n + 2, ' '.join('<b>%s</b>' % x for x in AXIS_LINES)))
     out.append('  </div>')
     out.append('  <p class="tl-axis-note">&uarr; %s</p>' % AXIS)
     if views:

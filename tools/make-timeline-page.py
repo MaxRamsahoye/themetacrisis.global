@@ -74,7 +74,7 @@ page = page.replace('</head>', '''  <script>
     } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
   </script>
 </head>''', 1)
-page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl15">\n  <style>\n', 1)
+page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl16">\n  <style>\n', 1)
 os.makedirs('timeline', exist_ok=True)
 open('timeline/index.html', 'w', encoding='utf-8').write(page)
 print('Wrote timeline/index.html')

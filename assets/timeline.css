@@ -547,3 +547,19 @@ button.tlx-sp-arrow:focus-visible { outline: 2px solid var(--tl-accent); outline
 .tlx-sp-period.tlx-hypercrisis { margin-bottom: 9px !important; }
 .tlx-sp-period.tlx-protocrisis { margin-top: 9px !important; }
 @media (max-width: 700px) { .tlx-sp-meta, .tlx-sp-period { --tick: 7px; } }
+
+/* cards: the drive set across too, on three lines beside its arrow, and selectable */
+button.tl-arrow { all: unset; grid-column: 6; grid-row: var(--r0) / var(--r1); position: relative; display: flex; justify-content: flex-start;
+  margin-left: 30px; padding-left: 22px; cursor: pointer; }
+button.tl-arrow:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 2px; }
+.tl-arrow::before { left: 0; }
+.tl-arrow::after { left: -4px; }
+.tl-arrow span { writing-mode: horizontal-tb; transform: none; background: none; padding: 0; white-space: normal;
+  font-size: 12px; line-height: 1.55; letter-spacing: 0.05em; transition: color .2s; }
+.tl-arrow span b { display: block; font-weight: inherit; white-space: nowrap; }
+.tl-arrow:hover span, .tl-arrow[aria-pressed="true"] span { color: var(--canvas-ink); }
+.tl-arrow[aria-pressed="true"]::before { border-left-color: var(--tl-accent); }
+.tl-arrow[aria-pressed="true"]::after { border-color: var(--tl-accent); }
+.tl-grid { grid-template-columns: 128px 168px 76px 30px minmax(0, 1fr) max-content; }
+@media (max-width: 1180px) { .tl-grid { grid-template-columns: 104px 136px 70px 28px minmax(0, 1fr) max-content; } .tl-arrow span { font-size: 11px; } button.tl-arrow { margin-left: 22px; padding-left: 16px; } }
+@media (max-width: 700px) { .tl-grid { grid-template-columns: 34px 38px 20px minmax(0, 1fr); } button.tl-arrow { display: none; } }
