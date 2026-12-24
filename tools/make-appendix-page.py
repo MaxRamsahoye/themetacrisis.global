@@ -207,7 +207,7 @@ page = (HEAD.format(b=b, title='Appendix — The Metacrisis', site=SITE, url=SIT
         '    <article class="essay" id="essay">\n' + essay.rstrip() + '\n    </article>\n' +
         timeline_html.SCRIPT + '\n' + TONE_SCRIPT + '\n' + FOOT.format(b=b))
 page = page.replace('  <style>\n', '  <style>\n' + CSS, 1)
-page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl8">\n  <style>\n', 1)
+page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl9">\n  <style>\n', 1)
 os.makedirs('appendix', exist_ok=True)
 open('appendix/index.html', 'w', encoding='utf-8').write(page)
 print('Wrote appendix/index.html')

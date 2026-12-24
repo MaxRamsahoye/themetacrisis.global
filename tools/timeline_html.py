@@ -57,6 +57,9 @@ TEXT = {
                     'economic and evolutionary constraints of the first settled, proto-state-market societies.'],
     's1': ['The present stage, and the one to come: the development of (artificial) intelligence, and with it the '
            'possibility of AI-Exterminism.'],
+    'drive': ['The drive beneath the whole process, from the Neolithic Revolution to the present: the competitive '
+              'adaptation of societies to one another, in military and economic power, and the cultural evolution '
+              'that carries what succeeds from one stage to the next.'],
     's2': ['From the mid-twentieth century, the Great Acceleration of human activity and its impact on the Earth system, '
            'after the two world wars and in the shadow of the twin nuclei problem: nuclear and bio technology.'],
     's3': ['From the nineteenth century, the Industrial Revolution, on the thought of the Age of Enlightenment, sets '
@@ -106,6 +109,7 @@ def panel():
     for name, a, b, stage, span in PERIODS:
         entry(name.lower(), '%s &middot; %s' % (stage, span), name, TEXT[name.lower()], 'Its stages',
               [stage_line(*STAGES[i - 1][:3]) for i in range(a, b + 1)])
+    entry('drive', 'The drive &middot; &minus;12,000 &ndash; 2025+', AXIS, TEXT['drive'], '', [])
     for i, (num, title, date, notes) in enumerate(STAGES, 1):
         eyebrow = ' &middot; '.join(x for x in (_period_of(i), num, date) if x)
         entry('s%d' % i, eyebrow, title, TEXT['s%d' % i], 'Within it', notes)
@@ -144,7 +148,7 @@ def _spine():
                    '<span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">%s</span>%s</span></button>'
                    % (' is-late' if late else '', i, i, i, title,
                       ('<span class="tlx-notes">%s</span>' % ' &middot; '.join(notes)) if notes else ''))
-    out.append('      <div class="tlx-sp-arrow" aria-hidden="true" style="grid-row:1 / %d"><span>%s</span></div>' % (n + 1, AXIS))
+    out.append('      <button class="tlx-sp-arrow" type="button" aria-pressed="false" data-key="drive" style="grid-row:1 / %d"><span>%s</span></button>' % (n + 1, AXIS))
     out.append('    </div>')
     out.append('  </div>')
     return '\n'.join(out)
