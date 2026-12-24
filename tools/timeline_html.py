@@ -124,7 +124,8 @@ def panel():
 
 
 # (the first is the default)
-VIEWS = [('spine', 'Spine'), ('cards', 'Cards'), ('axis', 'Axis')]
+# (the cards are kept in the page, hidden, but left out of the switch)
+VIEWS = [('spine', 'Vertical'), ('axis', 'Horizontal')]
 
 
 def switch():
@@ -277,7 +278,7 @@ SCRIPT = '''<script>
       var saved = null;
       try { saved = localStorage.getItem('tmc.timelineView'); } catch (e) {}
       // (the first in the switch unless another was chosen before)
-      setView(views.some(function (x) { return x.getAttribute('data-view') === saved; }) ? saved : switches[0].getAttribute('data-tl-view'));
+      setView(switches.some(function (x) { return x.getAttribute('data-tl-view') === saved; }) ? saved : switches[0].getAttribute('data-tl-view'));
       switches.forEach(function (b) {
         b.addEventListener('click', function () {
           var v = b.getAttribute('data-tl-view');

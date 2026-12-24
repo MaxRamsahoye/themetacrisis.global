@@ -87,7 +87,7 @@
     </div>
 
     <figure class="timeline-figure" data-tl-views>
-      <div class="tl-controls"><div class="tl-switch" role="group" aria-label="View of the diagram"><button type="button" data-tl-view="spine" aria-pressed="false">Spine</button><button type="button" data-tl-view="cards" aria-pressed="false">Cards</button><button type="button" data-tl-view="axis" aria-pressed="false">Axis</button></div></div>
+      <div class="tl-controls"><div class="tl-switch" role="group" aria-label="View of the diagram"><button type="button" data-tl-view="spine" aria-pressed="false">Vertical</button><button type="button" data-tl-view="axis" aria-pressed="false">Horizontal</button></div></div>
       <div class="tl" data-tl>
         <div class="tl-view" data-view="cards" hidden>
         <div class="tl-grid" style="--tl-rows:7">
@@ -285,7 +285,7 @@
       var saved = null;
       try { saved = localStorage.getItem('tmc.timelineView'); } catch (e) {}
       // (the first in the switch unless another was chosen before)
-      setView(views.some(function (x) { return x.getAttribute('data-view') === saved; }) ? saved : switches[0].getAttribute('data-tl-view'));
+      setView(switches.some(function (x) { return x.getAttribute('data-tl-view') === saved; }) ? saved : switches[0].getAttribute('data-tl-view'));
       switches.forEach(function (b) {
         b.addEventListener('click', function () {
           var v = b.getAttribute('data-tl-view');
