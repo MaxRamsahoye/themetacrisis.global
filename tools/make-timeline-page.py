@@ -29,8 +29,8 @@ HEAD = re.sub(r'\s*<!-- \?embed:.*?</script>', '', HEAD, flags=re.S)
 # the figure's title, subtitle and caption; the timeline itself is drawn by
 # tools/timeline_html.py with assets/timeline.css
 CSS = '''    .timeline-figure { width: var(--wide-col); margin: 8px 0 140px calc((100% - var(--wide-col)) / 2); }
-    .timeline-figure .figure-title { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.3; text-align: center; text-wrap: balance; }
-    .timeline-figure .figure-subtitle { margin: 6px 0 48px; font-family: var(--serif); font-size: 24px; font-style: italic; color: var(--muted); text-align: center; }
+    .timeline-figure .figure-title { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 28px; line-height: 1.3; text-align: left; text-wrap: balance; }
+    .timeline-figure .figure-subtitle { margin: 6px 0 48px; font-family: var(--serif); font-size: 24px; font-style: italic; color: var(--muted); text-align: left; }
     @media (max-width: 700px) { .timeline-figure .figure-title { font-size: 22px; } .timeline-figure .figure-subtitle { font-size: 19px; margin-bottom: 32px; } }
 '''
 

@@ -36,7 +36,7 @@ essay = open(ESSAY, encoding='utf-8').read()
 
 # the closing figure: the site's timeline in place of the drawing
 fig = re.search(r'<div class="figure-scroll">.*?</div>\n', essay, re.S)
-essay = essay[:fig.start()] + timeline_html.render(hint=False, with_panel=False) + '\n' + essay[fig.end():]
+essay = essay[:fig.start()] + timeline_html.render(hint=False) + '\n' + essay[fig.end():]
 # links within themetacrisis.defined lead there
 essay = re.sub(r'href="(?!https?:|mailto:|#)([^"]*)"', lambda m: 'href="%s%s"' % (DEFINED, m.group(1)), essay)
 essay = '\n'.join(('      ' + l) if l else l for l in essay.split('\n'))
@@ -76,8 +76,8 @@ CSS = '''    .essay { width: min(760px, 100%); margin: 24px auto 160px; font-fam
     .essay-cite::before { content: '\\2013\\00a0'; }
     .essay-cite a { font-weight: 400; }
     .essay-figure { width: var(--wide-col); max-width: calc(100vw - 48px); margin: 88px 0 0; position: relative; left: 50%; transform: translateX(-50%); }
-    .essay-figure .figure-title { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.3; text-align: center; text-wrap: balance; }
-    .essay-figure .figure-subtitle { margin: 6px 0 48px; font-size: 24px; font-style: italic; color: var(--muted); text-align: center; }
+    .essay-figure .figure-title { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.3; text-align: left; text-wrap: balance; }
+    .essay-figure .figure-subtitle { margin: 6px 0 48px; font-size: 24px; font-style: italic; color: var(--muted); text-align: left; }
     .essay-figure figcaption { max-width: 640px; margin: 56px auto 0; font-size: 19px; line-height: 1.45; color: var(--muted); text-align: center; text-wrap: balance; }
     @media (max-width: 700px) {
       .essay-figure .figure-title { font-size: 22px; }
