@@ -82,7 +82,7 @@ FOOT = '''  </main>
     })();
   </script>
 ''' + SCRIPT + '''  <a class="site-title" href="../">The<br>Metacrisis</a>
-  <script src="../assets/site.js?v=dg4" data-base="../"></script>
+  <script src="../assets/site.js?v=dg5" data-base="../"></script>
   <script src="../assets/tools.js?v=nav18" data-hide-until=".rl-top"></script>
 </body>
 </html>

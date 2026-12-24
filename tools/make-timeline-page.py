@@ -41,7 +41,7 @@ CSS = '''    /* the switch between the views, above the diagram on the right */
 
 FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
-  <script src="{b}assets/site.js?v=dg4" data-base="{b}"></script>
+  <script src="{b}assets/site.js?v=dg5" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav18" data-hide-until=".diagram-top"></script>
 </body>
 </html>
@@ -61,10 +61,21 @@ page = (HEAD.format(b=b, title='Timeline — The Metacrisis', site=SITE, url=SIT
         '    </div>\n\n'
         '    <figure class="timeline-figure" data-tl-views>\n'
         '      <div class="tl-controls">' + timeline_html.switch() + '</div>\n'
-        '      ' + timeline_html.render(views=True).replace('\n', '\n      ') + '\n'
+        '      ' + timeline_html.render(hint=False, views=True).replace('\n', '\n      ') + '\n'
         '    </figure>\n' + timeline_html.SCRIPT + '\n' + FOOT.format(b=b))
 page = page.replace('  <style>\n', '  <style>\n' + CSS, 1)
-page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl3">\n  <style>\n', 1)
+# the page's own theme: dark unless the visitor changes it here (site.js
+# reads the two attributes, and keeps the choice for this page alone)
+page = page.replace('<html lang="en">', '<html lang="en" data-theme-key="timeline" data-theme-default="dark">', 1)
+page = page.replace('</head>', '''  <script>
+    try {
+      var t = localStorage.getItem('tmc.theme.timeline') || 'dark';
+      if (t === 'light') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', t);
+    } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+  </script>
+</head>''', 1)
+page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl7">\n  <style>\n', 1)
 os.makedirs('timeline', exist_ok=True)
 open('timeline/index.html', 'w', encoding='utf-8').write(page)
 print('Wrote timeline/index.html')

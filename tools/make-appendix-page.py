@@ -188,7 +188,7 @@ TONE_SCRIPT = '''  <script>
 
 FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
-  <script src="{b}assets/site.js?v=dg4" data-base="{b}"></script>
+  <script src="{b}assets/site.js?v=dg5" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav18" data-hide-until=".diagram-top"></script>
 </body>
 </html>
@@ -207,7 +207,7 @@ page = (HEAD.format(b=b, title='Appendix — The Metacrisis', site=SITE, url=SIT
         '    <article class="essay" id="essay">\n' + essay.rstrip() + '\n    </article>\n' +
         timeline_html.SCRIPT + '\n' + TONE_SCRIPT + '\n' + FOOT.format(b=b))
 page = page.replace('  <style>\n', '  <style>\n' + CSS, 1)
-page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl3">\n  <style>\n', 1)
+page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl7">\n  <style>\n', 1)
 os.makedirs('appendix', exist_ok=True)
 open('appendix/index.html', 'w', encoding='utf-8').write(page)
 print('Wrote appendix/index.html')

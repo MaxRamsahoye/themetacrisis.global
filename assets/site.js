@@ -161,10 +161,16 @@
 
   /* ---------- theme ---------- */
 
+  // a page can keep a theme of its own (the Timeline: dark unless changed
+  // there): <html data-theme-key="…" data-theme-default="…">
+  var themeKey = root.getAttribute('data-theme-key') ? 'tmc.theme.' + root.getAttribute('data-theme-key') : 'tmc.theme';
+  var themeDefault = root.getAttribute('data-theme-default');
+
   function currentTheme() {
     var t;
-    try { t = localStorage.getItem('tmc.theme'); } catch (e) {}
+    try { t = localStorage.getItem(themeKey); } catch (e) {}
     if (THEMES.indexOf(t) !== -1) return t;
+    if (themeDefault) return themeDefault;
     // no theme chosen yet: follow the system setting
     return systemDark && systemDark.matches ? 'dark' : 'light';
   }
@@ -185,12 +191,14 @@
     if (theme === 'light') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', theme);
     setFavicons(DARK.indexOf(theme) !== -1);
-    if (!fromSystem) try { localStorage.setItem('tmc.theme', theme); localStorage.setItem('tmc.themeSystem', systemDark && systemDark.matches ? 'dark' : 'light'); } catch (e) {}
+    if (!fromSystem && themeDefault) try { localStorage.setItem(themeKey, theme); } catch (e) {}
+    else if (!fromSystem) try { localStorage.setItem('tmc.theme', theme); localStorage.setItem('tmc.themeSystem', systemDark && systemDark.matches ? 'dark' : 'light'); } catch (e) {}
   }
 
   // until a theme is chosen here (t), the page follows the system as it changes
   if (systemDark && systemDark.addEventListener) systemDark.addEventListener('change', function () {
     // a change of the system setting wins over a theme chosen with t
+    if (themeDefault) return;
     try { localStorage.removeItem('tmc.theme'); } catch (e) {}
     applyTheme(currentTheme(), true);
   });

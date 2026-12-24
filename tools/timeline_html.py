@@ -144,8 +144,8 @@ def _spine():
                    '<span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">%s</span>%s</span></button>'
                    % (' is-late' if late else '', i, i, i, title,
                       ('<span class="tlx-notes">%s</span>' % ' &middot; '.join(notes)) if notes else ''))
+    out.append('      <div class="tlx-sp-arrow" aria-hidden="true" style="grid-row:1 / %d"><span>%s</span></div>' % (n + 1, AXIS))
     out.append('    </div>')
-    out.append('    <p class="tl-axis-note">&uarr; %s</p>' % AXIS)
     out.append('  </div>')
     return '\n'.join(out)
 
@@ -155,7 +155,7 @@ def _axis():
     n = len(STAGES)
     # where each stage sits along the arrow, earliest first (the early
     # millennia compressed, at the break)
-    at = [5, 18, 31, 52, 65, 78, 91]
+    at = [8, 20, 33, 53, 66, 79, 91]
     out = ['  <div class="tl-view tlx-ax-scroll" data-view="axis" hidden>',
            '    <div class="tlx-ax">',
            '      <span class="tlx-ax-line" aria-hidden="true"></span>',
