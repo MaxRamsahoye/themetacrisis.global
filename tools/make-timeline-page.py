@@ -36,7 +36,7 @@ CSS = '''    .timeline-figure { width: var(--wide-col); margin: 8px 0 140px calc
 FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav12" data-hide-until=".diagram-top"></script>
+  <script src="{b}assets/tools.js?v=nav15" data-hide-until=".diagram-top"></script>
 </body>
 </html>
 '''
@@ -48,7 +48,7 @@ page = (HEAD.format(b=b, title='Timeline — The Metacrisis', site=SITE, url=SIT
                     back='../', back_label='Back to the article') +
         '    <div class="diagram-top wide-top">\n'
         '    <div class="diagram-head">\n'
-        '    <h1 class="page-title"><a class="heading-link title-top" href="#">The Macrohistorical Civilisational Process of the Metacrisis:</a></h1>\n'
+        '    <h1 class="page-title"><a class="heading-link title-top" href="#">The Macrohistorical Civilisational Process of the Metacrisis</a></h1>\n'
         '    <p class="page-subtitle">From Protocrisis to Hypercrisis</p>\n'
         '    <p class="diagram-desc">' + timeline_html.DESC + '</p>\n'
         '    </div>\n'

@@ -58,14 +58,26 @@
     '  border-bottom: 1.5px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; }',
     '.top-nav a:hover { color: var(--canvas-ink); }',
     '.top-nav a[aria-current="page"] { color: var(--canvas-ink); border-bottom-color: currentColor; }',
+    // (more room between its three groups: the article and its three
+    // diagram pages; the Appendix and the Timeline; the Genealogy and the Readings)
+    '.top-nav a.top-nav-group { margin-left: 28px; }',
+    '@media (max-width: 1100px) { .top-nav a.top-nav-group { margin-left: 16px; } }',
     'html .top-nav a.top-nav-ext { color: var(--muted, #8c8c8c); }',
     'html .top-nav a.top-nav-ext:hover { color: var(--canvas-ink); }',
     // (it stays on narrow screens, on a row of its own beneath the corners,
     // which the title, the back arrow and the controls take; scrolling
     // sideways where it is wider than the screen)
+    // (between phone and wide screens, where its eight pages would meet the
+    // corners: a row of its own beneath them, centred, scrolling if need be)
+    '@media (min-width: 601px) and (max-width: 1260px) { .top-nav { top: 84px; gap: 28px; max-width: calc(100vw - 48px); overflow-x: auto; scrollbar-width: none; }',
+    '  .top-nav::-webkit-scrollbar { display: none; }',
+    '  .top-nav.more-right { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }',
+    '  .top-nav.more-left { -webkit-mask-image: linear-gradient(to left, #000 88%, transparent); mask-image: linear-gradient(to left, #000 88%, transparent); }',
+    '  .top-nav.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); } }',
     '@media (max-width: 760px) { body:has(.frame-header) .top-nav { top: 78px; left: 24px; transform: none; } }',
     '@media (max-width: 600px) { .top-nav { gap: 20px; font-size: 14px; max-width: calc(100vw - 48px); overflow-x: auto; scrollbar-width: none; }',
     '  .top-nav::-webkit-scrollbar { display: none; }',
+    '  .top-nav a.top-nav-group { margin-left: 12px; }',
     '  body:not(:has(.frame-header)) .top-nav { top: 78px; left: 24px; transform: none; }',
     '  .top-nav.more-right { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }',
     '  .top-nav.more-left { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }',
@@ -80,6 +92,8 @@
   (function () {
     var base = new URL('../', script.src);
     var pages = [['Article', ''], ['Diagrams', 'diagrams/'], ['Dynamics', 'dynamics/'], ['Decomposed', 'decomposed/'], ['Appendix', 'appendix/'], ['Timeline', 'timeline/'], ['Genealogy', 'genealogy/'], ['Readings', 'readings/']];
+    // the first page of each group after the first
+    var groupStarts = { 'appendix/': 1, 'genealogy/': 1 };
     // pages that count as one of those sections (none yet)
     var sectionOf = {};
     var nav = document.createElement('nav');
@@ -97,6 +111,7 @@
         a.className = 'top-nav-ext';
       }
       a.textContent = pg[0];
+      if (groupStarts[pg[1]]) a.classList.add('top-nav-group');
       // a section's subpages keep its menu entry marked
       var here = location.pathname.replace(/index\.html$/, '');
       if (url.pathname === here || (pg[1] && !external && here.indexOf(url.pathname) === 0)) a.setAttribute('aria-current', 'page');

@@ -46,9 +46,12 @@ essay = re.sub(r'\s*<p class="essay-subtitle">.*?</p>', '', essay, count=1, flag
 # the closing figure: the site's timeline in place of the drawing
 fig = re.search(r'<div class="figure-scroll">.*?</div>\n', essay, re.S)
 essay = essay[:fig.start()] + timeline_html.render(hint=False) + '\n' + essay[fig.end():]
-# above the figure, a heading and the Timeline page's description; no caption
-essay = essay.replace('<figure class="essay-figure">\n', '<figure class="essay-figure">\n'
-                      '  <h3 class="figure-heading"><a href="../timeline/">Timeline</a></h3>\n'
+# the figure: its title and subtitle, then the Timeline page's description; no caption
+heads = re.search(r'  <p class="figure-title">.*?</p>\n  <p class="figure-subtitle">.*?</p>\n', essay, re.S).group(0)
+essay = essay.replace(heads, '', 1)
+# (the title without its colon)
+heads = heads.replace('of the Metacrisis:</p>', 'of the Metacrisis</p>')
+essay = essay.replace('<figure class="essay-figure">\n', '<figure class="essay-figure">\n' + heads +
                       '  <p class="figure-desc">' + timeline_html.DESC + '</p>\n', 1)
 essay = re.sub(r'\s*<figcaption>.*?</figcaption>', '', essay, flags=re.S)
 # links within themetacrisis.defined lead there
@@ -70,6 +73,8 @@ CSS = '''    .essay { width: min(760px, 100%); margin: 24px auto 160px; font-fam
     .essay-head { margin: 0 0 28px; }
     .page-title .nowrap { white-space: nowrap; }
     .appendix-page .page-title { text-wrap: balance; }
+    /* the title section in the essay's text column */
+    .appendix-page .diagram-top.wide-top { width: min(760px, 100%); margin-left: auto; margin-right: auto; }
     .page-title i { font-family: var(--serif); font-weight: 400; font-size: 1.08em; letter-spacing: 0; }
     .page-title .essay-mark { font-size: 0.45em; vertical-align: 1.1em; line-height: 0; margin-left: 0.08em; font-weight: 500; }
     .essay-title { margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
@@ -93,18 +98,19 @@ CSS = '''    .essay { width: min(760px, 100%); margin: 24px auto 160px; font-fam
     .essay-cite { margin-top: 10px !important; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.72em !important; line-height: 1.5; opacity: 0.75; }
     .essay-cite::before { content: '\\2013\\00a0'; }
     .essay-cite a { font-weight: 400; }
-    .essay-figure { width: var(--wide-col); max-width: calc(100vw - 48px); margin: 88px 0 0; position: relative; left: 50%; transform: translateX(-50%); }
-    .essay-figure .figure-heading { margin: 0 0 14px; }
-    html .essay-figure .figure-heading a { font-weight: inherit; text-decoration: none; color: inherit !important; }
-    html .essay-figure .figure-heading a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+    .essay-figure { width: var(--wide-col); max-width: calc(100vw - 48px); margin: 200px 0 0; position: relative; left: 50%; transform: translateX(-50%); }
+    /* a rule across the window between the essay's text and the diagram */
+    .essay-figure::before { content: ''; position: absolute; top: -100px; left: 50%; width: 100vw; height: 1px; transform: translateX(-50%); background: color-mix(in srgb, var(--canvas-ink) 16%, var(--canvas-bg)); }
     .essay-figure .figure-desc { max-width: 760px; margin: 0 0 56px; }
     .essay-figure .plain-link { font-weight: inherit; }
     .essay-figure .figure-title { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.3; text-align: left; text-wrap: balance; }
-    .essay-figure .figure-subtitle { margin: 6px 0 48px; font-size: 24px; font-style: italic; color: var(--muted); text-align: left; }
+    .essay-figure .figure-subtitle { margin: 6px 0 20px; font-size: 24px; font-style: italic; color: var(--muted); text-align: left; }
     .essay-figure figcaption { max-width: 640px; margin: 56px auto 0; font-size: 19px; line-height: 1.45; color: var(--muted); text-align: center; text-wrap: balance; }
     @media (max-width: 700px) {
+      .essay-figure { margin-top: 144px; }
+      .essay-figure::before { top: -72px; }
       .essay-figure .figure-title { font-size: 22px; }
-      .essay-figure .figure-subtitle { font-size: 19px; margin-bottom: 32px; }
+      .essay-figure .figure-subtitle { font-size: 19px; margin-bottom: 16px; }
       .essay-views, .essay blockquote { padding-left: 18px; }
     }
 '''
@@ -112,7 +118,7 @@ CSS = '''    .essay { width: min(760px, 100%); margin: 24px auto 160px; font-fam
 FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav12" data-hide-until=".diagram-top"></script>
+  <script src="{b}assets/tools.js?v=nav15" data-hide-until=".diagram-top"></script>
 </body>
 </html>
 '''
