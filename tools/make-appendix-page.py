@@ -193,7 +193,6 @@ page = (HEAD.format(b=b, title='Appendix — The Metacrisis', site=SITE, url=SIT
         '    <div class="diagram-head">\n'
         '    <h1 class="page-title"><a class="heading-link title-top" href="#">' + TITLE + '</a></h1>\n'
         '    <p class="page-subtitle">' + SUBTITLE + '</p>\n'
-        '    ' + BYLINE + '\n'
         '    </div>\n'
         '    </div>\n\n'
         '    <article class="essay" id="essay">\n' + essay.rstrip() + '\n    </article>\n' +
