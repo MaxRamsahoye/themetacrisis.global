@@ -39,7 +39,7 @@ FOOT = '''  </main>
   <script src="{b}assets/categories-data.js?v=cat3"></script>
   <script src="{b}assets/bridges-data.js?v=br6"></script>
   <script src="{b}assets/diagrams.js?v=dg77"></script>
-  <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
+  <script src="{b}assets/site.js?v=dg4" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav15" data-hide-until=".diagram-top"></script>
 </body>
 </html>

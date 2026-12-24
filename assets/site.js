@@ -441,7 +441,12 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey || typing()) return;
-    if (e.key === 't' || e.key === 'T') {
+    if (e.key === 'm' || e.key === 'M') {
+      // m: the Pages page (by the hamburger, where the page has one)
+      var menuBtn = document.querySelector('.menu-btn');
+      if (menuBtn) press(menuBtn);
+      else if (!document.body.classList.contains('list-page')) location.href = new URL(base + 'list/', location.href).href;
+    } else if (e.key === 't' || e.key === 'T') {
       if (themeBtn) press(themeBtn);
       else {
         // no toggle on this page: switch anyway, rippling at the pointer

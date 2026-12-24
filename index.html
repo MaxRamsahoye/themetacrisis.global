@@ -416,6 +416,25 @@
 
     /* a page with a downward arrow: first of the controls, downloads the
        article as a PDF */
+    /* hamburger: left of the theme toggle, opens the Pages page (as on
+       complexemergencemodel.systems) */
+    .menu-btn {
+      position: relative;
+      display: flex;
+      color: var(--muted);
+    }
+
+    .menu-btn:hover,
+    .menu-btn:focus-visible,
+    .menu-btn.key-hover {
+      color: var(--canvas-ink);
+    }
+
+    .menu-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
     .pdf-btn {
       display: flex;
       color: var(--muted);
@@ -2456,6 +2475,15 @@
       border-bottom-color: currentColor;
     }
 
+    .footer-pages .footer-pages-all {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid color-mix(in srgb, var(--inverse-ink) 18%, transparent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
     /* narrower: the name and the hamburger on one line, the project below */
     @media (max-width: 800px) {
       .site-footer[data-design="slim"] {
@@ -2997,6 +3025,14 @@
       </svg>
       <span class="ctl-note" aria-live="polite">Copy email</span>
     </button>
+    <a class="menu-btn" href="list/" aria-label="Pages">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+      <span class="ctl-note" aria-hidden="true">Pages <kbd>M</kbd></span>
+    </a>
     <button class="theme-toggle" type="button" aria-label="Toggle theme">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
         <circle cx="12" cy="12" r="4.5"/>
@@ -3418,6 +3454,7 @@
               <li><a href="readings/">Readings</a></li>
               <li><a href="pdf/">PDF</a></li>
               <li><a class="footer-contact" href="mailto:maxjosephholly@outlook.com" data-email="maxjosephholly@outlook.com">Contact</a></li>
+              <li class="footer-pages-all"><a href="list/">All Pages</a></li>
             </ol>
           </nav>
         </div>
@@ -4163,14 +4200,15 @@
 
       themeToggle.addEventListener('click', toggleTheme);
 
-      // m opens the diagrams, as the top menu does
+      // m opens the Pages page, as the hamburger does
+      var menuBtn = document.querySelector('.menu-btn');
       document.addEventListener('keydown', function (e) {
         if (e.key !== 'm' && e.key !== 'M') return;
         if (e.metaKey || e.ctrlKey || e.altKey) return;
         var tag = document.activeElement && document.activeElement.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || (document.activeElement && document.activeElement.isContentEditable)) return;
-        var link = document.querySelector('.top-nav a[href$="diagrams/"]');
-        if (link) link.click();
+        flashHover(menuBtn);
+        menuBtn.click();
       });
 
       document.addEventListener('keydown', function (e) {
