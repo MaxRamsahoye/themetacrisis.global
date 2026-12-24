@@ -28,7 +28,10 @@ HEAD = re.sub(r'\s*<!-- \?embed:.*?</script>', '', HEAD, flags=re.S)
 
 # the page's title and subtitle (the diagram's own); the timeline itself is drawn by
 # tools/timeline_html.py with assets/timeline.css
-CSS = '''    .timeline-figure { width: var(--wide-col); margin: 8px 0 140px calc((100% - var(--wide-col)) / 2); }
+CSS = '''    /* the switch between the views, above the diagram on the right */
+    .timeline-figure .tl-controls { display: flex; justify-content: flex-end; margin: 0 0 28px; }
+    @media (max-width: 700px) { .timeline-figure .tl-controls { justify-content: flex-start; } }
+    .timeline-figure { width: var(--wide-col); margin: 8px 0 140px calc((100% - var(--wide-col)) / 2); }
     .timeline-page .page-title { text-wrap: balance; }
     .timeline-page .page-subtitle { margin: 10px 0 22px; font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); font-style: italic; line-height: 1.3; color: var(--muted); }
 '''
@@ -53,8 +56,9 @@ page = (HEAD.format(b=b, title='Timeline — The Metacrisis', site=SITE, url=SIT
         '    <p class="diagram-desc">' + timeline_html.DESC + '</p>\n'
         '    </div>\n'
         '    </div>\n\n'
-        '    <figure class="timeline-figure">\n'
-        '      ' + timeline_html.render().replace('\n', '\n      ') + '\n'
+        '    <figure class="timeline-figure" data-tl-views>\n'
+        '      <div class="tl-controls">' + timeline_html.switch() + '</div>\n'
+        '      ' + timeline_html.render(views=True).replace('\n', '\n      ') + '\n'
         '    </figure>\n' + timeline_html.SCRIPT + '\n' + FOOT.format(b=b))
 page = page.replace('  <style>\n', '  <style>\n' + CSS, 1)
 page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl3">\n  <style>\n', 1)

@@ -113,7 +113,8 @@ def panel():
     return '\n'.join(out)
 
 
-VIEWS = [('cards', 'Cards'), ('spine', 'Spine'), ('axis', 'Axis')]
+# (the first is the default)
+VIEWS = [('spine', 'Spine'), ('cards', 'Cards'), ('axis', 'Axis')]
 
 
 def switch():
@@ -127,7 +128,7 @@ def switch():
 def _spine():
     """B: one line with a dot for each stage, the periods as brackets."""
     n = len(STAGES)
-    out = ['  <div class="tl-view tlx-sp" data-view="spine" hidden>',
+    out = ['  <div class="tl-view tlx-sp" data-view="spine">',
            '    <div class="tlx-sp-grid" style="--n:%d">' % n,
            '      <button class="tlx-sp-meta" type="button" aria-pressed="false" data-key="metacrisis" data-rows="1-%d" style="grid-row:1 / %d">'
            '<span class="tlx-sp-meta-name">Metacrisis</span><small>&minus;12,000 &ndash; 2025+</small></button>' % (n, n + 1)]
@@ -185,7 +186,7 @@ def render(hint=True, with_panel=True, views=False):
     if hint:
         out.append('  <p class="dg-hint tl-hint">Select a period or a stage; select it again to remove it.</p>')
     if views:
-        out.append('  <div class="tl-view" data-view="cards">')
+        out.append('  <div class="tl-view" data-view="cards" hidden>')
     out.append('  <div class="tl-grid" style="--tl-rows:%d">' % n)
     out.append('    <p class="tl-head tl-head-period" aria-hidden="true">Period</p>')
     out.append('    <p class="tl-head tl-head-date" aria-hidden="true">Date</p>')
@@ -264,13 +265,14 @@ SCRIPT = '''<script>
         switches.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tl-view') === v ? 'true' : 'false'); });
       };
       var saved = null;
-      try { saved = localStorage.getItem('tmc.diagramView'); } catch (e) {}
-      setView(views.some(function (x) { return x.getAttribute('data-view') === saved; }) ? saved : views[0].getAttribute('data-view'));
+      try { saved = localStorage.getItem('tmc.timelineView'); } catch (e) {}
+      // (the first in the switch unless another was chosen before)
+      setView(views.some(function (x) { return x.getAttribute('data-view') === saved; }) ? saved : switches[0].getAttribute('data-tl-view'));
       switches.forEach(function (b) {
         b.addEventListener('click', function () {
           var v = b.getAttribute('data-tl-view');
           setView(v);
-          try { localStorage.setItem('tmc.diagramView', v); } catch (e) {}
+          try { localStorage.setItem('tmc.timelineView', v); } catch (e) {}
         });
       });
     }

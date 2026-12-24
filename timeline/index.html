@@ -49,6 +49,9 @@
   <link href="../assets/diagrams.css?v=dg65" rel="stylesheet">
   <link rel="stylesheet" href="../assets/timeline.css?v=tl3">
   <style>
+    /* the switch between the views, above the diagram on the right */
+    .timeline-figure .tl-controls { display: flex; justify-content: flex-end; margin: 0 0 28px; }
+    @media (max-width: 700px) { .timeline-figure .tl-controls { justify-content: flex-start; } }
     .timeline-figure { width: var(--wide-col); margin: 8px 0 140px calc((100% - var(--wide-col)) / 2); }
     .timeline-page .page-title { text-wrap: balance; }
     .timeline-page .page-subtitle { margin: 10px 0 22px; font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); font-style: italic; line-height: 1.3; color: var(--muted); }
@@ -74,9 +77,11 @@
     </div>
     </div>
 
-    <figure class="timeline-figure">
+    <figure class="timeline-figure" data-tl-views>
+      <div class="tl-controls"><div class="tl-switch" role="group" aria-label="View of the diagram"><button type="button" data-tl-view="spine" aria-pressed="false">Spine</button><button type="button" data-tl-view="cards" aria-pressed="false">Cards</button><button type="button" data-tl-view="axis" aria-pressed="false">Axis</button></div></div>
       <div class="tl" data-tl>
         <p class="dg-hint tl-hint">Select a period or a stage; select it again to remove it.</p>
+        <div class="tl-view" data-view="cards" hidden>
         <div class="tl-grid" style="--tl-rows:7">
           <p class="tl-head tl-head-period" aria-hidden="true">Period</p>
           <p class="tl-head tl-head-date" aria-hidden="true">Date</p>
@@ -109,6 +114,47 @@
           <div class="tl-arrow" aria-hidden="true" style="--r0:2;--r1:9"><span>Military-Economic Adaptationism &amp; Cultural Evolution</span></div>
         </div>
         <p class="tl-axis-note">&uarr; Military-Economic Adaptationism &amp; Cultural Evolution</p>
+        </div>
+        <div class="tl-view tlx-sp" data-view="spine">
+          <div class="tlx-sp-grid" style="--n:7">
+            <button class="tlx-sp-meta" type="button" aria-pressed="false" data-key="metacrisis" data-rows="1-7" style="grid-row:1 / 8"><span class="tlx-sp-meta-name">Metacrisis</span><small>&minus;12,000 &ndash; 2025+</small></button>
+            <button class="tlx-sp-period tlx-hypercrisis" type="button" aria-pressed="false" data-key="hypercrisis" data-rows="1-4" style="grid-row:1 / 5"><span class="tlx-name">Hypercrisis</span><small>Late stage</small><small>1500 &ndash; 2025+</small></button>
+            <button class="tlx-sp-period tlx-protocrisis" type="button" aria-pressed="false" data-key="protocrisis" data-rows="5-7" style="grid-row:5 / 8"><span class="tlx-name">Protocrisis</span><small>Early stage</small><small>&minus;12,000 &ndash; 1500</small></button>
+            <span class="tlx-sp-line" aria-hidden="true" style="grid-row:1 / 8"></span>
+            <p class="tlx-sp-date" style="grid-row:1">2025+</p>
+            <button class="tlx-sp-stage is-late" type="button" aria-pressed="false" data-key="s1" data-row="1" style="grid-row:1"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">(Artificial) Intelligence Revolution</span><span class="tlx-notes">AI-Exterminism</span></span></button>
+            <p class="tlx-sp-date" style="grid-row:2">1950</p>
+            <button class="tlx-sp-stage is-late" type="button" aria-pressed="false" data-key="s2" data-row="2" style="grid-row:2"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">The Great Acceleration</span><span class="tlx-notes">Twin Nuclei Problem (Nuclear, Bio tech) &middot; World War I &amp; II</span></span></button>
+            <p class="tlx-sp-date" style="grid-row:3">1800</p>
+            <button class="tlx-sp-stage is-late" type="button" aria-pressed="false" data-key="s3" data-row="3" style="grid-row:3"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">Technological Modernity</span><span class="tlx-notes">Industrial Revolution &middot; Age of Enlightenment</span></span></button>
+            <p class="tlx-sp-date" style="grid-row:4">1500</p>
+            <button class="tlx-sp-stage is-late" type="button" aria-pressed="false" data-key="s4" data-row="4" style="grid-row:4"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">Proto-Globalisation</span><span class="tlx-notes">Peace of Westphalia &middot; East India Company</span></span></button>
+            <p class="tlx-sp-date" style="grid-row:5"></p>
+            <button class="tlx-sp-stage" type="button" aria-pressed="false" data-key="s5" data-row="5" style="grid-row:5"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">Classical Antiquity &amp; The Axial Age</span><span class="tlx-notes">Ancient Philosophy: Western, Eastern &middot; World-Religions: Buddhism, Confucianism, Judaism, Christianity, Islam</span></span></button>
+            <p class="tlx-sp-date" style="grid-row:6"></p>
+            <button class="tlx-sp-stage" type="button" aria-pressed="false" data-key="s6" data-row="6" style="grid-row:6"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">Urban Revolution</span><span class="tlx-notes">Ancient Civilisations: Egypt, India, China</span></span></button>
+            <p class="tlx-sp-date" style="grid-row:7">&minus;12,000</p>
+            <button class="tlx-sp-stage" type="button" aria-pressed="false" data-key="s7" data-row="7" style="grid-row:7"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">Neolithic (Agricultural) Revolution</span></span></button>
+          </div>
+          <p class="tl-axis-note">&uarr; Military-Economic Adaptationism &amp; Cultural Evolution</p>
+        </div>
+        <div class="tl-view tlx-ax-scroll" data-view="axis" hidden>
+          <div class="tlx-ax">
+            <span class="tlx-ax-line" aria-hidden="true"></span>
+            <span class="tlx-ax-break" aria-hidden="true">//</span>
+            <button class="tlx-ax-stage is-near-axis" type="button" aria-pressed="false" data-key="s7" data-row="7" style="left:5%"><small class="tlx-date">&minus;12,000</small><span class="tlx-title">Neolithic (Agricultural) Revolution</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-stage is-far" type="button" aria-pressed="false" data-key="s6" data-row="6" style="left:18%"><span class="tlx-title">Urban Revolution</span><span class="tlx-notes">Ancient Civilisations: Egypt, India, China</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-stage is-near-axis" type="button" aria-pressed="false" data-key="s5" data-row="5" style="left:31%"><span class="tlx-title">Classical Antiquity &amp; The Axial Age</span><span class="tlx-notes">Ancient Philosophy: Western, Eastern &middot; World-Religions: Buddhism, Confucianism, Judaism, Christianity, Islam</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-stage is-far is-late" type="button" aria-pressed="false" data-key="s4" data-row="4" style="left:52%"><small class="tlx-date">1500</small><span class="tlx-title">Proto-Globalisation</span><span class="tlx-notes">Peace of Westphalia &middot; East India Company</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-stage is-near-axis is-late" type="button" aria-pressed="false" data-key="s3" data-row="3" style="left:65%"><small class="tlx-date">1800</small><span class="tlx-title">Technological Modernity</span><span class="tlx-notes">Industrial Revolution &middot; Age of Enlightenment</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-stage is-far is-late" type="button" aria-pressed="false" data-key="s2" data-row="2" style="left:78%"><small class="tlx-date">1950</small><span class="tlx-title">The Great Acceleration</span><span class="tlx-notes">Twin Nuclei Problem (Nuclear, Bio tech) &middot; World War I &amp; II</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-stage is-near-axis is-late" type="button" aria-pressed="false" data-key="s1" data-row="1" style="left:91%"><small class="tlx-date">2025+</small><span class="tlx-title">(Artificial) Intelligence Revolution</span><span class="tlx-notes">AI-Exterminism</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-period tlx-protocrisis" type="button" aria-pressed="false" data-key="protocrisis" data-rows="5-7" style="left:0;width:44%"><span class="tlx-name">Protocrisis</span><small>Early stage &middot; &minus;12,000 &ndash; 1500</small></button>
+            <button class="tlx-ax-period tlx-hypercrisis" type="button" aria-pressed="false" data-key="hypercrisis" data-rows="1-4" style="left:45%;right:28px"><span class="tlx-name">Hypercrisis</span><small>Late stage &middot; 1500 &ndash; 2025+</small></button>
+            <button class="tlx-ax-meta" type="button" aria-pressed="false" data-key="metacrisis" data-rows="1-7"><span class="tlx-name">Metacrisis</span><small>&minus;12,000 &ndash; 2025+</small></button>
+          </div>
+          <p class="tl-axis-note">Military-Economic Adaptationism &amp; Cultural Evolution &rarr;</p>
+        </div>
         <div class="dg-panel tl-panel" aria-live="polite">
           <div class="tl-entry" data-key="metacrisis">
             <p class="dg-eyebrow">Period &middot; &minus;12,000 &ndash; 2025+</p>
@@ -223,13 +269,14 @@
         switches.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tl-view') === v ? 'true' : 'false'); });
       };
       var saved = null;
-      try { saved = localStorage.getItem('tmc.diagramView'); } catch (e) {}
-      setView(views.some(function (x) { return x.getAttribute('data-view') === saved; }) ? saved : views[0].getAttribute('data-view'));
+      try { saved = localStorage.getItem('tmc.timelineView'); } catch (e) {}
+      // (the first in the switch unless another was chosen before)
+      setView(views.some(function (x) { return x.getAttribute('data-view') === saved; }) ? saved : switches[0].getAttribute('data-tl-view'));
       switches.forEach(function (b) {
         b.addEventListener('click', function () {
           var v = b.getAttribute('data-tl-view');
           setView(v);
-          try { localStorage.setItem('tmc.diagramView', v); } catch (e) {}
+          try { localStorage.setItem('tmc.timelineView', v); } catch (e) {}
         });
       });
     }
