@@ -62,6 +62,13 @@
     .essay-head { margin: 0 0 28px; }
     .page-title .nowrap { white-space: nowrap; }
     .appendix-page .page-title { text-wrap: balance; }
+    /* no grey text on this page: the muted colour is the ink, in the page and
+       in the figure (the menu and the figure's controls keep it, to show what
+       is not chosen) */
+    body.appendix-page { --muted-ui: var(--muted); }
+    .appendix-page .page-main { --muted: var(--ink); }
+    .appendix-page .essay-figure { --muted: var(--canvas-ink); }
+    .appendix-page .fig-controls, .appendix-page .tl-switch { --muted: var(--muted-ui); }
     /* (the title in one face: its Metacrisis in the title's own font, not the serif italic) */
     .appendix-page .page-title :is(i, em) { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; font-size: inherit; }
     /* the title and the subtitle each on one line: like the article's title,
@@ -111,8 +118,8 @@
        its toggle (top right) says otherwise; it runs on to the footer */
     .essay-figure { width: var(--wide-col); max-width: calc(100vw - 48px); margin: 120px 0 0; padding: 112px 0 128px; position: relative; left: 50%; transform: translateX(-50%); color: var(--canvas-ink); }
     .essay-figure::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--canvas-bg); }
-    .essay-figure[data-tone="dark"] { --canvas-bg: #000; --canvas-ink: #fff; --muted: #8c8c8c; --link-blue: #ffb3bf; --track-tint: rgba(255, 255, 255, 0.15); --selection-bg: rgba(255, 138, 156, 0.35); }
-    html[data-theme="dark"] .essay-figure[data-tone="light"], html[data-theme="midnight"] .essay-figure[data-tone="light"] { --canvas-bg: #fff; --canvas-ink: #000; --muted: #8c8c8c; --link-blue: #dc143c; --track-tint: rgba(0, 0, 0, 0.08); --selection-bg: rgba(220, 20, 60, 0.18); }
+    .essay-figure[data-tone="dark"] { --canvas-bg: #000; --canvas-ink: #fff; --muted-ui: #8c8c8c; --muted: var(--canvas-ink); --link-blue: #ffb3bf; --track-tint: rgba(255, 255, 255, 0.15); --selection-bg: rgba(255, 138, 156, 0.35); }
+    html[data-theme="dark"] .essay-figure[data-tone="light"], html[data-theme="midnight"] .essay-figure[data-tone="light"] { --canvas-bg: #fff; --canvas-ink: #000; --muted-ui: #8c8c8c; --muted: var(--canvas-ink); --link-blue: #dc143c; --track-tint: rgba(0, 0, 0, 0.08); --selection-bg: rgba(220, 20, 60, 0.18); }
     .appendix-page .essay { margin-bottom: 0; }
     .appendix-page .page-main { padding-bottom: 0; }
     .fig-controls { position: absolute; top: 36px; right: 0; display: flex; align-items: center; gap: 22px; }
