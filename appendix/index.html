@@ -49,15 +49,22 @@
   <link href="../assets/diagrams.css?v=dg65" rel="stylesheet">
   <link rel="stylesheet" href="../assets/timeline.css?v=tl2">
   <style>
-    .essay { width: min(760px, 100%); margin: 24px auto 160px; font-family: var(--serif); font-size: clamp(20px, 0.485vw + 14.3px, 23px); line-height: 1.4; color: var(--canvas-ink); }
-    .essay p { margin: 0 0 15px; text-wrap: pretty; }
+    /* the essay in the article's text column: as wide (760px, 660px at 1180px
+       and below), centred in the window, in its type sizes */
+    .essay { --col: min(760px, 100vw - 48px); width: var(--col); margin: 88px 0 160px calc(50% - var(--col) / 2); font-family: var(--serif); font-size: clamp(20px, 0.485vw + 14.3px, 23px); line-height: 1.3; color: var(--canvas-ink); }
+    @media (max-width: 1180px) { .essay { --col: min(660px, 100vw - 48px); font-size: 23px; } }
+    @media (max-width: 960px) { .essay { font-size: 22px; } }
+    @media (max-width: 600px) { .essay { font-size: 20px; margin-top: 64px; } }
+    @media (min-width: 1181px) and (min-resolution: 1.25dppx) { .essay { font-size: clamp(19px, 0.485vw + 13.3px, 22px); } }
+    .essay p { margin: 15px 0; text-wrap: pretty; }
     .essay a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     .essay a:hover { color: var(--link-blue); }
     .essay-head { margin: 0 0 28px; }
     .page-title .nowrap { white-space: nowrap; }
     .appendix-page .page-title { text-wrap: balance; }
     /* the title section in the essay's text column */
-    .appendix-page .diagram-top.wide-top { width: min(760px, 100%); margin-left: auto; margin-right: auto; }
+    .appendix-page .diagram-top.wide-top { --col: min(760px, 100vw - 48px); width: var(--col); margin-left: calc(50% - var(--col) / 2); margin-right: 0; }
+    @media (max-width: 1180px) { .appendix-page .diagram-top.wide-top { --col: min(660px, 100vw - 48px); } }
     .page-title i { font-family: var(--serif); font-weight: 400; font-size: 1.08em; letter-spacing: 0; }
     .page-title .essay-mark { font-size: 0.45em; vertical-align: 1.1em; line-height: 0; margin-left: 0.08em; font-weight: 500; }
     .essay-title { margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: clamp(28px, 3.2vw, 38px); letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }

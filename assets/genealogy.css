@@ -252,12 +252,13 @@ html.colour .genealogy-body a[href*="/civilisationtheory/#"] {
 @keyframes gen-in { from { opacity: 0; } }
 
 .genealogy-body .gen-panel-desc {
-  margin-bottom: 36px;
+  margin-bottom: 64px;
   font-style: italic;
   color: var(--muted);
 }
 
 @media (max-width: 600px) {
+  .genealogy-body .gen-panel-desc { margin-bottom: 48px; }
   .gen-tabs { margin-top: -24px; gap: 0 22px; font-size: 15px; }
 }
 
