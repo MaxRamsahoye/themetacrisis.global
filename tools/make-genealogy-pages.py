@@ -91,11 +91,11 @@ SCRIPT = """  <script>
 """
 write('genealogy/index.html',
       HEAD.format(b=b, title='Genealogy — The Metacrisis', site=SITE, url=SITE + 'genealogy/',
-                  desc='The genealogies of the three attractors model and the multi-polar trap.',
+                  desc='The intellectual histories of the three attractors model and the multi-polar trap.',
                   back='../', back_label='Back to the article') +
       '    <div class="genealogy-top wide-top">\n'
       '    <h1 class="page-title"><a class="heading-link title-top" href="#">Genealogy</a></h1>\n'
-      '    <p class="page-intro">The genealogies of two frames of <a class="plain-link" href="../"><em>The Metacrisis</em></a>: '
+      '    <p class="page-intro">The intellectual histories of two frames of <a class="plain-link" href="../"><em>The Metacrisis</em></a>: '
       'the three attractors model and the multi-polar trap.</p>\n'
       '    </div>\n\n'
       '    <nav class="gen-tabs" role="tablist" aria-label="Genealogies">\n' + tabs + '    </nav>\n\n' +

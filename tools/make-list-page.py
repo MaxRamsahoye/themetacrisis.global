@@ -26,7 +26,7 @@ PAGES = [
     ('Decomposed', 'decomposed/', 'Each generator of the generative dynamics decomposed through the Complex Emergence Model'),
     ('Appendix', 'appendix/', '<em>What is the Metacrisis and What Should it Be?</em> &ndash; an essay'),
     ('Timeline', 'timeline/', 'The macrohistorical civilisational process of the metacrisis, from protocrisis to hypercrisis'),
-    ('Genealogy', 'genealogy/', 'The genealogies of the three attractors model and the multi-polar trap'),
+    ('Genealogy', 'genealogy/', 'The intellectual histories of the three attractors model and the multi-polar trap'),
     ('Readings', 'readings/', 'A reading list for civilisation research, from <em>The Civilisation Research Paradigm</em>'),
     ('PDF', 'pdf/', 'The article as a PDF'),
 ]
