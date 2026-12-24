@@ -36,7 +36,7 @@ CSS = '''    .timeline-figure { width: var(--wide-col); margin: 8px 0 140px calc
 FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/site.js?v=dg4" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav16" data-hide-until=".diagram-top"></script>
+  <script src="{b}assets/tools.js?v=nav17" data-hide-until=".diagram-top"></script>
 </body>
 </html>
 '''

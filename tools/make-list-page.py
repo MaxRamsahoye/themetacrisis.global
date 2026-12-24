@@ -27,7 +27,7 @@ PAGES = [
     ('Appendix', 'appendix/', '<em>What is the Metacrisis and What Should it Be?</em> &ndash; an essay'),
     ('Timeline', 'timeline/', 'The macrohistorical civilisational process of the metacrisis, from protocrisis to hypercrisis'),
     ('Genealogy', 'genealogy/', 'The intellectual histories of the three attractors model and the multi-polar trap'),
-    ('Readings', 'readings/', 'A reading list for civilisation research, from <em>The Civilisation Research Paradigm</em>'),
+    ('Readings', 'https://maxramsahoye.github.io/civilisationresearch.paradigm/readings/', 'A reading list for civilisation research, from <em>The Civilisation Research Paradigm</em>'),
     ('PDF', 'pdf/', 'The article as a PDF'),
 ]
 
@@ -51,14 +51,17 @@ CSS = '''    html, body.list-page { background: var(--band-bg); }
 FOOT = '''  </main>
   <a class="site-title over-band" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/site.js?v=dg4" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav16"></script>
+  <script src="{b}assets/tools.js?v=nav17"></script>
 </body>
 </html>
 '''
 
 b = '../'
-items = ''.join('      <li><a href="%s%s"><span class="menu-title">%s</span><span class="menu-desc">%s</span></a></li>\n'
-                % (b, href, title, desc) for title, href, desc in PAGES)
+# pages on other sites (the Readings, on the Civilisation Research Paradigm)
+# open in a new tab
+items = ''.join('      <li><a href="%s"%s><span class="menu-title">%s</span><span class="menu-desc">%s</span></a></li>\n'
+                % (((href, ' target="_blank" rel="noopener"') if href.startswith('http') else (b + href, '')) + (title, desc))
+                for title, href, desc in PAGES)
 page = (HEAD.format(b=b, title='Pages — The Metacrisis', site=SITE, url=SITE + 'list/',
                     desc='All the pages of The Metacrisis.', back='../', back_label='Back to the article') +
         '    <div class="pages-box on-band">\n'

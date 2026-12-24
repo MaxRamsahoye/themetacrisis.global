@@ -125,7 +125,7 @@ CSS = '''    /* the essay in the article's text column: as wide (760px, 660px at
 FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/site.js?v=dg4" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav16" data-hide-until=".diagram-top"></script>
+  <script src="{b}assets/tools.js?v=nav17" data-hide-until=".diagram-top"></script>
 </body>
 </html>
 '''
