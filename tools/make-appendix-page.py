@@ -42,6 +42,12 @@ SUBTITLE = re.search(r'<p class="essay-subtitle">(.*?)</p>', essay, re.S).group(
 TITLE = re.sub(r'(\S+)(<sup class="essay-mark">.*?</sup>)$', r'<span class="nowrap">\1\2</span>', TITLE)
 essay = re.sub(r'\s*<h2 class="essay-title">.*?</h2>', '', essay, count=1, flags=re.S)
 essay = re.sub(r'\s*<p class="essay-subtitle">.*?</p>', '', essay, count=1, flags=re.S)
+# the byline goes up into the page's head, under the subtitle; the essay's own
+# head, then empty, goes
+BYLINE = re.search(r'<p class="essay-byline">.*?</p>', essay, re.S).group(0)
+essay = re.sub(r'\s*<header class="essay-head">.*?</header>\s*', '', essay, count=1, flags=re.S)
+# the notes under the abstract: a band across the window
+essay = essay.replace('<div class="essay-notes">', '<div class="essay-notes on-band">', 1)
 
 # the closing figure: the site's timeline in place of the drawing
 fig = re.search(r'<div class="figure-scroll">.*?</div>\n', essay, re.S)
@@ -89,13 +95,20 @@ CSS = '''    /* the essay in the article's text column: as wide (760px, 660px at
     .essay-mark { font-size: 0.55em; vertical-align: 0.9em; line-height: 0; margin-left: 0.05em; }
     .essay-notes .essay-mark { font-size: 1em; vertical-align: 0; margin: 0; }
     .essay-head .essay-subtitle { margin: 14px 0 0; font-style: italic; font-size: 1.05em; line-height: 1.35; color: var(--muted); text-wrap: balance; }
-    .essay-head .essay-byline { margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    .essay-head .essay-byline a { font-weight: 500; color: var(--canvas-ink); text-decoration: none; }
-    .essay-head .essay-byline a:hover { color: var(--link-blue); }
+    .appendix-page .page-subtitle { margin: 14px 0 0; font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); font-style: italic; line-height: 1.3; color: var(--muted); text-wrap: balance; }
+    .appendix-page .diagram-head .essay-byline { margin: 28px 0 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .diagram-head .essay-byline a { font-weight: 500; color: var(--canvas-ink); text-decoration: none; }
+    .diagram-head .essay-byline a:hover { color: var(--link-blue); }
     .essay-abstract { font-size: 1.04em; }
     .essay h3 { margin: 56px 0 14px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.9em; letter-spacing: -0.01em; line-height: 1.25; }
     .essay-notes, .essay-note, .essay-proponents { font-size: 0.8em; line-height: 1.45; color: var(--muted); }
-    .essay-notes { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--canvas-ink) 16%, var(--canvas-bg)); }
+    /* the notes: a band of the band colour across the window */
+    .essay-notes { position: relative; isolation: isolate; margin: 56px 0 72px; padding: 48px 0 38px; }
+    .essay-notes::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--band-bg); }
+    .essay .essay-notes { color: var(--canvas-ink); }
+    .essay .essay-notes a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
+    .essay .essay-notes a:hover { text-decoration-color: currentColor; }
+    @media (max-width: 600px) { .essay-notes { margin: 40px 0 56px; padding: 36px 0 28px; } }
     .essay-notes p { margin-bottom: 10px; }
     .essay-views { margin: 22px 0 26px; padding-left: 28px; border-left: 2px solid currentColor; }
     .essay-views .essay-proponents { margin-top: -8px; }
@@ -137,7 +150,8 @@ page = (HEAD.format(b=b, title='Appendix — The Metacrisis', site=SITE, url=SIT
         '    <div class="diagram-top wide-top">\n'
         '    <div class="diagram-head">\n'
         '    <h1 class="page-title"><a class="heading-link title-top" href="#">' + TITLE + '</a></h1>\n'
-        '    <p class="diagram-desc">' + SUBTITLE + '.</p>\n'
+        '    <p class="page-subtitle">' + SUBTITLE + '</p>\n'
+        '    ' + BYLINE + '\n'
         '    </div>\n'
         '    </div>\n\n'
         '    <article class="essay" id="essay">\n' + essay.rstrip() + '\n    </article>\n' +
