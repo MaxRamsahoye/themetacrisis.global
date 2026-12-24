@@ -267,3 +267,5 @@ html.colour .genealogy-body a[href*="/civilisationtheory/#"] {
 body.no-band .genealogy-top { margin-bottom: 72px; padding-top: 80px; }
 body.no-band .genealogy-top::before { display: none; }
 @media (max-width: 600px) { body.no-band .genealogy-top { margin-bottom: 56px; padding-top: 40px; } }
+/* no band above: the tabs a clear step below the description */
+body.no-band .gen-tabs { margin-top: 0; }
