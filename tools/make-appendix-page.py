@@ -45,13 +45,16 @@ essay = re.sub(r'\s*<p class="essay-subtitle">.*?</p>', '', essay, count=1, flag
 # the byline goes up into the page's head, under the subtitle; the essay's own
 # head, then empty, goes
 BYLINE = re.search(r'<p class="essay-byline">.*?</p>', essay, re.S).group(0)
+# (in the article's form: the series, then the author, both in italics)
+BYLINE = ('<p class="essay-byline">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener">'
+          '<em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a></p>')
 essay = re.sub(r'\s*<header class="essay-head">.*?</header>\s*', '', essay, count=1, flags=re.S)
 # the notes under the abstract: a band across the window
 essay = essay.replace('<div class="essay-notes">', '<div class="essay-notes on-band">', 1)
 
 # the closing figure: the site's timeline in place of the drawing
 fig = re.search(r'<div class="figure-scroll">.*?</div>\n', essay, re.S)
-essay = essay[:fig.start()] + timeline_html.render(hint=False) + '\n' + essay[fig.end():]
+essay = essay[:fig.start()] + timeline_html.render(hint=False, views=True) + '\n' + essay[fig.end():]
 # the figure: its title and subtitle, then the Timeline page's description; no caption
 heads = re.search(r'  <p class="figure-title">.*?</p>\n  <p class="figure-subtitle">.*?</p>\n', essay, re.S).group(0)
 essay = essay.replace(heads, '', 1)
@@ -62,7 +65,7 @@ TONE = ('  <button class="fig-tone" type="button" aria-label="Switch the diagram
         '<path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M4.5 19.5l2-2M17.5 6.5l2-2"/></svg>'
         '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
         '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><span class="fig-tone-label">Light</span></button>\n')
-essay = essay.replace('<figure class="essay-figure">\n', '<figure class="essay-figure" data-tone="dark">\n' + TONE + heads +
+essay = essay.replace('<figure class="essay-figure">\n', '<figure class="essay-figure" data-tone="dark" data-tl-views>\n  <div class="fig-controls">' + timeline_html.switch() + TONE.strip() + '</div>\n' + heads +
                       '  <p class="figure-desc">' + timeline_html.DESC + '</p>\n', 1)
 essay = re.sub(r'\s*<figcaption>.*?</figcaption>', '', essay, flags=re.S)
 # links within themetacrisis.defined lead there
@@ -100,10 +103,13 @@ CSS = '''    /* the essay in the article's text column: as wide (760px, 660px at
     .essay-mark { font-size: 0.55em; vertical-align: 0.9em; line-height: 0; margin-left: 0.05em; }
     .essay-notes .essay-mark { font-size: 1em; vertical-align: 0; margin: 0; }
     .essay-head .essay-subtitle { margin: 14px 0 0; font-style: italic; font-size: 1.05em; line-height: 1.35; color: var(--muted); text-wrap: balance; }
-    .appendix-page .page-subtitle { margin: 14px 0 0; font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); font-style: italic; line-height: 1.3; color: var(--muted); text-wrap: balance; }
-    .appendix-page .diagram-head .essay-byline { margin: 28px 0 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    .diagram-head .essay-byline a { font-weight: 500; color: var(--canvas-ink); text-decoration: none; }
-    .diagram-head .essay-byline a:hover { color: var(--link-blue); }
+    /* the subtitle and the author's line as in the article's header */
+    .appendix-page .page-subtitle { margin: 18px 0 0; font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.3; color: var(--canvas-ink); text-wrap: balance; }
+    @media (max-width: 960px) { .appendix-page .page-subtitle { font-size: 22px; } }
+    @media (max-width: 600px) { .appendix-page .page-subtitle { font-size: 19px; } }
+    .appendix-page .diagram-head .essay-byline { margin: 28px 0 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 17px; color: var(--muted); }
+    .diagram-head .essay-byline a { color: inherit; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: transparent; }
+    .diagram-head .essay-byline a:hover { text-decoration-color: currentColor; }
     .essay-abstract { font-size: 1.04em; }
     .essay h3 { margin: 56px 0 14px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.9em; letter-spacing: -0.01em; line-height: 1.25; }
     .essay-notes, .essay-note, .essay-proponents { font-size: 0.8em; line-height: 1.45; color: var(--muted); }
@@ -131,18 +137,19 @@ CSS = '''    /* the essay in the article's text column: as wide (760px, 660px at
     html[data-theme="dark"] .essay-figure[data-tone="light"], html[data-theme="midnight"] .essay-figure[data-tone="light"] { --canvas-bg: #fff; --canvas-ink: #000; --muted: #8c8c8c; --link-blue: #dc143c; --track-tint: rgba(0, 0, 0, 0.08); --selection-bg: rgba(220, 20, 60, 0.18); }
     .appendix-page .essay { margin-bottom: 0; }
     .appendix-page .page-main { padding-bottom: 0; }
-    .fig-tone { position: absolute; top: 40px; right: 0; display: flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; color: var(--muted); font: 500 13px/1 Inter, sans-serif; cursor: pointer; transition: color 0.2s ease; }
+    .fig-controls { position: absolute; top: 36px; right: 0; display: flex; align-items: center; gap: 22px; }
+    .fig-tone { display: flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; color: var(--muted); font: 500 13px/1 Inter, sans-serif; cursor: pointer; transition: color 0.2s ease; }
     .fig-tone:hover, .fig-tone:focus-visible { color: var(--canvas-ink); }
     .fig-tone svg { width: 18px; height: 18px; }
     .essay-figure[data-tone="dark"] .fig-tone .icon-moon, .essay-figure[data-tone="light"] .fig-tone .icon-sun { display: none; }
     .essay-figure .figure-desc { max-width: 760px; margin: 0 0 56px; }
     .essay-figure .plain-link { font-weight: inherit; }
-    .essay-figure .figure-title { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.3; text-align: left; text-wrap: balance; }
-    .essay-figure .figure-subtitle { margin: 6px 0 20px; font-size: 24px; font-style: italic; color: var(--muted); text-align: left; }
+    .essay-figure .figure-title { margin: 0; font-family: var(--sans); font-weight: 600; letter-spacing: -0.015em; font-size: 28px; line-height: 1.3; text-align: left; text-wrap: balance; }
+    .essay-figure .figure-subtitle { margin: 8px 0 20px; font-family: var(--sans); font-size: 20px; font-style: normal; color: var(--muted); text-align: left; }
     .essay-figure figcaption { max-width: 640px; margin: 56px auto 0; font-size: 19px; line-height: 1.45; color: var(--muted); text-align: center; text-wrap: balance; }
     @media (max-width: 700px) {
       .essay-figure { margin-top: 88px; padding: 88px 0 96px; }
-      .fig-tone { top: 28px; }
+      .fig-controls { top: 24px; left: 0; right: 0; justify-content: space-between; }
       .essay-figure .figure-title { font-size: 22px; }
       .essay-figure .figure-subtitle { font-size: 19px; margin-bottom: 16px; }
       .essay-views, .essay blockquote { padding-left: 18px; }
@@ -193,7 +200,7 @@ page = (HEAD.format(b=b, title='Appendix — The Metacrisis', site=SITE, url=SIT
         '    <article class="essay" id="essay">\n' + essay.rstrip() + '\n    </article>\n' +
         timeline_html.SCRIPT + '\n' + TONE_SCRIPT + '\n' + FOOT.format(b=b))
 page = page.replace('  <style>\n', '  <style>\n' + CSS, 1)
-page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl2">\n  <style>\n', 1)
+page = page.replace('  <style>\n', '  <link rel="stylesheet" href="../assets/timeline.css?v=tl3">\n  <style>\n', 1)
 os.makedirs('appendix', exist_ok=True)
 open('appendix/index.html', 'w', encoding='utf-8').write(page)
 print('Wrote appendix/index.html')

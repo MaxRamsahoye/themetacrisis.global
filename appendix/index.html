@@ -47,7 +47,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="../assets/site.css?v=dg3" rel="stylesheet">
   <link href="../assets/diagrams.css?v=dg65" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/timeline.css?v=tl2">
+  <link rel="stylesheet" href="../assets/timeline.css?v=tl3">
   <style>
     /* the essay in the article's text column: as wide (760px, 660px at 1180px
        and below), centred in the window, in its type sizes */
@@ -72,10 +72,13 @@
     .essay-mark { font-size: 0.55em; vertical-align: 0.9em; line-height: 0; margin-left: 0.05em; }
     .essay-notes .essay-mark { font-size: 1em; vertical-align: 0; margin: 0; }
     .essay-head .essay-subtitle { margin: 14px 0 0; font-style: italic; font-size: 1.05em; line-height: 1.35; color: var(--muted); text-wrap: balance; }
-    .appendix-page .page-subtitle { margin: 14px 0 0; font-family: var(--serif); font-size: clamp(22px, 2.2vw, 28px); font-style: italic; line-height: 1.3; color: var(--muted); text-wrap: balance; }
-    .appendix-page .diagram-head .essay-byline { margin: 28px 0 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-    .diagram-head .essay-byline a { font-weight: 500; color: var(--canvas-ink); text-decoration: none; }
-    .diagram-head .essay-byline a:hover { color: var(--link-blue); }
+    /* the subtitle and the author's line as in the article's header */
+    .appendix-page .page-subtitle { margin: 18px 0 0; font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.3; color: var(--canvas-ink); text-wrap: balance; }
+    @media (max-width: 960px) { .appendix-page .page-subtitle { font-size: 22px; } }
+    @media (max-width: 600px) { .appendix-page .page-subtitle { font-size: 19px; } }
+    .appendix-page .diagram-head .essay-byline { margin: 28px 0 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 17px; color: var(--muted); }
+    .diagram-head .essay-byline a { color: inherit; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: transparent; }
+    .diagram-head .essay-byline a:hover { text-decoration-color: currentColor; }
     .essay-abstract { font-size: 1.04em; }
     .essay h3 { margin: 56px 0 14px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.9em; letter-spacing: -0.01em; line-height: 1.25; }
     .essay-notes, .essay-note, .essay-proponents { font-size: 0.8em; line-height: 1.45; color: var(--muted); }
@@ -103,18 +106,19 @@
     html[data-theme="dark"] .essay-figure[data-tone="light"], html[data-theme="midnight"] .essay-figure[data-tone="light"] { --canvas-bg: #fff; --canvas-ink: #000; --muted: #8c8c8c; --link-blue: #dc143c; --track-tint: rgba(0, 0, 0, 0.08); --selection-bg: rgba(220, 20, 60, 0.18); }
     .appendix-page .essay { margin-bottom: 0; }
     .appendix-page .page-main { padding-bottom: 0; }
-    .fig-tone { position: absolute; top: 40px; right: 0; display: flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; color: var(--muted); font: 500 13px/1 Inter, sans-serif; cursor: pointer; transition: color 0.2s ease; }
+    .fig-controls { position: absolute; top: 36px; right: 0; display: flex; align-items: center; gap: 22px; }
+    .fig-tone { display: flex; align-items: center; gap: 8px; padding: 6px 0; border: 0; background: none; color: var(--muted); font: 500 13px/1 Inter, sans-serif; cursor: pointer; transition: color 0.2s ease; }
     .fig-tone:hover, .fig-tone:focus-visible { color: var(--canvas-ink); }
     .fig-tone svg { width: 18px; height: 18px; }
     .essay-figure[data-tone="dark"] .fig-tone .icon-moon, .essay-figure[data-tone="light"] .fig-tone .icon-sun { display: none; }
     .essay-figure .figure-desc { max-width: 760px; margin: 0 0 56px; }
     .essay-figure .plain-link { font-weight: inherit; }
-    .essay-figure .figure-title { margin: 0; font-weight: 600; font-size: 28px; line-height: 1.3; text-align: left; text-wrap: balance; }
-    .essay-figure .figure-subtitle { margin: 6px 0 20px; font-size: 24px; font-style: italic; color: var(--muted); text-align: left; }
+    .essay-figure .figure-title { margin: 0; font-family: var(--sans); font-weight: 600; letter-spacing: -0.015em; font-size: 28px; line-height: 1.3; text-align: left; text-wrap: balance; }
+    .essay-figure .figure-subtitle { margin: 8px 0 20px; font-family: var(--sans); font-size: 20px; font-style: normal; color: var(--muted); text-align: left; }
     .essay-figure figcaption { max-width: 640px; margin: 56px auto 0; font-size: 19px; line-height: 1.45; color: var(--muted); text-align: center; text-wrap: balance; }
     @media (max-width: 700px) {
       .essay-figure { margin-top: 88px; padding: 88px 0 96px; }
-      .fig-tone { top: 28px; }
+      .fig-controls { top: 24px; left: 0; right: 0; justify-content: space-between; }
       .essay-figure .figure-title { font-size: 22px; }
       .essay-figure .figure-subtitle { font-size: 19px; margin-bottom: 16px; }
       .essay-views, .essay blockquote { padding-left: 18px; }
@@ -137,12 +141,12 @@
     <div class="diagram-head">
     <h1 class="page-title"><a class="heading-link title-top" href="#">What is the <i>Metacrisis</i> and What Should it <span class="nowrap">Be?<sup class="essay-mark">*</sup></span></a></h1>
     <p class="page-subtitle">Using conceptual engineering to arrive at a clearer definition of the metacrisis</p>
-    <p class="essay-byline">by <a href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a></p>
+    <p class="essay-byline">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a></p>
     </div>
     </div>
 
     <article class="essay" id="essay">
-      <p class="essay-abstract">The ‘metacrisis’ is a nascent frame pointing towards the total landscape of interacting crises, the critical trajectories of technological civilisation and the causal mechanisms from which they emerge. Whilst the concept is now employed by a range of interdisciplinary theorists – across existential risk studies (Kemp, Hagens), social philosophy (Schmachtenberger, Rowson) and cognitive psychology (McGilchrist, Vervaeke) – it remains relatively underdeveloped, lacking a substantial literature, a canonical definition and an integrated meta-theory. This essay sets out the two prominent views of when the metacrisis began and what caused it – the Modernist-Idealist view and the Civilisational-Materialist view – along with a third, the Deep Anthropocene view. It also identifies a confusion over cause and effect in the <i>meta-</i> of metacrisis: whether the term names the underlying causes that have existed across history, from which the many crises now arise, or only the crisis those causes have recently produced in modern civilisation. Finally, it proposes that the two main views describe two stages of one process: the protocrisis and the hypercrisis.</p>
+      <p class="essay-abstract">This essay sets out the two prominent views of when the metacrisis began and what caused it – the Modernist-Idealist view and the Civilisational-Materialist view – along with a third, the Deep Anthropocene view. It also identifies a confusion over cause and effect in the <i>meta-</i> of metacrisis: whether the term names the underlying causes that have existed across history, from which the many crises now arise, or only the crisis those causes have recently produced in modern civilisation. Finally, it proposes that the two main views describe two stages of one process: the protocrisis and the hypercrisis.</p>
       <div class="essay-notes on-band">
         <p><span class="essay-mark">*</span> The title follows the form of David Chalmers’ paper <a href="https://philarchive.org/rec/CHAWIC-3" target="_blank" rel="noopener">‘What is Conceptual Engineering and What Should it Be’</a>, which itself pays tribute to Sally Haslanger’s paper <a href="https://philpapers.org/rec/HASGAR" target="_blank" rel="noopener">‘Gender and Race: What are they? What do we want them to be?’</a>.</p>
         <p>This is in large part a successor to Jonah Wilberg’s excellent in-depth article <a href="https://thewiderangle.substack.com/p/metacrisis-an-overview" target="_blank" rel="noopener">‘Metacrisis: an Overview’</a>.</p>
@@ -190,12 +194,13 @@
       <p>If the former, the metacrisis has an early and a late stage: its root causes and developmental trajectory span thousands of years, and lead to a more critical and terminal stage in the 21st century.</p>
       <p>If the latter, the initial conditions lay in the Enlightenment or the Neolithic, but the metacrisis itself did not develop until later – perhaps with the Industrial Revolution (1800s), the Atomic Age (1945) or the Great Acceleration (1950s onwards) – with the rise of an advanced, technological, globalised civilisation, its planetary-scale interference with the biosphere (climate change) and the first civilisation-terminating technology (nuclear weapons).</p>
       <p>The diagram below takes the first answer, and names its two stages. The <em>protocrisis</em>, from the Neolithic Revolution to around 1500, is the stage the civilisational view describes, in which the drivers of the metacrisis develop. The <em>hypercrisis</em>, from proto-globalisation to the present, is the stage the modernist view describes, in which they are amplified into a global, critical and terminal crisis.</p>
-      <figure class="essay-figure" data-tone="dark">
-        <button class="fig-tone" type="button" aria-label="Switch the diagram between dark and light"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M4.5 19.5l2-2M17.5 6.5l2-2"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><span class="fig-tone-label">Light</span></button>
+      <figure class="essay-figure" data-tone="dark" data-tl-views>
+        <div class="fig-controls"><div class="tl-switch" role="group" aria-label="View of the diagram"><button type="button" data-tl-view="cards" aria-pressed="false">Cards</button><button type="button" data-tl-view="spine" aria-pressed="false">Spine</button><button type="button" data-tl-view="axis" aria-pressed="false">Axis</button></div><button class="fig-tone" type="button" aria-label="Switch the diagram between dark and light"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M4.5 19.5l2-2M17.5 6.5l2-2"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><span class="fig-tone-label">Light</span></button></div>
         <p class="figure-title">The Macrohistorical Civilisational Process of the Metacrisis</p>
         <p class="figure-subtitle">From Protocrisis to Hypercrisis</p>
         <p class="figure-desc">A diagram of the macrohistorical civilisational process of <a class="plain-link" href="https://maxramsahoye.github.io/themetacrisis.defined/../"><em>The Metacrisis</em></a>, from the Neolithic Revolution to the (Artificial) Intelligence Revolution. It introduces the neologisms of the protocrisis and the hypercrisis to indicate the early-stage and late-stage of the metacrisis and represent a synthesis of the civilisational and modernist views.</p>
         <div class="tl" data-tl>
+        <div class="tl-view" data-view="cards">
         <div class="tl-grid" style="--tl-rows:7">
           <p class="tl-head tl-head-period" aria-hidden="true">Period</p>
           <p class="tl-head tl-head-date" aria-hidden="true">Date</p>
@@ -228,6 +233,47 @@
           <div class="tl-arrow" aria-hidden="true" style="--r0:2;--r1:9"><span>Military-Economic Adaptationism &amp; Cultural Evolution</span></div>
         </div>
         <p class="tl-axis-note">&uarr; Military-Economic Adaptationism &amp; Cultural Evolution</p>
+        </div>
+        <div class="tl-view tlx-sp" data-view="spine" hidden>
+          <div class="tlx-sp-grid" style="--n:7">
+            <button class="tlx-sp-meta" type="button" aria-pressed="false" data-key="metacrisis" data-rows="1-7" style="grid-row:1 / 8"><span class="tlx-sp-meta-name">Metacrisis</span><small>&minus;12,000 &ndash; 2025+</small></button>
+            <button class="tlx-sp-period tlx-hypercrisis" type="button" aria-pressed="false" data-key="hypercrisis" data-rows="1-4" style="grid-row:1 / 5"><span class="tlx-name">Hypercrisis</span><small>Late stage</small><small>1500 &ndash; 2025+</small></button>
+            <button class="tlx-sp-period tlx-protocrisis" type="button" aria-pressed="false" data-key="protocrisis" data-rows="5-7" style="grid-row:5 / 8"><span class="tlx-name">Protocrisis</span><small>Early stage</small><small>&minus;12,000 &ndash; 1500</small></button>
+            <span class="tlx-sp-line" aria-hidden="true" style="grid-row:1 / 8"></span>
+            <p class="tlx-sp-date" style="grid-row:1">2025+</p>
+            <button class="tlx-sp-stage is-late" type="button" aria-pressed="false" data-key="s1" data-row="1" style="grid-row:1"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">(Artificial) Intelligence Revolution</span><span class="tlx-notes">AI-Exterminism</span></span></button>
+            <p class="tlx-sp-date" style="grid-row:2">1950</p>
+            <button class="tlx-sp-stage is-late" type="button" aria-pressed="false" data-key="s2" data-row="2" style="grid-row:2"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">The Great Acceleration</span><span class="tlx-notes">Twin Nuclei Problem (Nuclear, Bio tech) &middot; World War I &amp; II</span></span></button>
+            <p class="tlx-sp-date" style="grid-row:3">1800</p>
+            <button class="tlx-sp-stage is-late" type="button" aria-pressed="false" data-key="s3" data-row="3" style="grid-row:3"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">Technological Modernity</span><span class="tlx-notes">Industrial Revolution &middot; Age of Enlightenment</span></span></button>
+            <p class="tlx-sp-date" style="grid-row:4">1500</p>
+            <button class="tlx-sp-stage is-late" type="button" aria-pressed="false" data-key="s4" data-row="4" style="grid-row:4"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">Proto-Globalisation</span><span class="tlx-notes">Peace of Westphalia &middot; East India Company</span></span></button>
+            <p class="tlx-sp-date" style="grid-row:5"></p>
+            <button class="tlx-sp-stage" type="button" aria-pressed="false" data-key="s5" data-row="5" style="grid-row:5"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">Classical Antiquity &amp; The Axial Age</span><span class="tlx-notes">Ancient Philosophy: Western, Eastern &middot; World-Religions: Buddhism, Confucianism, Judaism, Christianity, Islam</span></span></button>
+            <p class="tlx-sp-date" style="grid-row:6"></p>
+            <button class="tlx-sp-stage" type="button" aria-pressed="false" data-key="s6" data-row="6" style="grid-row:6"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">Urban Revolution</span><span class="tlx-notes">Ancient Civilisations: Egypt, India, China</span></span></button>
+            <p class="tlx-sp-date" style="grid-row:7">&minus;12,000</p>
+            <button class="tlx-sp-stage" type="button" aria-pressed="false" data-key="s7" data-row="7" style="grid-row:7"><span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">Neolithic (Agricultural) Revolution</span></span></button>
+          </div>
+          <p class="tl-axis-note">&uarr; Military-Economic Adaptationism &amp; Cultural Evolution</p>
+        </div>
+        <div class="tl-view tlx-ax-scroll" data-view="axis" hidden>
+          <div class="tlx-ax">
+            <span class="tlx-ax-line" aria-hidden="true"></span>
+            <span class="tlx-ax-break" aria-hidden="true">//</span>
+            <button class="tlx-ax-stage is-near-axis" type="button" aria-pressed="false" data-key="s7" data-row="7" style="left:5%"><small class="tlx-date">&minus;12,000</small><span class="tlx-title">Neolithic (Agricultural) Revolution</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-stage is-far" type="button" aria-pressed="false" data-key="s6" data-row="6" style="left:18%"><span class="tlx-title">Urban Revolution</span><span class="tlx-notes">Ancient Civilisations: Egypt, India, China</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-stage is-near-axis" type="button" aria-pressed="false" data-key="s5" data-row="5" style="left:31%"><span class="tlx-title">Classical Antiquity &amp; The Axial Age</span><span class="tlx-notes">Ancient Philosophy: Western, Eastern &middot; World-Religions: Buddhism, Confucianism, Judaism, Christianity, Islam</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-stage is-far is-late" type="button" aria-pressed="false" data-key="s4" data-row="4" style="left:52%"><small class="tlx-date">1500</small><span class="tlx-title">Proto-Globalisation</span><span class="tlx-notes">Peace of Westphalia &middot; East India Company</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-stage is-near-axis is-late" type="button" aria-pressed="false" data-key="s3" data-row="3" style="left:65%"><small class="tlx-date">1800</small><span class="tlx-title">Technological Modernity</span><span class="tlx-notes">Industrial Revolution &middot; Age of Enlightenment</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-stage is-far is-late" type="button" aria-pressed="false" data-key="s2" data-row="2" style="left:78%"><small class="tlx-date">1950</small><span class="tlx-title">The Great Acceleration</span><span class="tlx-notes">Twin Nuclei Problem (Nuclear, Bio tech) &middot; World War I &amp; II</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-stage is-near-axis is-late" type="button" aria-pressed="false" data-key="s1" data-row="1" style="left:91%"><small class="tlx-date">2025+</small><span class="tlx-title">(Artificial) Intelligence Revolution</span><span class="tlx-notes">AI-Exterminism</span><span class="tlx-dot" aria-hidden="true"></span></button>
+            <button class="tlx-ax-period tlx-protocrisis" type="button" aria-pressed="false" data-key="protocrisis" data-rows="5-7" style="left:0;width:44%"><span class="tlx-name">Protocrisis</span><small>Early stage &middot; &minus;12,000 &ndash; 1500</small></button>
+            <button class="tlx-ax-period tlx-hypercrisis" type="button" aria-pressed="false" data-key="hypercrisis" data-rows="1-4" style="left:45%;right:28px"><span class="tlx-name">Hypercrisis</span><small>Late stage &middot; 1500 &ndash; 2025+</small></button>
+            <button class="tlx-ax-meta" type="button" aria-pressed="false" data-key="metacrisis" data-rows="1-7"><span class="tlx-name">Metacrisis</span><small>&minus;12,000 &ndash; 2025+</small></button>
+          </div>
+          <p class="tl-axis-note">Military-Economic Adaptationism &amp; Cultural Evolution &rarr;</p>
+        </div>
         <div class="dg-panel tl-panel" aria-live="polite">
           <div class="tl-entry" data-key="metacrisis">
             <p class="dg-eyebrow">Period &middot; &minus;12,000 &ndash; 2025+</p>
@@ -304,33 +350,55 @@
     </article>
 <script>
   // the timeline: a period selects its stages; a stage selects itself and
-  // its periods; selecting the same card again clears it. The panel
-  // beneath says what the selected card is
+  // its periods; selecting the same one again clears it. The panel beneath
+  // says what is selected. (Every view of the timeline takes part: a
+  // selection made in one is there in the others.)
   document.querySelectorAll('[data-tl]').forEach(function (tl) {
-    var cards = [].slice.call(tl.querySelectorAll('.tl-card'));
+    var cards = [].slice.call(tl.querySelectorAll('button[data-key]'));
     function range(c) { var r = (c.getAttribute('data-rows') || '').split('-'); return [+r[0], +r[1]]; }
+    function isPeriod(c) { return c.hasAttribute('data-rows'); }
     var entries = [].slice.call(tl.querySelectorAll('.tl-entry'));
-    // the panel beneath shows the selected card's entry (the Metacrisis's
-    // when nothing is selected)
     function show(key) { entries.forEach(function (e) { e.hidden = e.getAttribute('data-key') !== key; }); }
     function clear() { cards.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); c.classList.remove('is-near'); }); tl.classList.remove('has-sel'); show('metacrisis'); }
     cards.forEach(function (card) {
       card.addEventListener('click', function () {
+        var key = card.getAttribute('data-key');
         var was = card.getAttribute('aria-pressed') === 'true';
         clear();
         if (was) return;
         tl.classList.add('has-sel');
-        card.setAttribute('aria-pressed', 'true');
-        show(card.getAttribute('data-key'));
-        if (card.classList.contains('tl-period')) {
+        show(key);
+        var same = cards.filter(function (c) { return c.getAttribute('data-key') === key; });
+        same.forEach(function (c) { c.setAttribute('aria-pressed', 'true'); });
+        if (isPeriod(card)) {
           var r = range(card);
           cards.forEach(function (c) { var k = +c.getAttribute('data-row'); if (k >= r[0] && k <= r[1]) c.classList.add('is-near'); });
         } else {
           var k = +card.getAttribute('data-row');
-          cards.forEach(function (c) { if (c.classList.contains('tl-period')) { var r = range(c); if (k >= r[0] && k <= r[1]) c.classList.add('is-near'); } });
+          cards.forEach(function (c) { if (isPeriod(c)) { var r = range(c); if (k >= r[0] && k <= r[1]) c.classList.add('is-near'); } });
         }
       });
     });
+    // the views (where there is more than one): the switch shows one
+    var views = [].slice.call(tl.querySelectorAll('.tl-view'));
+    var root = tl.closest('[data-tl-views]') || tl;
+    var switches = [].slice.call(root.querySelectorAll('[data-tl-view]'));
+    if (views.length > 1 && switches.length) {
+      var setView = function (v) {
+        views.forEach(function (x) { x.hidden = x.getAttribute('data-view') !== v; });
+        switches.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tl-view') === v ? 'true' : 'false'); });
+      };
+      var saved = null;
+      try { saved = localStorage.getItem('tmc.diagramView'); } catch (e) {}
+      setView(views.some(function (x) { return x.getAttribute('data-view') === saved; }) ? saved : views[0].getAttribute('data-view'));
+      switches.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-tl-view');
+          setView(v);
+          try { localStorage.setItem('tmc.diagramView', v); } catch (e) {}
+        });
+      });
+    }
   });
 </script>
   <script>

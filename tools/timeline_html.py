@@ -113,11 +113,79 @@ def panel():
     return '\n'.join(out)
 
 
-def render(hint=True, with_panel=True):
+VIEWS = [('cards', 'Cards'), ('spine', 'Spine'), ('axis', 'Axis')]
+
+
+def switch():
+    """The switch between the views, for a page to place where it likes
+    (within an element marked data-tl-views)."""
+    return ('<div class="tl-switch" role="group" aria-label="View of the diagram">' +
+            ''.join('<button type="button" data-tl-view="%s" aria-pressed="false">%s</button>' % v for v in VIEWS) +
+            '</div>')
+
+
+def _spine():
+    """B: one line with a dot for each stage, the periods as brackets."""
+    n = len(STAGES)
+    out = ['  <div class="tl-view tlx-sp" data-view="spine" hidden>',
+           '    <div class="tlx-sp-grid" style="--n:%d">' % n,
+           '      <button class="tlx-sp-meta" type="button" aria-pressed="false" data-key="metacrisis" data-rows="1-%d" style="grid-row:1 / %d">'
+           '<span class="tlx-sp-meta-name">Metacrisis</span><small>&minus;12,000 &ndash; 2025+</small></button>' % (n, n + 1)]
+    for name, a, b, stage, span in PERIODS:
+        out.append('      <button class="tlx-sp-period tlx-%s" type="button" aria-pressed="false" data-key="%s" data-rows="%d-%d" style="grid-row:%d / %d">'
+                   '<span class="tlx-name">%s</span><small>%s</small><small>%s</small></button>'
+                   % (name.lower(), name.lower(), a, b, a, b + 1, name, stage, span))
+    out.append('      <span class="tlx-sp-line" aria-hidden="true" style="grid-row:1 / %d"></span>' % (n + 1))
+    for i, (num, title, date, notes) in enumerate(STAGES, 1):
+        late = _period_of(i) == 'Hypercrisis'
+        out.append('      <p class="tlx-sp-date" style="grid-row:%d">%s</p>' % (i, date))
+        out.append('      <button class="tlx-sp-stage%s" type="button" aria-pressed="false" data-key="s%d" data-row="%d" style="grid-row:%d">'
+                   '<span class="tlx-dot" aria-hidden="true"></span><span class="tlx-text"><span class="tlx-title">%s</span>%s</span></button>'
+                   % (' is-late' if late else '', i, i, i, title,
+                      ('<span class="tlx-notes">%s</span>' % ' &middot; '.join(notes)) if notes else ''))
+    out.append('    </div>')
+    out.append('    <p class="tl-axis-note">&uarr; %s</p>' % AXIS)
+    out.append('  </div>')
+    return '\n'.join(out)
+
+
+def _axis():
+    """C: one arrow read left to right, the periods as lengths beneath it."""
+    n = len(STAGES)
+    # where each stage sits along the arrow, earliest first (the early
+    # millennia compressed, at the break)
+    at = [5, 18, 31, 52, 65, 78, 91]
+    out = ['  <div class="tl-view tlx-ax-scroll" data-view="axis" hidden>',
+           '    <div class="tlx-ax">',
+           '      <span class="tlx-ax-line" aria-hidden="true"></span>',
+           '      <span class="tlx-ax-break" aria-hidden="true">//</span>']
+    for j, i in enumerate(range(n, 0, -1)):
+        num, title, date, notes = STAGES[i - 1]
+        late = _period_of(i) == 'Hypercrisis'
+        out.append('      <button class="tlx-ax-stage %s%s" type="button" aria-pressed="false" data-key="s%d" data-row="%d" style="left:%d%%">'
+                   '%s<span class="tlx-title">%s</span>%s<span class="tlx-dot" aria-hidden="true"></span></button>'
+                   % ('is-far' if j % 2 else 'is-near-axis', ' is-late' if late else '', i, i, at[j],
+                      ('<small class="tlx-date">%s</small>' % date) if date else '', title,
+                      ('<span class="tlx-notes">%s</span>' % ' &middot; '.join(notes)) if notes else ''))
+    out.append('      <button class="tlx-ax-period tlx-protocrisis" type="button" aria-pressed="false" data-key="protocrisis" data-rows="5-7" style="left:0;width:44%">'
+               '<span class="tlx-name">Protocrisis</span><small>Early stage &middot; &minus;12,000 &ndash; 1500</small></button>')
+    out.append('      <button class="tlx-ax-period tlx-hypercrisis" type="button" aria-pressed="false" data-key="hypercrisis" data-rows="1-4" style="left:45%;right:28px">'
+               '<span class="tlx-name">Hypercrisis</span><small>Late stage &middot; 1500 &ndash; 2025+</small></button>')
+    out.append('      <button class="tlx-ax-meta" type="button" aria-pressed="false" data-key="metacrisis" data-rows="1-%d">'
+               '<span class="tlx-name">Metacrisis</span><small>&minus;12,000 &ndash; 2025+</small></button>' % n)
+    out.append('    </div>')
+    out.append('    <p class="tl-axis-note">%s &rarr;</p>' % AXIS)
+    out.append('  </div>')
+    return '\n'.join(out)
+
+
+def render(hint=True, with_panel=True, views=False):
     n = len(STAGES)
     out = ['<div class="tl" data-tl>']
     if hint:
         out.append('  <p class="dg-hint tl-hint">Select a period or a stage; select it again to remove it.</p>')
+    if views:
+        out.append('  <div class="tl-view" data-view="cards">')
     out.append('  <div class="tl-grid" style="--tl-rows:%d">' % n)
     out.append('    <p class="tl-head tl-head-period" aria-hidden="true">Period</p>')
     out.append('    <p class="tl-head tl-head-date" aria-hidden="true">Date</p>')
@@ -145,6 +213,10 @@ def render(hint=True, with_panel=True):
     out.append('    <div class="tl-arrow" aria-hidden="true" style="--r0:2;--r1:%d"><span>%s</span></div>' % (n + 2, AXIS))
     out.append('  </div>')
     out.append('  <p class="tl-axis-note">&uarr; %s</p>' % AXIS)
+    if views:
+        out.append('  </div>')
+        out.append(_spine())
+        out.append(_axis())
     if with_panel:
         out.append(panel())
     out.append('</div>')
@@ -153,32 +225,54 @@ def render(hint=True, with_panel=True):
 
 SCRIPT = '''<script>
   // the timeline: a period selects its stages; a stage selects itself and
-  // its periods; selecting the same card again clears it. The panel
-  // beneath says what the selected card is
+  // its periods; selecting the same one again clears it. The panel beneath
+  // says what is selected. (Every view of the timeline takes part: a
+  // selection made in one is there in the others.)
   document.querySelectorAll('[data-tl]').forEach(function (tl) {
-    var cards = [].slice.call(tl.querySelectorAll('.tl-card'));
+    var cards = [].slice.call(tl.querySelectorAll('button[data-key]'));
     function range(c) { var r = (c.getAttribute('data-rows') || '').split('-'); return [+r[0], +r[1]]; }
+    function isPeriod(c) { return c.hasAttribute('data-rows'); }
     var entries = [].slice.call(tl.querySelectorAll('.tl-entry'));
-    // the panel beneath shows the selected card's entry (the Metacrisis's
-    // when nothing is selected)
     function show(key) { entries.forEach(function (e) { e.hidden = e.getAttribute('data-key') !== key; }); }
     function clear() { cards.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); c.classList.remove('is-near'); }); tl.classList.remove('has-sel'); show('metacrisis'); }
     cards.forEach(function (card) {
       card.addEventListener('click', function () {
+        var key = card.getAttribute('data-key');
         var was = card.getAttribute('aria-pressed') === 'true';
         clear();
         if (was) return;
         tl.classList.add('has-sel');
-        card.setAttribute('aria-pressed', 'true');
-        show(card.getAttribute('data-key'));
-        if (card.classList.contains('tl-period')) {
+        show(key);
+        var same = cards.filter(function (c) { return c.getAttribute('data-key') === key; });
+        same.forEach(function (c) { c.setAttribute('aria-pressed', 'true'); });
+        if (isPeriod(card)) {
           var r = range(card);
           cards.forEach(function (c) { var k = +c.getAttribute('data-row'); if (k >= r[0] && k <= r[1]) c.classList.add('is-near'); });
         } else {
           var k = +card.getAttribute('data-row');
-          cards.forEach(function (c) { if (c.classList.contains('tl-period')) { var r = range(c); if (k >= r[0] && k <= r[1]) c.classList.add('is-near'); } });
+          cards.forEach(function (c) { if (isPeriod(c)) { var r = range(c); if (k >= r[0] && k <= r[1]) c.classList.add('is-near'); } });
         }
       });
     });
+    // the views (where there is more than one): the switch shows one
+    var views = [].slice.call(tl.querySelectorAll('.tl-view'));
+    var root = tl.closest('[data-tl-views]') || tl;
+    var switches = [].slice.call(root.querySelectorAll('[data-tl-view]'));
+    if (views.length > 1 && switches.length) {
+      var setView = function (v) {
+        views.forEach(function (x) { x.hidden = x.getAttribute('data-view') !== v; });
+        switches.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tl-view') === v ? 'true' : 'false'); });
+      };
+      var saved = null;
+      try { saved = localStorage.getItem('tmc.diagramView'); } catch (e) {}
+      setView(views.some(function (x) { return x.getAttribute('data-view') === saved; }) ? saved : views[0].getAttribute('data-view'));
+      switches.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var v = b.getAttribute('data-tl-view');
+          setView(v);
+          try { localStorage.setItem('tmc.diagramView', v); } catch (e) {}
+        });
+      });
+    }
   });
 </script>'''
