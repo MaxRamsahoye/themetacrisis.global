@@ -68,13 +68,21 @@ sections = ''.join(
 page = (HEAD.format(b=b, title='Dynamics — The Metacrisis', site=SITE, url=SITE + 'dynamics/',
                     desc='How the generative dynamics produce the problem complex and drive towards the attractor states.',
                     back='../', back_label='Back to the article') +
+        # two columns, as on Diagrams: the menu on the left, under the page's
+        # name; the view chosen on the right, its name the title
+        '    <div class="dt-layout">\n'
+        '    <nav class="dt-side" aria-label="Dynamics">\n'
+        '    <p class="dt-side-title">Dynamics</p>\n'
+        '    <p class="dt-side-desc">How the generative dynamics (re)produce the problem complex and vector towards the attractor states.</p>\n'
+        '    <div class="view-tabs" aria-label="Dynamics">\n' + tabs + '    </div>\n'
+        '    </nav>\n\n'
+        '    <div class="dt-main">\n'
         '    <div class="diagram-top wide-top">\n'
         '    <div class="diagram-head">\n'
         '    <h1 class="page-title"><a class="heading-link title-top" href="#">Generative Dynamics &rarr; Problem Complex</a></h1>\n'
         '    <p class="diagram-desc"></p>\n'
         '    </div>\n'
-        '    <div class="view-tabs" aria-label="Dynamics">\n' + tabs + '    </div>\n'
-        '    </div>\n\n' + sections + FOOT.format(b=b))
+        '    </div>\n\n' + sections + '    </div>\n    </div>\n' + FOOT.format(b=b))
 os.makedirs('dynamics', exist_ok=True)
 open('dynamics/index.html', 'w', encoding='utf-8').write(page)
 print('Wrote dynamics/index.html')
