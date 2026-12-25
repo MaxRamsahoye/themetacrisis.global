@@ -290,7 +290,7 @@ TONE_SCRIPT = '''  <script>
 
 FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
-  <script src="{b}assets/site.js?v=dg6" data-base="{b}"></script>
+  <script src="{b}assets/site.js?v=dg7" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav20" data-hide-until=".diagram-top"></script>
 </body>
 </html>

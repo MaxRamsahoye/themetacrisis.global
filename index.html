@@ -53,9 +53,9 @@
         if (localStorage.getItem('tmc.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
         // ET Bembo headings are the default; f switches to Inter and back
         if (localStorage.getItem('tmc.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
-        // the band colour (b): crimson by default, or black (an earlier choice
-        // of sepia, midnight blue, purple or green is crimson now)
-        var band = localStorage.getItem('tmc.bandColour') === 'black' ? 'black' : 'crimson';
+        // the band colour (b): black by default, or crimson (saved under a
+        // key of its own since black became the default)
+        var band = localStorage.getItem('tmc.band') === 'crimson' ? 'crimson' : 'black';
         document.documentElement.classList.add('band-' + band);
         // design 2 is the default; d switches to design 1 and back
         if (localStorage.getItem('tmc.design') !== '1') document.documentElement.classList.add('design-2');
@@ -200,8 +200,8 @@
       --inverse-link: #ffb3bf;
     }
 
-    /* b (white theme only) switches the Overview and footer between crimson
-       (the default) and black */
+    /* b (white theme only) switches the Overview and footer between black
+       (the default) and crimson */
     html.band-crimson:not([data-theme]) {
       /* links and highlights crimson, rather than blue */
       --link-blue: #dc143c;
@@ -4227,12 +4227,12 @@
       });
 
       // b cycles the Overview and footer colours (white theme); c toggles the blue accent.
-      // crimson (the default) or black, both with crimson accents
+      // black (the default) or crimson, both with crimson accents
       function cycleBand() {
         var next = root.classList.contains('band-black') ? 'crimson' : 'black';
         ['crimson', 'midnight', 'black'].forEach(function (b) { root.classList.remove('band-' + b); });
         root.classList.add('band-' + next);
-        try { localStorage.setItem('tmc.bandColour', next); } catch (err) {}
+        try { localStorage.setItem('tmc.band', next); } catch (err) {}
       }
 
       function toggleColour() {

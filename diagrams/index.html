@@ -28,8 +28,8 @@
       if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
       if (localStorage.getItem('tmc.blueLinks') !== 'off') document.documentElement.classList.add('colour');
       if (localStorage.getItem('tmc.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
-      // the band colour (b): crimson by default, or black
-      var band = localStorage.getItem('tmc.bandColour') === 'black' ? 'black' : 'crimson';
+      // the band colour (b): black by default, or crimson
+      var band = localStorage.getItem('tmc.band') === 'crimson' ? 'crimson' : 'black';
       document.documentElement.classList.add('band-' + band);
     } catch (e) {}
   </script>
@@ -205,7 +205,7 @@
   <script src="../assets/categories-data.js?v=cat3"></script>
   <script src="../assets/domains-data.js?v=dom1"></script>
   <script src="../assets/diagrams.js?v=dg81"></script>
-  <script src="../assets/site.js?v=dg6" data-base="../"></script>
+  <script src="../assets/site.js?v=dg7" data-base="../"></script>
   <script src="../assets/tools.js?v=nav20" data-hide-until=".diagram-top"></script>
 </body>
 </html>
