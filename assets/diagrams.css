@@ -943,28 +943,26 @@ html.embed #view-network .dg-figure svg { max-width: 782px; }
 }
 
 /* (narrower: above the page, the diagrams' title lower than the menu) */
-@media (max-width: 1199.98px) {
+@media (max-width: 1599.98px) {
   body.diagram-page .dt-main .diagram-top { padding-top: 56px; }
 }
 
-@media (min-width: 1200px) {
-  .dt-layout {
-    --dt-w: min(1360px, 100vw - 80px);
-    display: grid;
-    grid-template-columns: 210px minmax(0, 1fr);
-    column-gap: 64px;
-    width: var(--dt-w);
-    margin-left: calc((100% - var(--dt-w)) / 2);
-  }
-
-  /* the menu kept in view, centred in the space left of the diagram */
+/* wide: in the left margin, beside the page, which stays centred as it
+   was; kept in view (out of sight until the pointer comes into the
+   margin, below), on the page's background where it reaches over it */
+@media (min-width: 1600px) {
   .dt-side {
-    position: sticky;
-    top: 40px;
-    align-self: start;
-    width: 210px;
-    margin: 0 0 0 calc((64px - (100vw - var(--dt-w)) / 2) / 2);
-    padding-top: 88px;
+    position: fixed;
+    top: 260px;
+    left: max(16px, ((100vw - var(--wide-col)) / 2 - 210px) / 2 - 12px);
+    width: max-content;
+    max-width: 240px;
+    max-height: calc(100vh - 140px);
+    margin: 0;
+    padding: 8px 12px 12px;
+    overflow: hidden auto;
+    background: var(--canvas-bg);
+    border-radius: 16px;
   }
 
   .dt-side .view-tabs,
@@ -978,16 +976,14 @@ html.embed #view-network .dg-figure svg { max-width: 782px; }
 
   .dt-side .view-tabs [data-show$="-alt"] { margin-left: 16px; }
 
-  /* the views across the whole of the right-hand column */
-  html:not(.embed) .dt-main { --wide-col: 100%; }
+  .dt-side-title, .dt-side-desc { max-width: 200px; }
 
-  /* (what spans the window measured from the window, not this column) */
-  .dt-main .diagram-top::before {
-    left: calc((var(--dt-w) - 100vw) / 2 - 274px);
-    transform: none;
-  }
-  .dt-main .dg-panel .dg-divider { margin-left: calc(50% - 50vw - 137px); }
-  .dt-main .dg-panel :is(.mx-scroll, .mx-scroll.mx-leads) { margin-left: 0; margin-right: 0; }
+  /* (not over the footer) */
+  body.dt-footer .dt-side { opacity: 0 !important; pointer-events: none; }
+}
+
+@media (min-width: 1600px) and (max-height: 820px) {
+  .dt-side { top: 110px; }
 }
 
 /* (?embed: one diagram alone, without the menu) */
@@ -1008,7 +1004,7 @@ html.embed .dt-side { display: none; }
 
 /* where wide, the left-hand menu fades out to the left once the page has
    opened, and comes back while the pointer is in its column */
-@media (min-width: 1200px) and (hover: hover) {
+@media (min-width: 1600px) and (hover: hover) {
   .dt-side { transition: opacity 0.45s ease, transform 0.45s ease; }
   body.dt-away .dt-side {
     opacity: 0;

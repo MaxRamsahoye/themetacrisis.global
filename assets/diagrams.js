@@ -278,13 +278,13 @@
     window.addEventListener('resize', sideMode);
     sideMode();
 
-    // the menu in the left-hand column (Diagrams and Dynamics, where wide):
+    // the menu in the left margin (Diagrams and Dynamics, where wide):
     // in view on arrival, then fading out to the left; back while the
     // pointer is in that column, and fading again soon after it leaves
     var side = document.querySelector('.dt-side'), main = document.querySelector('.dt-main');
     if (side && main && window.matchMedia('(hover: hover)').matches) {
       var hideTimer;
-      var wide = function () { return getComputedStyle(side).position === 'sticky'; };
+      var wide = function () { return getComputedStyle(side).position === 'fixed'; };
       var hideSoon = function (ms) {
         clearTimeout(hideTimer);
         hideTimer = setTimeout(function () {
@@ -296,12 +296,20 @@
       var inside = false;
       document.addEventListener('mousemove', function (e) {
         if (!wide()) { reveal(); return; }
-        var now = e.clientX < main.getBoundingClientRect().left - 16;
+        var now = e.clientX < Math.max(main.getBoundingClientRect().left - 16, side.getBoundingClientRect().right);
         if (now && !inside) reveal();
         if (!now && inside) hideSoon(700);
         inside = now;
       }, { passive: true });
       document.documentElement.addEventListener('mouseleave', function () { if (inside) { inside = false; hideSoon(700); } });
+      // (not over the footer)
+      var footer = document.querySelector('.site-footer');
+      var nearFooter = function () {
+        body.classList.toggle('dt-footer', !!footer && wide() && footer.getBoundingClientRect().top < side.getBoundingClientRect().bottom + 24);
+      };
+      window.addEventListener('scroll', nearFooter, { passive: true });
+      window.addEventListener('resize', nearFooter);
+      nearFooter();
       side.addEventListener('focusin', function () { if (side.querySelector(':focus-visible')) reveal(); });
       side.addEventListener('focusout', function () { if (!inside) hideSoon(700); });
     }
