@@ -475,14 +475,14 @@
       playPianoClick();
       spawnRipple(pointer.x, pointer.y, getComputedStyle(document.body).color);
     } else if (e.key === 'b' || e.key === 'B') {
-      // b: cycle the band colour, crimson / sepia / midnight / black (shared with the article)
+      // b: the band colour, crimson or black, both with crimson accents (shared with the article)
       var root = document.documentElement;
-      var bands = ['crimson', '', 'midnight', 'black'];
-      var cur = bands.filter(function (b) { return b && root.classList.contains('band-' + b); })[0] || '';
+      var bands = ['crimson', 'black'];
+      var cur = root.classList.contains('band-black') ? 'black' : 'crimson';
       var next = bands[(bands.indexOf(cur) + 1) % bands.length];
-      bands.forEach(function (b) { if (b) root.classList.remove('band-' + b); });
-      if (next) root.classList.add('band-' + next);
-      try { localStorage.setItem('tmc.bandColour', next || 'sepia'); } catch (err) {}
+      ['crimson', 'midnight', 'black'].forEach(function (b) { root.classList.remove('band-' + b); });
+      root.classList.add('band-' + next);
+      try { localStorage.setItem('tmc.bandColour', next); } catch (err) {}
       playPianoClick();
       spawnRipple(pointer.x, pointer.y, getComputedStyle(document.body).color);
     } else if (e.key === 'f' || e.key === 'F') {

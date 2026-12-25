@@ -508,6 +508,9 @@ html.band-midnight:not([data-theme]) {
 }
 
 html.band-black:not([data-theme]) {
+  /* black, with the crimson band's accents: crimson links and highlights */
+  --link-blue: #dc143c;
+  --selection-bg: rgba(220, 20, 60, 0.18);
   --inverse-bg: #000000;
   --inverse-ink: #ffffff;
   --band-bg: #000000;
@@ -527,6 +530,8 @@ html.band-black:not([data-theme]) :is(.on-band, .back-arrow, .theme-toggle, .top
 
 html.band-black:not([data-theme]) :is(.on-band, .back-arrow, .theme-toggle, .top-nav, .over-band) {
   --muted: #8c8c8c;
+  --link-blue: #ffb3bf;
+  --selection-bg: rgba(255, 138, 156, 0.35);
 }
 
 html.band-crimson:not([data-theme]) :is(.on-band, .back-arrow, .theme-toggle, .top-nav, .over-band) {

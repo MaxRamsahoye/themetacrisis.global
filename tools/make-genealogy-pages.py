@@ -40,7 +40,7 @@ FOOT = '''  </main>
     }})();
   </script>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
-  <script src="{b}assets/site.js?v=dg5" data-base="{b}"></script>
+  <script src="{b}assets/site.js?v=dg6" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav20" data-hide-until=".genealogy-top"></script>
 </body>
 </html>

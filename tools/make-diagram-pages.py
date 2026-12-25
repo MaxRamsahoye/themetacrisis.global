@@ -47,10 +47,9 @@ HEAD = '''<!DOCTYPE html>
       if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
       if (localStorage.getItem('tmc.blueLinks') !== 'off') document.documentElement.classList.add('colour');
       if (localStorage.getItem('tmc.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
-      // the band colour (b): crimson by default, or sepia, midnight blue or black
-      var band = localStorage.getItem('tmc.bandColour') || 'crimson';
-      if (band === 'purple' || band === 'green') band = 'crimson';
-      if (band === 'crimson' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+      // the band colour (b): crimson by default, or black
+      var band = localStorage.getItem('tmc.bandColour') === 'black' ? 'black' : 'crimson';
+      document.documentElement.classList.add('band-' + band);
     }} catch (e) {{}}
   </script>
   <!-- ?embed: one diagram alone, for the article, which shows this very
@@ -68,7 +67,7 @@ HEAD = '''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="{b}assets/site.css?v=dg3" rel="stylesheet">
+  <link href="{b}assets/site.css?v=dg4" rel="stylesheet">
   <link href="{b}assets/diagrams.css?v=dg65" rel="stylesheet">
   <style>
     .site-footer {{ display: none !important; }}
@@ -106,7 +105,7 @@ FOOT = '''  </main>
   <script src="{b}assets/categories-data.js?v=cat3"></script>
   <script src="{b}assets/domains-data.js?v=dom1"></script>
   <script src="{b}assets/diagrams.js?v=dg77"></script>
-  <script src="{b}assets/site.js?v=dg5" data-base="{b}"></script>
+  <script src="{b}assets/site.js?v=dg6" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav20" data-hide-until=".diagram-top"></script>
 </body>
 </html>

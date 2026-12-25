@@ -53,10 +53,10 @@
         if (localStorage.getItem('tmc.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
         // ET Bembo headings are the default; f switches to Inter and back
         if (localStorage.getItem('tmc.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
-        // the band colour (b): crimson by default, or sepia, midnight blue or black
-        var band = localStorage.getItem('tmc.bandColour') || 'crimson';
-        if (band === 'purple' || band === 'green') band = 'crimson';  // the default band was purple, then green, before it was crimson
-        if (band === 'crimson' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+        // the band colour (b): crimson by default, or black (an earlier choice
+        // of sepia, midnight blue, purple or green is crimson now)
+        var band = localStorage.getItem('tmc.bandColour') === 'black' ? 'black' : 'crimson';
+        document.documentElement.classList.add('band-' + band);
         // design 2 is the default; d switches to design 1 and back
         if (localStorage.getItem('tmc.design') !== '1') document.documentElement.classList.add('design-2');
         // the Overview's shaded band is the default; h switches to dividing lines
@@ -200,8 +200,8 @@
       --inverse-link: #ffb3bf;
     }
 
-    /* b (white theme only) cycles the Overview and footer: crimson
-       (the default), light sepia (above), midnight blue, black */
+    /* b (white theme only) switches the Overview and footer between crimson
+       (the default) and black */
     html.band-crimson:not([data-theme]) {
       /* links and highlights crimson, rather than blue */
       --link-blue: #dc143c;
@@ -218,10 +218,15 @@
       --inverse-link: #8ab4f8;
     }
 
+    /* black: the band black, its links pink and the page's crimson, as with
+       the crimson band */
     html.band-black:not([data-theme]) {
+      --link-blue: #dc143c;
+      --selection-bg: rgba(220, 20, 60, 0.18);
+      --note-highlight: #fadde3;
       --inverse-bg: #000000;
       --inverse-ink: #ffffff;
-      --inverse-link: #8ab4f8;
+      --inverse-link: #ffb3bf;
     }
 
     /* c: colour — blue accent; links stay semi-bold */
@@ -4221,14 +4226,12 @@
       });
 
       // b cycles the Overview and footer colours (white theme); c toggles the blue accent.
-      var BANDS = ['crimson', '', 'midnight', 'black'];  // '' is light sepia; crimson is the default
-
+      // crimson (the default) or black, both with crimson accents
       function cycleBand() {
-        var current = BANDS.filter(function (b) { return b && root.classList.contains('band-' + b); })[0] || '';
-        var next = BANDS[(BANDS.indexOf(current) + 1) % BANDS.length];
-        BANDS.forEach(function (b) { if (b) root.classList.remove('band-' + b); });
-        if (next) root.classList.add('band-' + next);
-        try { localStorage.setItem('tmc.bandColour', next || 'sepia'); } catch (err) {}
+        var next = root.classList.contains('band-black') ? 'crimson' : 'black';
+        ['crimson', 'midnight', 'black'].forEach(function (b) { root.classList.remove('band-' + b); });
+        root.classList.add('band-' + next);
+        try { localStorage.setItem('tmc.bandColour', next); } catch (err) {}
       }
 
       function toggleColour() {
