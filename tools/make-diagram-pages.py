@@ -68,7 +68,7 @@ HEAD = '''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="{b}assets/site.css?v=dg4" rel="stylesheet">
-  <link href="{b}assets/diagrams.css?v=dg65" rel="stylesheet">
+  <link href="{b}assets/diagrams.css?v=dg69" rel="stylesheet">
   <style>
     .site-footer {{ display: none !important; }}
     html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {{
@@ -104,7 +104,7 @@ FOOT = '''  </main>
   <script src="{b}assets/diagrams-data.js?v=dg3"></script>
   <script src="{b}assets/categories-data.js?v=cat3"></script>
   <script src="{b}assets/domains-data.js?v=dom1"></script>
-  <script src="{b}assets/diagrams.js?v=dg77"></script>
+  <script src="{b}assets/diagrams.js?v=dg78"></script>
   <script src="{b}assets/site.js?v=dg6" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav20" data-hide-until=".diagram-top"></script>
 </body>
@@ -203,12 +203,21 @@ cards = ''.join(
 page = (HEAD.format(b=b, title='Diagrams \u2014 The Metacrisis', site=SITE, url=SITE + 'diagrams/',
                     desc='The metacrisis as problem complex, generative dynamics and attractor states, drawn as interactive diagrams.',
                     back='../', back_label='Back to the article') +
+        # two columns, after the Diagrams & Typologies page of
+        # fundamentalconflict.theory: the menu on the left, under the page's
+        # name; the view chosen on the right, its name the title
+        '    <div class="dt-layout">\n'
+        '    <nav class="dt-side" aria-label="Diagrams">\n'
+        '    <p class="dt-side-title">Diagrams</p>\n'
+        '    <p class="dt-side-desc">The three parts of <a class="plain-link" href="../"><em>The Metacrisis</em></a> drawn as interactive diagrams.</p>\n'
+        '    <div class="view-tabs" aria-label="Diagrams">\n' + tabs + '    </div>\n'
+        '    </nav>\n\n'
+        '    <div class="dt-main">\n'
         '    <div class="diagram-top wide-top">\n'
         '    <div class="diagram-head">\n'
-        '    <h1 class="page-title"><a class="heading-link title-top" href="#">Diagrams</a></h1>\n'
+        '    <h1 class="page-title"><a class="heading-link title-top" href="#">All Diagrams</a></h1>\n'
         '    <p class="diagram-desc"></p>\n'
         '    </div>\n'
-        '    <div class="view-tabs" aria-label="Diagrams">\n' + tabs + '    </div>\n'
         '    </div>\n\n'
         '    <section class="overview-view" aria-label="All Diagrams">\n      <div class="ov-grid">\n' + cards + '      </div>\n    </section>\n\n' +
         section('view-network', 'Select a line or a domain.', label='Problem Complex') +
@@ -225,6 +234,7 @@ page = (HEAD.format(b=b, title='Diagrams \u2014 The Metacrisis', site=SITE, url=
         section('view-trajectories', 'Select a trajectory, or the world-system it starts from.', label='Attractor States: Trajectories') +
         section('view-matrix', 'Rows: whether multipolar competition is resolved. Columns: whether control is concentrated.', inner=MATRIX, label='Attractor States: Matrix') +
         section('view-interconnections', 'Select a line to see how one attractor drives the other.', label='Attractor States: Interconnections') +
+        '    </div>\n    </div>\n' +
         FOOT.format(b=b))
 write('diagrams/index.html', page)
 

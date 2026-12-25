@@ -902,3 +902,150 @@ html.embed #view-network .dg-figure svg { max-width: 782px; }
   }
 }
 
+
+/* ---------- the Diagrams page in two columns, after the Diagrams &
+   Typologies page of fundamentalconflict.theory: on the left, under the
+   page's name, its menu; on the right, the view chosen, its name the
+   title. (Narrower, the menu above the page.) ---------- */
+.dt-layout {
+  width: var(--wide-col);
+  margin-left: calc((100% - var(--wide-col)) / 2);
+}
+
+.dt-side {
+  position: relative;
+  z-index: 2;  /* (above the title's background, which spans the window) */
+  margin: 80px 0 0;
+}
+
+.dt-side-title {
+  margin: 0 0 10px;
+  font-family: Inter, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.dt-side-desc {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.dt-side-desc a { color: inherit; }
+
+/* the menu: a pill switch; each diagram's other views indented beneath it */
+.dt-side .view-tabs {
+  position: static;
+  transform: none;
+  display: flex;
+  flex-flow: row wrap;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px;
+  border: 1.5px solid var(--dg-line);
+  border-radius: 24px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  opacity: 1 !important;
+}
+
+.dt-side .tab-group {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.dt-side .view-tabs button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dt-side .view-tabs [data-show$="-alt"] {
+  margin-left: 0;
+  padding: 8px 16px;
+  font-size: 11px;
+}
+
+.dt-side .view-tabs button:focus-visible {
+  outline: 2px solid var(--dg-accent);
+  outline-offset: 2px;
+}
+
+/* the view chosen: filled with the accent */
+.dt-side .view-tabs button[aria-selected="true"] {
+  background: var(--dg-accent);
+  color: var(--canvas-bg);
+}
+
+/* (narrower: above the page, the diagrams' title lower than the menu) */
+@media (max-width: 1199.98px) {
+  body.diagram-page .dt-main .diagram-top { padding-top: 56px; }
+}
+
+@media (min-width: 1200px) {
+  .dt-layout {
+    --dt-w: min(1360px, 100vw - 80px);
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    column-gap: 64px;
+    width: var(--dt-w);
+    margin-left: calc((100% - var(--dt-w)) / 2);
+  }
+
+  /* the menu kept in view, centred in the space left of the diagram */
+  .dt-side {
+    position: sticky;
+    top: 40px;
+    align-self: start;
+    width: 210px;
+    margin: 0 0 0 calc((64px - (100vw - var(--dt-w)) / 2) / 2);
+    padding-top: 88px;
+  }
+
+  .dt-side .view-tabs,
+  .dt-side .tab-group {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: auto;
+  }
+
+  .dt-side .view-tabs { gap: 6px; }
+
+  .dt-side .view-tabs [data-show$="-alt"] { margin-left: 16px; }
+
+  /* the views across the whole of the right-hand column */
+  html:not(.embed) .dt-main { --wide-col: 100%; }
+
+  /* (what spans the window measured from the window, not this column) */
+  .dt-main .diagram-top::before {
+    left: calc((var(--dt-w) - 100vw) / 2 - 274px);
+    transform: none;
+  }
+  .dt-main .dg-panel .dg-divider { margin-left: calc(50% - 50vw - 137px); }
+  .dt-main .dg-panel :is(.mx-scroll, .mx-scroll.mx-leads) { margin-left: 0; margin-right: 0; }
+}
+
+/* (?embed: one diagram alone, without the menu) */
+html.embed .dt-layout { display: contents; }
+html.embed .dt-side { display: none; }
+
+/* (on a phone: each diagram and its other views a row of their own) */
+@media (max-width: 700px) {
+  .dt-side .view-tabs { flex-direction: column; width: 100%; }
+  .dt-side .view-tabs button { padding: 9px 14px; }
+  .dt-side .view-tabs [data-show$="-alt"] { padding: 9px 12px; }
+}
+@media (max-width: 480px) {
+  .dt-side .view-tabs { font-size: 12px; letter-spacing: 0.03em; }
+  .dt-side .view-tabs button { padding: 8px 10px; }
+  .dt-side .view-tabs [data-show$="-alt"] { padding: 8px 8px; font-size: 10.5px; }
+}

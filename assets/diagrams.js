@@ -154,9 +154,10 @@
   // the Typologies page of mechanicsofmetautopia.ai: All Diagrams, or one
   // view of one diagram, at its own address; the title and description
   // above change with it
-  var OVERVIEW_DESC = 'The three parts of <a class="plain-link" href="../"><em>The Metacrisis</em></a> drawn as interactive diagrams.';
+  // (the page's own description is in the menu, under its name)
+  var OVERVIEW_DESC = 'The problem complex, the generative dynamics and the attractor states, each drawn as an interactive diagram: select one to open it.';
   var VIEWS = {
-    'overview-main': { title: 'Diagrams', slug: '', desc: OVERVIEW_DESC },
+    'overview-main': { title: 'All Diagrams', slug: '', desc: OVERVIEW_DESC },
     'problem-main': { section: 'view-network', title: 'Problem Complex', slug: 'problem-complex', wideDesc: true,
       desc: 'What makes the crises of the metacrisis a complex rather than a list is that they compound one another. Each line joins two of the <a href="../#problem-complex">six domains</a>: select one to see the crises each drives in the other, and the possibilities that run the other way; select a domain to see its lines.' },
     'problem-domains-alt': { section: 'view-domains', title: 'Problem Complex: Domains', slug: 'problem-complex-domains',
