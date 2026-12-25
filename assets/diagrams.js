@@ -277,6 +277,34 @@
     document.documentElement.addEventListener('mouseleave', function () { body.classList.remove('menu-near'); });
     window.addEventListener('resize', sideMode);
     sideMode();
+
+    // the menu in the left-hand column (Diagrams and Dynamics, where wide):
+    // in view on arrival, then fading out to the left; back while the
+    // pointer is in that column, and fading again soon after it leaves
+    var side = document.querySelector('.dt-side'), main = document.querySelector('.dt-main');
+    if (side && main && window.matchMedia('(hover: hover)').matches) {
+      var hideTimer;
+      var wide = function () { return getComputedStyle(side).position === 'sticky'; };
+      var hideSoon = function (ms) {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () {
+          if (!side.querySelector(':focus-visible')) body.classList.add('dt-away');  // (kept for the keyboard)
+        }, ms);
+      };
+      var reveal = function () { clearTimeout(hideTimer); body.classList.remove('dt-away'); };
+      hideSoon(2000);
+      var inside = false;
+      document.addEventListener('mousemove', function (e) {
+        if (!wide()) { reveal(); return; }
+        var now = e.clientX < main.getBoundingClientRect().left - 16;
+        if (now && !inside) reveal();
+        if (!now && inside) hideSoon(700);
+        inside = now;
+      }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', function () { if (inside) { inside = false; hideSoon(700); } });
+      side.addEventListener('focusin', function () { if (side.querySelector(':focus-visible')) reveal(); });
+      side.addEventListener('focusout', function () { if (!inside) hideSoon(700); });
+    }
   }
 
   // ---- I. the problem complex -------------------------------------------

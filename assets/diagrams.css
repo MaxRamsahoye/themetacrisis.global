@@ -1005,3 +1005,14 @@ html.embed .dt-side { display: none; }
   .dt-side .view-tabs button { padding: 8px 10px; }
   .dt-side .view-tabs [data-show$="-alt"] { padding: 8px 8px; font-size: 10.5px; }
 }
+
+/* where wide, the left-hand menu fades out to the left once the page has
+   opened, and comes back while the pointer is in its column */
+@media (min-width: 1200px) and (hover: hover) {
+  .dt-side { transition: opacity 0.45s ease, transform 0.45s ease; }
+  body.dt-away .dt-side {
+    opacity: 0;
+    transform: translateX(-24px);
+    pointer-events: none;
+  }
+}
