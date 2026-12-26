@@ -390,10 +390,14 @@
       color: inherit;
     }
 
-    /* the author's name stays in the text colour, at the top and in the footer */
-    html.colour a.author-link,
-    html.colour .site-footer a.author-link {
+    /* the author's name stays in the text colour at the top */
+    html.colour a.author-link {
       color: inherit;
+    }
+
+    /* in the footer, the author's name takes the band's secondary accent */
+    html.colour .site-footer a.author-link {
+      color: var(--inverse-link);
     }
 
     /* custom cursor: a small outlined dart; filled over things you can click */
