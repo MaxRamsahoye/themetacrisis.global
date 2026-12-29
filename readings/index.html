@@ -29,7 +29,7 @@
       if (localStorage.getItem('tmc.blueLinks') !== 'off') document.documentElement.classList.add('colour');
       if (localStorage.getItem('tmc.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
       // the band colour (b): black by default, or crimson
-      var band = localStorage.getItem('tmc.band') === 'crimson' ? 'crimson' : 'black';
+      var band = localStorage.getItem('tmc.band'); if (band !== 'crimson' && band !== 'white') band = 'black';
       document.documentElement.classList.add('band-' + band);
     } catch (e) {}
   </script>
@@ -224,6 +224,14 @@
     .site-footer { display: none !important; }
     html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {
       --canvas-ink: #000000; --muted: #8c8c8c; --link-blue: #dc143c;
+    }
+  </style>
+  <style>
+    /* the white band (b): the light band, in white */
+    html.band-white:not([data-theme]) {
+      --inverse-bg: #ffffff !important;
+      --band-bg: #ffffff !important;
+      --inverse-bg-alt: #f2f2f2 !important;
     }
   </style>
 </head>

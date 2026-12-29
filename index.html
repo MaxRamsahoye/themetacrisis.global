@@ -55,7 +55,7 @@
         if (localStorage.getItem('tmc.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
         // the band colour (b): black by default, or crimson (saved under a
         // key of its own since black became the default)
-        var band = localStorage.getItem('tmc.band') === 'crimson' ? 'crimson' : 'black';
+        var band = localStorage.getItem('tmc.band'); if (band !== 'crimson' && band !== 'white') band = 'black';
         document.documentElement.classList.add('band-' + band);
         // design 2 is the default; d switches to design 1 and back
         if (localStorage.getItem('tmc.design') !== '1') document.documentElement.classList.add('design-2');
@@ -2921,6 +2921,14 @@
       text-decoration-thickness: 1px;
     }
   </style>
+  <style>
+    /* the white band (b): the light band, in white */
+    html.band-white:not([data-theme]) {
+      --inverse-bg: #ffffff !important;
+      --band-bg: #ffffff !important;
+      --inverse-bg-alt: #f2f2f2 !important;
+    }
+  </style>
 </head>
 <body>
   <div class="loader" aria-hidden="true">
@@ -4314,8 +4322,10 @@
       // b cycles the Overview and footer colours (white theme); c toggles the blue accent.
       // black (the default) or crimson, both with crimson accents
       function cycleBand() {
-        var next = root.classList.contains('band-black') ? 'crimson' : 'black';
-        ['crimson', 'midnight', 'black'].forEach(function (b) { root.classList.remove('band-' + b); });
+        var order = ['black', 'crimson', 'white'];
+        var cur = order.filter(function (b) { return root.classList.contains('band-' + b); })[0] || 'black';
+        var next = order[(order.indexOf(cur) + 1) % order.length];
+        ['crimson', 'midnight', 'black', 'white'].forEach(function (b) { root.classList.remove('band-' + b); });
         root.classList.add('band-' + next);
         try { localStorage.setItem('tmc.band', next); } catch (err) {}
       }

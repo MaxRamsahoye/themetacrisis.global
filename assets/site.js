@@ -477,10 +477,10 @@
     } else if (e.key === 'b' || e.key === 'B') {
       // b: the band colour, black (the default) or crimson, both with crimson accents (shared with the article)
       var root = document.documentElement;
-      var bands = ['crimson', 'black'];
-      var cur = root.classList.contains('band-black') ? 'black' : 'crimson';
+      var bands = ['black', 'crimson', 'white'];  // black is the default; then crimson and white
+      var cur = bands.filter(function (b) { return root.classList.contains('band-' + b); })[0] || 'black';
       var next = bands[(bands.indexOf(cur) + 1) % bands.length];
-      ['crimson', 'midnight', 'black'].forEach(function (b) { root.classList.remove('band-' + b); });
+      ['crimson', 'midnight', 'black', 'white'].forEach(function (b) { root.classList.remove('band-' + b); });
       root.classList.add('band-' + next);
       try { localStorage.setItem('tmc.band', next); } catch (err) {}
       playPianoClick();
