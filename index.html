@@ -2145,50 +2145,37 @@
       color: inherit;
     }
 
-    /* the status as two icons: work in progress, and AI-assisted (a link to
-       the notes on AI use); each names itself in a small label on hover */
+    /* the status as small outlined tags, as on technologicaltransitions.agency:
+       WIP, and AI (a link to the notes on AI use); each names itself on hover */
     .article-status {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      align-self: center;
+      gap: 6px;
+      color: var(--muted);
     }
 
-    .article-status .status-icon {
-      position: relative;
-      display: inline-flex;
-      color: var(--link-blue);
-      text-decoration: none;
-      outline-offset: 3px;
-    }
-
-    .article-status .status-icon svg {
-      display: block;
-    }
-
-    .article-status .status-icon::after {
-      content: attr(data-tip);
-      position: absolute;
-      left: -4px;
-      bottom: calc(100% + 8px);
-      transform: translateY(4px);
-      padding: 4px 8px;
-      border-radius: 4px;
-      background: var(--canvas-ink);
-      color: var(--canvas-bg);
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 12px;
-      line-height: 1.3;
+    .article-status .status-tag {
+      display: inline-block;
+      padding: 1px 8px 2px;
+      border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: 0.1em;
       white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s, transform 0.15s;
-      z-index: 5;
+      color: inherit;
+      text-decoration: none;
+      cursor: default;
     }
 
-    .article-status .status-icon:is(:hover, :focus-visible)::after {
-      opacity: 1;
-      transform: none;
+    html .article-status a.status-tag {
+      color: inherit;
+      cursor: var(--cursor-link);
+    }
+
+    .article-status a.status-tag:hover {
+      border-color: currentColor;
     }
 
     /* author, title and subtitle on the left; sitemap on the right */
@@ -3182,7 +3169,7 @@
       <main class="main-area">
         <article>
           <div class="article-header">
-            <p class="article-author"><span class="article-by">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a></span><span class="article-status"><span class="status-icon" tabindex="0" data-tip="Work-in-Progress" aria-label="Work-in-Progress"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75 A6.25 6.25 0 0 1 8 14.25 Z" fill="currentColor"/></svg></span><a class="status-icon" href="https://maxramsahoye.github.io/civilisational.papers/ai-use/" target="_blank" rel="noopener" data-tip="Currently AI-assisted: see the notes on AI use" aria-label="Currently AI-assisted: see the notes on AI use"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1 C8.6 5.2 10.8 7.4 15 8 C10.8 8.6 8.6 10.8 8 15 C7.4 10.8 5.2 8.6 1 8 C5.2 7.4 7.4 5.2 8 1 Z" fill="currentColor"/></svg></a></span></p>
+            <p class="article-author"><span class="article-by">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a></span><span class="article-status"><span class="status-tag" title="Work in progress"><span aria-hidden="true">WIP</span><span class="visually-hidden">Work in progress</span></span><a class="status-tag" href="https://maxramsahoye.github.io/civilisational.papers/ai-use/" target="_blank" rel="noopener" title="Currently AI-assisted: see the notes on AI use"><span aria-hidden="true">AI</span><span class="visually-hidden">Currently AI-assisted: see the notes on AI use</span></a></span></p>
             <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">The Metacrisis:</span><span class="title-line">as Problem Complex, Generative</span><span class="title-line">Dynamics and Attractor States</span></a></h1>
             <p class="article-subtitle">Foundational conceptual engineering &ndash; deconfusion, differentiation, decomposition &ndash; of the metacrisis frame.</p>
             <button class="next-screen" type="button" data-target="overview" aria-label="Continue to the overview">
