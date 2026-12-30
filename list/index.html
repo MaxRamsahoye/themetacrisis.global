@@ -85,7 +85,7 @@
         (function check() {
           var w = Date.now() - since, lat = ac ? (ac.outputLatency || ac.baseLatency || 0) : 0;
           if (w >= min && (!ac || ac.state === 'closed' || w > 1400 || (ac.state !== 'running' && w > 600) ||
-              (ac.state === 'running' && ac.currentTime >= end + lat + 0.05))) fn();
+              (ac.state === 'running' && ac.currentTime >= end + lat + 0.02))) fn();
           else setTimeout(check, 30);
         })();
       };
@@ -126,7 +126,7 @@
     </div>
   </main>
   <a class="site-title over-band" href="../">The<br>Metacrisis</a>
-  <script src="../assets/site.js?v=c511b759g7" data-base="../"></script>
+  <script src="../assets/site.js?v=e1287a2bg7" data-base="../"></script>
   <script src="../assets/tools.js?v=nav20"></script>
 </body>
 </html>
