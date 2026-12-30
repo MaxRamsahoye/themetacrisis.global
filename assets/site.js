@@ -111,10 +111,12 @@
       if (next < 0 || next >= pianoNotes.length) next = noteIndex - (next - noteIndex);
       noteIndex = next;
       var now = audioCtx.currentTime;
-      var decay = short ? 0.6 : 2.8;
+          if (window.__leaving) short = true;
+          if (window.__soundTone) window.__soundTone(audioCtx, now + (short ? 0.46 : 2.8));
+      var decay = short ? 0.45 : 2.8;
       playSoftTone(pianoNotes[noteIndex], now, 0.045, decay);
       var answer = pianoNotes[Math.min(noteIndex + 2, pianoNotes.length - 1)];
-      if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + 0.16, 0.018, short ? 0.4 : 2.4);
+      if (answer !== pianoNotes[noteIndex]) playSoftTone(answer, now + 0.16, 0.018, short ? 0.3 : 2.4);
     } catch (e) {}
   }
 
@@ -227,7 +229,7 @@
 
   function leaveTo(href) {
     document.body.classList.add('page-leaving');
-    setTimeout(function () { location.href = href; }, NAV_DELAY);
+    (window.__afterSound || setTimeout)(function () { location.href = href; }, NAV_DELAY);
   }
 
   window.addEventListener('pageshow', function (e) {
@@ -269,9 +271,9 @@
 
     if (backArrow && e.target.closest('.back-arrow')) {
       e.preventDefault();
-      playPianoClick();
+      playPianoClick(true);
       document.body.classList.add('page-leaving');
-      setTimeout(function () {
+      (window.__afterSound || setTimeout)(function () {
         // from this site's own pages (another site may share the address)
         var fromSite = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL(base, location.href));
         // data-direct: always go to the arrow's own page, not back in history
